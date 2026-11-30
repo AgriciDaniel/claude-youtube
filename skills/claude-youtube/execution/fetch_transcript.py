@@ -66,6 +66,7 @@ def fetch_via_ytdlp(video_id, lang="en"):
         cmd = [
             ytdlp,
             "--skip-download",
+            "--write-sub",
             "--write-auto-sub",
             "--sub-lang", lang,
             "--sub-format", "vtt",
@@ -122,7 +123,7 @@ def parse_vtt(content):
 
         # Timestamp line
         time_match = re.match(
-            r"(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})", line
+            r"((?:\d{1,2}:)?\d{2}:\d{2}\.\d{3})\s*-->\s*((?:\d{1,2}:)?\d{2}:\d{2}\.\d{3})", line
         )
         if time_match:
             if current_text and current_start:
@@ -228,7 +229,7 @@ def main():
         with open(cache_path, "w") as f:
             json.dump(result, f, indent=2)
 
-        print(json.dumps(result, indent=2))
+        print(json.dumps(result, indent=2, ensure_ascii=False))
         return
 
     # All methods failed
