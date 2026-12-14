@@ -166,12 +166,9 @@
 
 | Tool | Best For | Price |
 |------|----------|-------|
-| **vidIQ** | Research quality, keyword scoring | $17.50/mo |
-| **TubeBuddy** | A/B testing integration | $2.25/mo |
 | **YouTube Studio Research** | Own channel analytics | Free |
 | **Google Trends (YouTube filter)** | Trend validation | Free |
 
-- Neither vidIQ nor TubeBuddy has a public API
 - `[2025]` Jan 2026 Search Filter Update for long-tail keywords (unconfirmed -- mentioned in community reports, not officially documented)
 
 ---

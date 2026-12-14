@@ -140,11 +140,12 @@
 
 ### Tools
 
-| Tool | Price | Use Case |
-|------|-------|----------|
-| vidIQ | Free-$49/mo | Keyword research, competitor tracking |
-| OutlierKit | **$9/mo** | Outlier video detection |
-| TubeBuddy | Free-$49/mo | Keyword explorer, A/B testing |
+| Tool | Use Case |
+|------|----------|
+| `/youtube competitor` | Keyword, format and audience gap analysis with outlier detection |
+| `execution/fetch_channel_data.py` | Competitor channel stats and recent videos (~16 Data API units) |
+| `execution/search_competitor_videos.py --flag-outliers` | Flags videos at 3x+ channel average (100 Data API units per search) |
+| YouTube Analytics | "What your audience watches" report (own channel) |
 
 ## Integration Architecture
 
@@ -156,7 +157,7 @@
 | Search queries | Data API v3 | API key | **100 units** per search call |
 | Own analytics | Analytics API | OAuth | Channel owner only |
 | Bulk export | Reporting API | OAuth | Channel owner only |
-| Competitor public data | Data API + Social Blade | API key | No private metrics |
+| Competitor public data | Data API v3 | API key | No private metrics |
 | Keyword trends | DataForSEO Google Trends | API key | `type: youtube` parameter |
 | SERP data | DataForSEO YouTube SERP API | API key | -- |
 | Transcripts | MCP servers | Varies | Third-party tools |
@@ -164,7 +165,6 @@
 ### Limitations
 
 - **No competitor private data** accessible via any API
-- **TubeBuddy and vidIQ have zero public APIs**
 - Data API quota resets daily at Pacific midnight
 
 ---
@@ -176,7 +176,6 @@
 - Playlists rank independently -- treat them as SEO assets, not just organization
 - "Hook-value bomb-CTA" structure for Shorts outperforms raw clips by 74%
 - No TikTok watermarks on any cross-posted content
-- TubeBuddy and vidIQ have no APIs -- cannot automate their data
 - Data API quota is 10K units/day; search costs 100 units per call (max 100 searches/day)
 - Competitor private analytics (retention, RPM, CTR) are never accessible
 - Updating old evergreen content can yield 106%+ traffic increase -- do not just publish and forget
