@@ -45,7 +45,7 @@ Not required. This skill runs as a single sequential workflow.
 3. **Craft positioning statement**: Distill the creator's unique angle into one sentence. Apply the micro-niche-then-expand framework: start specific, plan expansion milestones.
 4. **Build content pillars**: Design 3-5 pillars using the Hub/Hero/Help framework. Each pillar gets a name, purpose, cadence, and example ideas.
 5. **Assess niche viability**: If DataForSEO data is available, use real search volume, CPC, and trend data to ground viability estimates. Otherwise, estimate CPM range, competition density, content lifespan (evergreen vs trend), and months to monetisation.
-6. **Set upload cadence**: Based on channel size tier, resource level, and the vidIQ 5M-channel study data referenced in the algorithm guide. Provide the specific reasoning.
+6. **Set upload cadence**: Based on channel size tier, resource level, and the 5M-channel cadence study data referenced in the algorithm guide. Provide the specific reasoning.
 7. **Define milestones**: Create concrete, measurable targets for 30, 60, and 90 days. Tie each to specific actions.
 
 ## Output Template
@@ -130,7 +130,7 @@ Not required. This skill runs as a single sequential workflow.
 ### Justification
 - **Channel size tier** ([tier]): [What the data says about optimal frequency for this tier]
 - **Resource level** ([solo/small team/full team]): [Sustainable output at this resource level]
-- **vidIQ 5M-channel study finding**: [Specific data point from algorithm guide supporting this cadence]
+- **5M-channel cadence study finding**: [Specific data point from algorithm guide supporting this cadence]
 - **Quality threshold**: [Minimum quality bar — it's better to post less at higher quality than more at lower]
 
 ### Weekly Production Schedule
@@ -189,7 +189,7 @@ Not required. This skill runs as a single sequential workflow.
 - Each pillar must include exactly 3 example video ideas with working titles
 - The pillar balance check must flag imbalances (e.g., all Hub, no Help)
 - Niche viability must include a CPM range estimate grounded in reference file data
-- Upload cadence must cite the vidIQ 5M-channel study or equivalent data from the algorithm guide
+- Upload cadence must cite the 5M-channel cadence study or equivalent data from the algorithm guide
 - All 30/60/90 milestones must be numeric and measurable — no vague goals like "grow audience"
 - Milestones must be realistic for the stated channel size and resource level
 - The micro-niche expansion path must include specific subscriber thresholds for broadening
