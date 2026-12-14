@@ -110,8 +110,8 @@ valuable video is an honest "don't buy this" take. Include at least 2-3 genuine 
 in every review. Trust is your moat; once lost, the channel is finished.
 
 **2. Reviewing products nobody is searching for.**
-Fix: Before filming, check search volume (YouTube search suggestions, Google Trends,
-vidIQ/TubeBuddy). Review products people are actively considering buying. Niche down to
+Fix: Before filming, check search demand (YouTube search suggestions, Google Trends).
+Review products people are actively considering buying. Niche down to
 a specific product category rather than reviewing everything.
 
 **3. Missing the purchase window -- uploading reviews months after launch.**
