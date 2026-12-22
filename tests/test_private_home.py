@@ -2,8 +2,8 @@
 
 import private_home  # first, before anything reads the home folder
 
+import ast
 import os
-import re
 import subprocess
 import sys
 import unittest
@@ -18,8 +18,10 @@ class PrivateHome(unittest.TestCase):
         self.assertTrue(files)
         for path in files:
             with self.subTest(path.name):
-                first = re.search(r"(?m)^(?:import|from) \S+", path.read_text("utf-8"))
-                self.assertEqual(first.group(), "import private_home")
+                # The parsed code, not the text: an import inside the docstring does nothing.
+                code = ast.parse(path.read_text("utf-8")).body
+                first = next(line for line in code if isinstance(line, (ast.Import, ast.ImportFrom)))
+                self.assertEqual(ast.unparse(first), "import private_home")
 
     def test_the_scripts_get_it_too(self):
         done = subprocess.run([sys.executable, "-I", "-c", "from pathlib import Path; print(Path.home())"],
