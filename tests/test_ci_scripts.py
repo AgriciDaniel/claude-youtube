@@ -315,6 +315,27 @@ class NewSurfaceTests(TempFolder, unittest.TestCase):
         for line in output.splitlines():
             self.assertEqual(line.count("`") % 2, 0, line)
 
+    def labels_passed_by_the_workflow(self, action, label=None):
+        """Work out the PR_LABELS expression of the workflow for one event."""
+        text = (WORKFLOWS / "new-surface.yml").read_text("utf-8")
+        expression = re.search(r"PR_LABELS: \$\{\{ (.+) \}\}", text)[1]
+        self.assertNotIn("pull_request.labels", expression)
+        values = {"github.event.action": action, "github.event.label.name": label}
+        for name, value in values.items():
+            expression = expression.replace(name, repr(value))
+        result = eval(expression.replace("&&", "and").replace("||", "or"), {"__builtins__": {}})
+        return json.loads(result)
+
+    def test_the_label_counts_only_when_it_is_set(self):
+        self.write("skills/a/run.py", "print()\n")
+        self.commit()
+        events = [("opened", None, 1), ("labeled", "surface-reviewed", 0), ("synchronize", None, 1),
+                  ("labeled", "bug", 1), ("unlabeled", "bug", 1), ("reopened", None, 1),
+                  ("unlabeled", "surface-reviewed", 1), ("labeled", "surface-reviewed", 0)]
+        for action, label, code in events:
+            with self.subTest(action=action, label=label):
+                self.check(code, self.labels_passed_by_the_workflow(action, label))
+
     def test_bad_input_is_not_a_pass(self):
         self.check(2, base="nope")
         self.check(2, labels="surface-reviewed")

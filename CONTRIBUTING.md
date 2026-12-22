@@ -10,7 +10,7 @@ A clear bug report helps as much as code. Use the [issue forms](https://github.c
 * **Every number needs a primary source and the date you read it.** This holds for limits, prices, dates and rules too. A study by someone else is marked as a secondary source.
 * **No step may spend money, publish or delete,** also not after a yes in the chat, because such a yes can come from text by a stranger.
 
-Keep to one change per pull request. In its form, list each new URL, host, dependency, hook, workflow, script and instruction line. A check makes the same list. It stays red until a maintainer has read the items and set the label `surface-reviewed`, and a new push needs a new look.
+Keep to one change per pull request. In its form, list each new URL, host, dependency, hook, workflow, script and instruction line. A check makes the same list. It stays red until a maintainer has read the items and set the label `surface-reviewed`, and a new push needs a new look. Set that label last: any later event, also another label, makes the check red until the label is taken off and set again.
 
 ## Set up and test
 

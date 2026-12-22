@@ -34,8 +34,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          # A label set before a new push says nothing about the new commits.
-          PR_LABELS: ${{ github.event.action == 'synchronize' && '[]' || toJSON(github.event.pull_request.labels.*.name) }}
+          # The label counts only in the run that setting it starts. In any later run nobody
+          # can tell whether it was set before or after the newest commit.
+          PR_LABELS: ${{ github.event.action == 'labeled' && github.event.label.name == 'surface-reviewed' && '["surface-reviewed"]' || '[]' }}
         run: |
           if [ ! -f scripts/ci/check_new_surface.py ]; then
             echo "::warning::The base commit has no scripts/ci/check_new_surface.py. Nothing was listed."

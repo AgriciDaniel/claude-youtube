@@ -150,7 +150,8 @@ def main() -> int:
         verdict = f"The label `{LABEL}` is set."
     else:
         verdict = (f"Read every item below as text, then set the label `{LABEL}`. "
-                   "After a new push, read again, remove the label and set it again.")
+                   "It counts only in the run it starts: after a new push or another label, "
+                   "read again, remove it and set it again.")
     report = "\n".join(["## What this pull request adds", "", verdict, "", *review,
                         *(["## Also read", "", *listed] if listed else [])])
     print(report)
