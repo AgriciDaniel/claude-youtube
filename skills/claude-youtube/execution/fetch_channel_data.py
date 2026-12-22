@@ -89,6 +89,11 @@ def resolve_channel_id(service, parsed):
     return None
 
 
+def count_or_none(stats, key):
+    """Return a count, or None when YouTube did not send it (hidden or disabled)."""
+    return int(stats[key]) if key in stats else None
+
+
 def fetch_channel_info(service, channel_id):
     """Fetch channel snippet, statistics, and branding."""
     response = service.channels().list(
@@ -106,6 +111,7 @@ def fetch_channel_info(service, channel_id):
     stats = ch.get("statistics", {})
     content = ch.get("contentDetails", {})
     branding = ch.get("brandingSettings", {}).get("channel", {})
+    hidden = stats.get("hiddenSubscriberCount", False)
 
     return {
         "channel_id": channel_id,
@@ -114,9 +120,10 @@ def fetch_channel_info(service, channel_id):
         "custom_url": snippet.get("customUrl"),
         "published_at": snippet.get("publishedAt"),
         "country": snippet.get("country"),
-        "subscriber_count": int(stats.get("subscriberCount", 0)),
-        "total_views": int(stats.get("viewCount", 0)),
-        "video_count": int(stats.get("videoCount", 0)),
+        "subscriber_count": None if hidden else count_or_none(stats, "subscriberCount"),
+        "subscribers_hidden": hidden,
+        "total_views": count_or_none(stats, "viewCount"),
+        "video_count": count_or_none(stats, "videoCount"),
         "uploads_playlist": content.get("relatedPlaylists", {}).get("uploads"),
         "keywords": branding.get("keywords", ""),
     }
@@ -173,9 +180,9 @@ def fetch_recent_videos(service, uploads_playlist_id, max_results=10):
                 "published_at": snippet.get("publishedAt"),
                 "description": snippet.get("description", "")[:200],
                 "duration": content.get("duration"),
-                "views": int(stats.get("viewCount", 0)),
-                "likes": int(stats.get("likeCount", 0)),
-                "comments": int(stats.get("commentCount", 0)),
+                "views": count_or_none(stats, "viewCount"),
+                "likes": count_or_none(stats, "likeCount"),
+                "comments": count_or_none(stats, "commentCount"),
                 "thumbnail": snippet.get("thumbnails", {}).get("high", {}).get("url"),
             })
 

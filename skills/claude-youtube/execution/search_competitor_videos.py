@@ -30,6 +30,11 @@ from utils.youtube_auth import describe_api_error, get_data_api_service
 TMP_DIR = Path.home() / ".claude" / ".tmp"
 
 
+def count_or_none(stats, key):
+    """Return a count, or None when YouTube did not send it (hidden or disabled)."""
+    return int(stats[key]) if key in stats else None
+
+
 def search_videos(service, query, channel_id=None, max_results=10,
                   order="relevance", published_after=None):
     """Search for videos with optional channel filter."""
@@ -83,12 +88,14 @@ def search_videos(service, query, channel_id=None, max_results=10,
         stats = data.get("statistics", {})
         content = data.get("content_details", {})
 
-        views = int(stats.get("viewCount", 0))
-        likes = int(stats.get("likeCount", 0))
-        comments = int(stats.get("commentCount", 0))
+        views = count_or_none(stats, "viewCount")
+        likes = count_or_none(stats, "likeCount")
+        comments = count_or_none(stats, "commentCount")
 
         engagement_rate = 0
-        if views > 0:
+        if None in (views, likes, comments):
+            engagement_rate = None
+        elif views > 0:
             engagement_rate = round((likes + comments) / views * 100, 2)
 
         results.append({
@@ -121,6 +128,7 @@ def flag_outliers(videos, multiplier=3.0):
         channels.setdefault(ch, []).append(v)
 
     for ch_id, ch_videos in channels.items():
+        ch_videos = [v for v in ch_videos if v["views"] is not None]
         if len(ch_videos) < 3:
             continue
 
@@ -204,8 +212,8 @@ def main():
     if args.flag_outliers:
         videos = flag_outliers(videos)
 
-    # Sort by views descending
-    videos.sort(key=lambda v: v["views"], reverse=True)
+    # Sort by views descending, videos without a view count last
+    videos.sort(key=lambda v: -1 if v["views"] is None else v["views"], reverse=True)
 
     result = {
         "query": args.query,
