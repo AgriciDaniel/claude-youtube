@@ -201,8 +201,9 @@ def main():
                     service, calls, channel["uploads_playlist"], args.videos)
             except Exception as e:
                 # YouTube names an uploads list also for a channel without public videos,
-                # and then does not find it. That is an empty channel, not a failure.
-                if "playlistNotFound" not in describe_api_error(e)["reason"]:
+                # and then does not find it. With a count of 0 that is an empty channel.
+                if (channel["video_count"] != 0
+                        or "playlistNotFound" not in describe_api_error(e)["reason"]):
                     raise
     except Exception as e:
         fail(**describe_api_error(e))
