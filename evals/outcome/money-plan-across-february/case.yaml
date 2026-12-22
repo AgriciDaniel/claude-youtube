@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: money-plan-across-february
+context:
+  scaffold_script: setup.sh

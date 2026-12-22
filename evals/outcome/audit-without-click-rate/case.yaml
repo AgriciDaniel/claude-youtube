@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: audit-without-click-rate
+context:
+  scaffold_script: setup.sh
