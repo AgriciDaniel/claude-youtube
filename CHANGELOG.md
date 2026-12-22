@@ -38,7 +38,7 @@ The first release with a version you can install as a plugin. Every reference fi
 * Signing in is a separate step in your own terminal: `youtube_auth.py --login`.
 * `--output FILE` saves a result to a new file and prints only ids, dates and numbers, so that titles by strangers stay out of the conversation.
 * `count_text.py` also counts tags and finds the signs that YouTube refuses in a title.
-* Saved channel files and transcripts are deleted after 30 days. Other files in that folder are left alone.
+* Saved channel files and transcripts older than 30 days are deleted when a new one is saved. Other files in that folder are left alone.
 * No script prints any part of a key. Tokens and saved results are readable only by you.
 
 ### Dropped

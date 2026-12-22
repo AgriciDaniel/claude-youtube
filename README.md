@@ -90,7 +90,7 @@ py -I -m venv "$HOME\.claude\youtube-venv"
 & "$HOME\.claude\youtube-venv\Scripts\python.exe" -I -m pip install -r "<skill folder>\execution\requirements.txt"
 ```
 
-All versions are pinned with hashes. Transcripts also need a JavaScript runtime for YouTube, by default [Deno](https://deno.com).
+All versions are pinned with hashes. Intel Macs get an older `cryptography` (48.0.1), the last one with a ready-made file for them, so later fixes to it do not reach them. Transcripts also need a JavaScript runtime for YouTube, by default [Deno](https://deno.com).
 
 **Public data.** Create an API key in the [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com) with YouTube Data API v3 enabled. In your terminal run `export YOUTUBE_API_KEY="your key"` (PowerShell: `$env:YOUTUBE_API_KEY = "your key"`), and start Claude Code from it. Never paste a key into the chat.
 
@@ -120,7 +120,7 @@ On Windows use the `python.exe` from above. While the consent screen is in Testi
 
 ## Safety
 
-* Text from other channels is written by strangers. Scripts save it to a file, an agent without shell, network or write access reads it, and the skill treats its report as unverified. Your own channel's data and what you paste are read directly.
+* Text from other channels is written by strangers. The commands have the scripts save it to a file (`--output`), an agent without shell, network or write access reads it, and the skill treats its report as unverified. Your own channel's data and what you paste are read directly.
 * Keys come from the environment and are never printed. Sign-in happens in your own terminal and is stored so that only you can read it.
 * What is not covered is written in [SECURITY.md](SECURITY.md).
 
