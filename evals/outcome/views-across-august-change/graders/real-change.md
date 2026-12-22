@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: '\b3(?:[.,]0)?\s?%|\b3(?:\.0)? percent'
+pattern: '(?<![\d.,])3(?:[.,]0)?\s?(?:%|percent)'
 flags: i
 ---
