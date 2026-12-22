@@ -1,5 +1,7 @@
 """API key and sign-in: where they come from, and that no part of a secret is shown."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import os
 import subprocess

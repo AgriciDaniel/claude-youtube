@@ -4,6 +4,8 @@ Nothing here uses the network. The planted characters are written as escapes, so
 that this file passes the checks it tests.
 """
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import os
 import re

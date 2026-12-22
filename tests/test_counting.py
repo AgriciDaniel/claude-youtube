@@ -1,5 +1,7 @@
 """channel_numbers.py and count_text.py: medians, missing values, limits and chapters."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import subprocess
 import sys

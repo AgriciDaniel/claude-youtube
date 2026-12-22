@@ -4,6 +4,8 @@ Each check takes the files as {path: text} and returns the lines that break the
 rule, so tests/test_ci_scripts.py can prove on planted files that it fails.
 """
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import posixpath
 import re

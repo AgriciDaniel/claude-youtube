@@ -1,5 +1,7 @@
 """A count that YouTube does not send is null in the output, never zero."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import unittest
 

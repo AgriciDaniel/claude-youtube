@@ -1,5 +1,7 @@
 """The OAuth token file holds a refresh token and must be private to the user."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import os
 import unittest

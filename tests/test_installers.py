@@ -2,6 +2,8 @@
 
 Each test has its own home folder, with a space in its name, and installs from a
 git repository made on the spot. The scripts run the way users run them: read
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 from a pipe by bash, or through Invoke-Expression by PowerShell if it is there.
 """
 

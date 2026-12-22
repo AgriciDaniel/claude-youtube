@@ -1,5 +1,7 @@
 """The eval cases are complete and their answer keys are right. No model runs here."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import csv
 import json
 import re

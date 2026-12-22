@@ -1,5 +1,7 @@
 """Every script starts from any folder in isolated mode and explains itself."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import os
 import subprocess

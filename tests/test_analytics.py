@@ -1,5 +1,7 @@
 """Private numbers: only real metrics are asked for, and a failed report is never a success."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import unittest
 from datetime import date, timedelta

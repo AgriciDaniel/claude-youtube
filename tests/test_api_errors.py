@@ -1,5 +1,7 @@
 """API errors must never print the request URL, because it contains the key."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import unittest
 

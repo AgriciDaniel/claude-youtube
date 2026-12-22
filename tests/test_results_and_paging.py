@@ -1,5 +1,7 @@
 """Channel and search results: saved results, further pages, cost, and what is missing."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import os
 import unittest

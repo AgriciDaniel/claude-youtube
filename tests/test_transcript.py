@@ -1,5 +1,7 @@
 """Subtitles: which track is used, how times and scrolling lines are read, what is refused."""
 
+import private_home  # noqa: F401  first: no test may reach a person's files
+
 import json
 import os
 import sys
