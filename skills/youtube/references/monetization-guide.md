@@ -35,14 +35,14 @@ Home for pay rules, thresholds, Shorts pay and music, fan funding, Shopping, bra
 | Shorts Creator Pool and Shorts Premium pay | Shorts module accepted | Also 10M Shorts views in 90 days, checked for every month |
 | Staying active | Monetisation may be turned off after 6 months without an upload or post | One of: 1,000 hours in 365 days; 1M Shorts views in 90 days; 2 long videos or 5 Shorts every 90 days |
 | Falling inactive | No recovery window stated | 90 days to reach 1,000 hours in 365 days or 1M Shorts views in 90 days |
-| Premium, long form | Share not stated on the pages read | Creators share a pool of 30% of net subscription revenue for Premium, 60% for Premium Lite |
+| Premium | Share not stated on the pages read | A pool of 30% of net subscription revenue for Premium, 60% for Premium Lite, is divided by members' watch time and views. Creators receive 55% of their part for long videos, 45% for Shorts |
 | Ads aimed at a group of 5 or fewer channels, Shorts | Not mentioned | Eligible creators get 45% of net revenue directly, on top of the pool |
 
 All hours and Shorts views here are "qualified" ones: public videos only, without ad campaigns, and without watch hours from the Shorts feed. Use the numbers in the **Earn tab**, because other Studio reports count more.
 
 Missing the Shorts minimum stops Shorts pool pay for that month only. It does not remove the channel from YPP or touch other earnings.
 
-Sources for this section, all read 2026-12-22: [changes to YPP](https://support.google.com/youtube/answer/12843009), [YPP overview](https://support.google.com/youtube/answer/72851), [early tier](https://support.google.com/youtube/answer/13429240), [Shorts policies](https://support.google.com/youtube/answer/12504220).
+Sources for this section, all read 2026-12-22: [changes to YPP](https://support.google.com/youtube/answer/12843009), [YPP overview](https://support.google.com/youtube/answer/72851), [early tier](https://support.google.com/youtube/answer/13429240), [Shorts policies](https://support.google.com/youtube/answer/12504220), [YouTube blog](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/) of 2026-08-10.
 
 **What the pages leave open.** Say so and send the creator to the Earn tab or Creator Support:
 
@@ -94,8 +94,9 @@ Source: [Shorts monetisation policies](https://support.google.com/youtube/answer
 | Watch page ads | 55% of net revenue |
 | Shorts feed | 45% of the creator's pool allocation |
 | Memberships, Super Chat, Super Stickers, Super Thanks | 70% of net revenue |
+| Premium, from 1 February 2027 | 55% (long videos) or 45% (Shorts) of the creator's part of the pool, not of the subscription price |
 
-Source: [YouTube Help](https://support.google.com/youtube/answer/72902), read 2026-12-22. The creator's own agreement is under Studio, Settings, Agreements.
+Sources: [YouTube Help](https://support.google.com/youtube/answer/72902), and for Premium the [YouTube blog](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/), 2026-08-10, both read 2026-12-22. The creator's own agreement is under Studio, Settings, Agreements.
 
 Mid-roll ads need a video of 8 minutes or longer ([YouTube Help](https://support.google.com/youtube/answer/6175006), read 2026-12-22). Place them at natural breaks, and do not stretch a video to reach 8 minutes.
 

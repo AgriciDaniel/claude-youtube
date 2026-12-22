@@ -664,7 +664,7 @@
     "source": "primary"
   },
   {
-    "claim": "Premium pools from 2027-02-01: 30% of net subscription revenue, Premium Lite 60%",
+    "claim": "Premium pools from 2027-02-01: 30% of net subscription revenue, Premium Lite 60%; creators receive 55% (long) or 45% (Shorts) of their allocation",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12843009",
     "read": "2026-12-22",
@@ -846,6 +846,14 @@
     "read": "2026-12-22",
     "recheck": "2027-02-01",
     "source": "secondary"
+  },
+  {
+    "claim": "Premium pool is distributed by watch time and views, creators receive 55% for long-form and 45% for Shorts; thresholds of 2027 confirmed",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
   },
   {
     "claim": "Views count from the first moment of playback in all formats (notes dated 2026-08-27); co-views in views and watch time (2026-11-16); earnings and eligibility unaffected; data delay 48 to 72 hours; reach reports since 2026-01-15",
