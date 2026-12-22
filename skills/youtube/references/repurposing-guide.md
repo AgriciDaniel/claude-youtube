@@ -69,8 +69,8 @@ On YouTube "a podcast show is a playlist, and podcast episodes are videos in tha
 
 * Create it in Studio with Create, New podcast, or set an existing playlist as a podcast. Add a square thumbnail and put only full episodes in it, in order.
 * Episodes can then appear in YouTube Music, with audio-only playback. Shorts made for the podcast do not.
-* YouTube does not turn an MP3 into an episode: each episode has to be a video.
-* A separate audio feed is only needed for other podcast apps. For that, cut the parts that depend on the picture and say aloud what the screen shows.
+* An MP3 cannot be uploaded as an episode. In some countries Studio takes the RSS feed of an audio podcast instead (Create, New podcast, Submit RSS feed): it makes a video with the show art for each episode, private until the creator publishes the show. A changed audio file must be uploaded again from the feed. Sources: [RSS feeds](https://support.google.com/youtube/answer/13525207), seen in a search index on 2026-12-22, not opened; check there whether the creator's country is included.
+* A channel that starts with video needs an audio feed only for other podcast apps. For that, cut the parts that depend on the picture and say aloud what the screen shows.
 
 Interviews, discussions and stories move to audio easily. A screen tutorial usually needs a new recording.
 

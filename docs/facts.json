@@ -1040,6 +1040,14 @@
     "source": "primary"
   },
   {
+    "claim": "Studio takes an RSS feed in some countries and makes a video with the show art for each episode (search index, not opened)",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/13525207",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
     "claim": "claude plugin eval reads one folder per case with prompt.md or case.yaml and graders/, runs each case three times per arm by default, needs --scaffold for setup scripts and --allow-tools for Bash, Write and Edit, and needs bubblewrap and socat on Linux or WSL2 on Windows for Bash",
     "file": "evals/README.md",
     "url": "https://code.claude.com/docs/en/plugin-evals",
