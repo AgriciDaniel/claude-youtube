@@ -2,7 +2,8 @@
 Fetch the subtitles of a public YouTube video with yt-dlp. Needs no API key and no quota.
 
 Subtitles written by the creator are preferred over automatic ones, and the result says
-which kind it holds.
+which kind it holds. yt-dlp needs a JavaScript runtime for YouTube:
+https://github.com/yt-dlp/yt-dlp/wiki/EJS (read 2026-12-22)
 """
 
 import html

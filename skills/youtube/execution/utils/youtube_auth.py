@@ -2,7 +2,8 @@
 Access to the YouTube APIs: an API key for public data, a Google sign-in for own data.
 
 The key comes only from the environment variable YOUTUBE_API_KEY. The sign-in is
-done once by a person with --login. The data scripts never open a browser.
+done once by a person with --login. The data scripts never open a browser. How long a
+sign-in lasts: https://developers.google.com/identity/protocols/oauth2 (read 2026-12-22)
 """
 
 import contextlib

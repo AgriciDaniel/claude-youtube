@@ -5,6 +5,7 @@ Needs a Google sign-in, done once by the user with utils/youtube_auth.py --login
 other channels are not available through any official API.
 Sources, read 2026-12-22: https://developers.google.com/youtube/analytics/channel_reports
 and https://developers.google.com/youtube/analytics/data_model
+and https://developers.google.com/youtube/analytics/revision_history
 """
 
 import re

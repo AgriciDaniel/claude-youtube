@@ -92,6 +92,7 @@ remove_listed() {
 }
 
 # Names what the scripts saved. The user decides about it, so nothing is deleted.
+# Where access is ended: https://support.google.com/accounts/answer/13533235 (read 2026-12-22)
 name_saved_data() {
     local data="$CLAUDE_DIR/.tmp" path shown=no
     for path in "$data"/youtube_oauth_token.json "$data"/youtube_quota_*.json \

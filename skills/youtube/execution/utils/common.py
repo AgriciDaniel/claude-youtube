@@ -1,4 +1,8 @@
-"""Input, output and file rules shared by the scripts in this folder."""
+"""Input, output and file rules shared by the scripts in this folder.
+
+Python 3.11 is the oldest version that yt-dlp supports: https://github.com/yt-dlp/yt-dlp
+(read 2026-12-22)
+"""
 
 import argparse
 import json

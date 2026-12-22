@@ -138,6 +138,7 @@ function Uninstall-ClaudeYouTube {
     }
 
     # Name what the scripts saved. The user decides about it, so nothing is deleted.
+    # Where access is ended: https://support.google.com/accounts/answer/13533235 (read 2026-12-22)
     $data = Join-Path $claudeDir ".tmp"
     $token = Join-Path $data "youtube_oauth_token.json"
     $saved = @()
