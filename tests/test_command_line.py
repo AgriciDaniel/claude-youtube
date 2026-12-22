@@ -4,6 +4,7 @@ import private_home  # noqa: F401  first: no test may reach a person's files
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -31,6 +32,14 @@ class CommandLineTest(ScriptCase, unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("exit codes:", result.stdout)
                 self.assertNotIn("python execution/", (EXECUTION / name).read_text(encoding="utf-8"))
+
+    def test_intel_macs_get_a_package_that_exists_for_them(self):
+        # cryptography has had no file for Intel Macs since version 49.
+        text = (EXECUTION / "requirements.txt").read_text("utf-8")
+        intel = "platform_machine == 'x86_64' and sys_platform == 'darwin'"
+        found = re.findall(r"(?m)^cryptography==(\d+)\S* ; (.*?) \\$", text)
+        self.assertEqual([int(version) < 49 for version, marker in found if marker == intel], [True])
+        self.assertEqual(len(found), 2)
 
     def test_install_commands_load_nothing_from_the_current_folder(self):
         # Also when a person runs a script without -I.
