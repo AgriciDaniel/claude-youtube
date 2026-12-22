@@ -1,193 +1,146 @@
 # YouTube Analytics Guide
 
-## Table of Contents
+Home for view counting, metric meanings, RPM and CPM, and API metric names. Click rate ranges are in `thumbnail-ctr-guide.md`, retention graphs in `retention-scripting-guide.md`, pay rules in `monetization-guide.md`.
 
-1. [Metrics Hierarchy](#metrics-hierarchy)
-2. [Vanity Metrics to Ignore](#vanity-metrics-to-ignore)
-3. [Impressions Funnel](#impressions-funnel)
-4. [Traffic Source Health](#traffic-source-health)
-5. [RPM vs CPM](#rpm-vs-cpm)
-6. [CPM Ranges by Niche](#cpm-ranges-by-niche)
-7. [RPM Ranges by Niche](#rpm-ranges-by-niche)
-8. [Geographic & Seasonal Factors](#geographic--seasonal-factors)
-9. [Channel Health Indicators](#channel-health-indicators)
-10. [YouTube Analytics API](#youtube-analytics-api)
-11. [YouTube Reporting API](#youtube-reporting-api)
-12. [Key Constraints & Gotchas](#key-constraints--gotchas)
+## Contents
 
----
+1. [The two counting changes of 2026](#the-two-counting-changes-of-2026)
+2. [Compare periods across the changes](#compare-periods-across-the-changes)
+3. [Which metric for which question](#which-metric-for-which-question)
+4. [Studio names](#studio-names)
+5. [RPM and CPM](#rpm-and-cpm)
+6. [Read the funnel](#read-the-funnel)
+7. [Traffic sources](#traffic-sources)
+8. [Channel health](#channel-health)
+9. [APIs](#apis)
 
-## Metrics Hierarchy
+## The two counting changes of 2026
 
-| Priority | Metric | Impact |
-|----------|--------|--------|
-| 1 | Watch time | Most influential overall signal |
-| 2 | CTR | ~**80%** of initial distribution decisions |
-| 3 | AVD (Average View Duration) | **50%+ = 3x more likely** to be recommended |
-| 4 | Traffic sources | Distribution health indicator |
-| 5 | Subscribers gained per video | Long-term channel value signal |
+* **27 August 2026:** a public view counts the moment a video starts to play, in every format. That includes autoplay and holding the pointer over a video. Before, this was so for Shorts only.
+* **16 November 2026:** public views and watch time include co-views, an estimate of several people watching one TV screen. Live concurrent viewers include them too.
 
-## Vanity Metrics to Ignore
+Creator earnings and Partner Program eligibility did not change. Sources: [API revision history](https://developers.google.com/youtube/analytics/revision_history), entries of both dates, and [YouTube Help](https://support.google.com/youtube/answer/12220281), read 2026-12-22.
 
-- **Subscriber count in isolation** -- PewDiePie: 110M subs, ~2.2M typical views
-- **Total views without retention context**
-- **Likes in isolation**
+| Metric | What it means now | Changed in 2026 |
+| --- | --- | --- |
+| Views | Every start of playback, plus co-views | 27 August and 16 November |
+| Engaged views | Viewer stayed past the start, loops and co-views left out | No |
+| Watch time (hours) | Time watched, co-views included | 16 November |
+| Average view duration, average percentage viewed | Based on engaged views and their watch time | No |
+| Thumbnail impressions, click-through rate | Thumbnail shown; how often a viewer then watched | No |
+| Unique viewers | Estimated people, based on engaged views, no co-viewers | Not stated |
+| Unique reach | Estimated people, shared viewing included | Not stated |
+| Qualified hours and Shorts views | Threshold count, in the Earn tab only | New name for "valid public" |
 
-## Impressions Funnel
+YouTube words the engaged view in two ways: Help says "past the initial seconds", the API page says "past the first frame, or the user clicks/taps to play". Use the metric; do not promise an exact number of seconds.
 
-| Phase | CTR Range | Meaning |
-|-------|-----------|---------|
-| Launch (warm audience) | **12%+** | Normal for initial push |
-| Expansion | Natural drop | Impressions scaling to cold audience |
-| Sustained healthy | **4-8%** | Stable performance |
+`views` and `engagedViews` therefore differ for long videos as well as for Shorts.
 
-### Diagnostic Matrix
+## Compare periods across the changes
 
-| Impressions | CTR | Diagnosis |
-|-------------|-----|-----------|
-| High | Low | Thumbnail/title problem |
-| High | High + Low AVD | Clickbait signal |
-| Low | High | Limited reach, content too niche |
+Ask first: does either period reach over 27 August or 16 November 2026?
 
-## Traffic Source Health
+1. **Trends and money:** use engaged views on both sides. They are the like for like number across both dates.
+2. **Views across 27 August:** a jump is partly or wholly the new count. The pages read give no factor to convert old into new, so do not invent one.
+3. **Views across 16 November:** divide total views by the co-view rate in Studio to get views without co-viewers. The separate "Views (Co-viewed)" metric in Advanced Mode is only there until May 2027 ([YouTube Help](https://support.google.com/youtube/answer/12220281), read 2026-12-22).
+4. **Watch time across 16 November:** channels with many TV viewers can rise without more viewing sessions. Use average view duration to check.
+5. **Rates per view** (likes, comments, subscribers per 1,000 views) fall when views are counted more generously. Work them out per engaged view.
+6. **Competitors:** only public views are visible. Compare videos published in the same counting period, and say what cannot be separated.
 
-| Pattern | Interpretation |
-|---------|---------------|
-| Balanced Suggested + Search | Healthy channel |
-| Suggested growing faster than Search | Strong retention signals |
-| External dominant | Over-reliant on off-platform promotion |
-| Search dominant + low Suggested | Good SEO but content not engaging enough |
+If the user gives only public views, name the limit in the report and ask for engaged views from Studio, Insights, Advanced Mode.
 
-## RPM vs CPM
+## Which metric for which question
 
-| Metric | Definition |
-|--------|-----------|
-| **CPM** | Advertiser pays per 1K **ad impressions** (before YouTube cut) |
-| **RPM** | Creator earns per 1K **total views** (after YouTube 45% cut, all revenue sources) |
+| Question | Use | Not |
+| --- | --- | --- |
+| Is the channel growing? | Engaged views, unique viewers, regular viewers | Public views, subscriber total |
+| Did the package work? | Click rate with impressions and traffic source | Click rate alone |
+| Did the video hold people? | Average percentage viewed, retention graph | Likes |
+| Did the Short stop the scroll? | Stayed to watch | Views |
+| What will it earn? | Engaged views and own RPM | Public views |
+| Does it turn viewers into followers? | Subscribers gained per 1,000 engaged views | Subscriber total |
 
-- RPM is **always lower** than CPM
-- Videos **>8 min** with mid-roll ads = RPM roughly **doubles**
+Compare a video with the channel's own last 10 videos of the same format and length. We give no fixed grades: a good number depends on format, length, traffic source and niche.
 
-## CPM Ranges by Niche
+## Studio names
 
-`[2025]` Advertiser cost per 1K ad impressions:
+| Now | Before |
+| --- | --- |
+| Insights (on desktop) | Analytics |
+| New, casual, regular viewers | New and returning viewers |
+| Stayed to watch, "How viewers engaged" | Viewed vs swiped away |
+| Posts tab | Community tab |
 
-| Niche | CPM Range |
-|-------|-----------|
-| Finance / Investing | $12-$16 |
-| Tech / SaaS | $8-$14 |
-| Business / Education | $5-$12 |
-| Health | $4-$8 |
-| Gaming | $1-$4 |
+* **Casual:** watched at least once a month for 1 to 5 months in the past year. **Regular:** for more than 6 months.
+* **Trends tab:** what viewers search for, and content gaps.
+* **Audience tab:** when viewers are online, what else they watch, formats they watch.
 
-## RPM Ranges by Niche
+Sources: [Insights overview](https://support.google.com/youtube/answer/9002587), [audience](https://support.google.com/youtube/answer/9314416), [content](https://support.google.com/youtube/answer/12220281), read 2026-12-22. Some Help pages still say "Analytics", and the change is announced for desktop, so a creator may see either name.
 
-`[2025]` Creator earnings per 1K total views (US audience):
+## RPM and CPM
 
-### Tier 1 (High Value)
+* **CPM:** what advertisers pay per 1,000 ad impressions, before YouTube's share.
+* **Playback-based CPM:** the same per 1,000 playbacks that showed an ad. Often higher than CPM.
+* **RPM:** what the creator earned per 1,000 views after YouTube's share, from ads, Premium, memberships, Super Chat and Super Stickers. It leaves out merchandise and most brand deals.
 
-| Niche | RPM |
-|-------|-----|
-| Personal Finance | $20-$40+ |
-| Legal / Real Estate | $20-$35 |
-| Business / Entrepreneurship | $15-$30 |
-| Tech / Software | $15-$25 |
-| Digital Marketing | $12-$25 |
+RPM is lower than CPM because it comes after the revenue share and counts views without ads. It can fall while income holds, when unmonetised views grow. YouTube's own page is not consistent about which views RPM divides by; the safe way to estimate income is in `monetization-guide.md`.
 
-### Tier 2 (Mid Value)
+**Season:** "many advertisers bid higher just before holidays". The page gives no percentages and no months, so plan with the creator's own monthly CPM from last year. **Country:** a shift in where viewers live moves CPM as well.
 
-| Niche | RPM |
-|-------|-----|
-| Health / Fitness | $8-$15 |
-| Education | $8-$15 |
-| DIY | $8-$14 |
-| Food / Cooking | $6-$12 |
-| Travel | $6-$12 |
+Source: [YouTube Help](https://support.google.com/youtube/answer/9314357), read 2026-12-22.
 
-### Tier 3 (Lower Value)
+## Read the funnel
 
-| Niche | RPM |
-|-------|-----|
-| Beauty | $5-$8 |
-| Gaming | $2-$5 (median US $3.50) |
-| Entertainment | $2-$5 |
-| Lifestyle | $3-$6 |
-| Music | $1-$3 |
+Click rate falls as YouTube shows a video to people who know the channel less. Read it together with impressions and per traffic source.
 
-## Geographic & Seasonal Factors
+| Impressions | Click rate against own normal | Watching | Look at |
+| --- | --- | --- | --- |
+| High | Low | Any | Title and thumbnail |
+| High | High | Low | The opening: does it deliver what the package promised? |
+| Low | High | High | Topic too narrow, or shown mostly to existing fans |
+| Low | Low | Low | Topic and package together |
 
-- **US viewers 5-8x more valuable** than SE Asian viewers
-- Finance RPM: USA $15-$25 vs India $0.50-$1.50
-- **Q4 (Oct-Dec)**: CPMs **30-60% higher**
-- **January**: cheapest CPMs of the year
+These are first guesses to test, not verdicts. Change one thing, then compare the same number of days.
 
-## Channel Health Indicators
+## Traffic sources
 
-### Healthy Channel
+| Pattern | Reading |
+| --- | --- |
+| Browse and suggested grow | YouTube finds an audience beyond search |
+| Search leads, little suggested | Useful topics; add a clear next video |
+| External leads | Growth depends on promotion elsewhere |
+| Shorts feed leads, long videos flat | Shorts viewers are not crossing over |
 
-| Metric | Target |
-|--------|--------|
-| CTR | 4-8% |
-| Retention | Above 40% (ahead of **83% of channels**) |
-| Sub growth | Steady increase |
-| Traffic sources | Balanced mix |
-| Viewer ratio | Good new:returning balance |
+**One warning limit, our rule of thumb:** when a single source brings more than 60% of engaged views, name it as a risk and plan a second source. It is not a YouTube figure. A search-led tutorial channel or a Shorts channel can be healthy above it.
 
-### Struggling Channel
+## Channel health
 
-| Signal | Threshold |
-|--------|-----------|
-| CTR | Below 3% |
-| View duration | Dropped **40%+** |
-| Source reliance | **80%+** from single source |
-| Schedule | Inconsistent uploads |
+Check direction over 90 days, against the channel's own past:
 
-- JI Digital 20-point audit: channels scoring **76+** grow subs **3.2x faster** than those below 50
+* engaged views per video, by format
+* average percentage viewed for videos of similar length
+* regular viewers as a share of the monthly audience
+* subscribers gained per 1,000 engaged views
+* share of the largest traffic source
+* how much of the total comes from the top 3 videos
 
-## YouTube Analytics API
+Report numbers the user did not give as "not provided", never as a guess.
 
-### Queryable Metrics
+## APIs
 
-- `views`, `engagedViews`, `estimatedMinutesWatched`, `averageViewDuration`
-- `estimatedRevenue`, `estimatedAdRevenue`, `grossRevenue`, `CPM`
-- `likes`, `dislikes`, `comments`, `shares`
-- `subscribersGained`, `subscribersLost`
-- `cardClickRate`, `playlistViews`, `playlistStarts`
+**Analytics API** (own channel, OAuth). Names as in the [metrics list](https://developers.google.com/youtube/analytics/metrics), read 2026-12-22:
 
-**`engagedViews`** `[2025]`: Official metric since April 2025. For long-form, equals `views`. For Shorts, captures the pre-March 2025 view counting (minimum watch time required). Use `engagedViews` for accurate Shorts performance comparison across the view counting change.
+* Views: `views`, `engagedViews`, `estimatedMinutesWatched`, `averageViewDuration`, `averageViewPercentage`
+* Audience retention: `audienceWatchRatio` with the dimension `elapsedVideoTimeRatio`
+* Actions: `likes`, `comments`, `shares`, `subscribersGained`, `subscribersLost`, `cardClickRate`
+* Money: `estimatedRevenue`, `estimatedAdRevenue`, `estimatedRedPartnerRevenue` (Premium), `grossRevenue`, `cpm`, `playbackBasedCpm`, `monetizedPlaybacks`, `adImpressions`
 
-### Available Dimensions
+`adImpressions` counts ads. Thumbnail impressions and click rate are not in this API.
 
-- **Time**: `day`, `month`
-- **Geography**: `country`, `province`, `city`
-- **Demographics**: `ageGroup`, `gender`
-- **Device**: `deviceType`, `operatingSystem`
-- **Source**: `insightTrafficSourceType`
-- **Content**: `video`, `playlist`, `liveOrOnDemand`, `subscribedStatus`
+* **Dimensions:** `day`, `month`, `country`, `province`, `city`, `ageGroup`, `gender`, `deviceType`, `operatingSystem`, `insightTrafficSourceType`, `video`, `playlist`, `subscribedStatus`, `liveOrOnDemand`, `creatorContentType` ([list](https://developers.google.com/youtube/analytics/dimensions), read 2026-12-22). Not every combination works; a bad one returns 400.
+* **Money metrics** need the scope `yt-analytics-monetary.readonly` and a channel in the Partner Program, else 403. Top video reports need `sort` and `maxResults` of 200 or less ([channel reports](https://developers.google.com/youtube/analytics/channel_reports), read 2026-12-22).
+* **Delay:** data takes 48 to 72 hours, so end a date range three days back ([revision history](https://developers.google.com/youtube/analytics/revision_history), 2026-09-09, read 2026-12-22).
 
-### Limits
+**Reporting API** (bulk CSV files, one per 24 hours, own channel): `channel_reach_basic_a1` holds `video_thumbnail_impressions` and `video_thumbnail_impressions_ctr`, added on 2026-01-15 (same revision history). Reports can be downloaded for 60 days, historical ones for 30 ([Reporting API](https://developers.google.com/youtube/reporting/v1/reports), read 2026-12-22).
 
-- Max **200 results** per query
-- Groups up to **500 videos**
-
-## YouTube Reporting API
-
-- Bulk CSV exports
-- **24-hour** granularity
-- **60-day** data availability window
-- `channel_reach_basic_a1` report: thumbnail impressions and CTR
-
----
-
-## Key Constraints & Gotchas
-
-- CTR naturally drops as impressions expand -- a declining CTR is not always bad
-- AVD at 50%+ is the threshold for 3x recommendation likelihood
-- RPM is always lower than CPM; never confuse the two in calculations
-- Videos under 8 min cannot have mid-roll ads, roughly halving RPM potential
-- US viewers are 5-8x more valuable than SE Asian -- audience geography dominates revenue
-- Q4 CPM spikes 30-60%; plan high-value content for Oct-Dec
-- Analytics API caps at 200 results per query; paginate for large datasets
-- Reporting API data only available for 60 days; export regularly
-- Subscriber count is a vanity metric without per-video view context
-- 80%+ traffic from a single source indicates dangerous channel fragility
+No API gives a competitor's retention, click rate or revenue.
