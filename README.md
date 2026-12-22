@@ -105,7 +105,7 @@ On Windows use the `python.exe` from above. While the consent screen is in Testi
 ## What it does not do
 
 * **Search volume.** It has none. Give it a keyword file if you have one. Otherwise it says that demand was not measured.
-* **Images.** It writes the brief and the prompt. If you have the free [banana-claude](https://github.com/AgriciDaniel/banana-claude) plugin, it can hand the prompt over; that plugin uses your own Google key, shows the price and asks before each picture.
+* **Images.** It writes the brief and the prompt. If you have the free [banana-claude](https://github.com/AgriciDaniel/banana-claude) plugin, it can hand the prompt over; that plugin uses your own Google key. From version 4.0.0 on, it shows the plan with its price and asks before it pays for that plan; one yes can cover a set of up to nine pictures. Older versions do not make sure that you are asked.
 * **Uploads.** It never publishes, edits or deletes anything on YouTube.
 * **Comments.** No script fetches them. Paste or save the ones you want read.
 * **Promises.** No forecast of views, subscribers or income without your own numbers behind it.

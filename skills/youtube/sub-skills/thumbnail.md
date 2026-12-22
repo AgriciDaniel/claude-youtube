@@ -33,7 +33,7 @@ With a topic only, build the ideas on objects, results or scenes the video must 
 
 **People.** Use the creator's own photos only, and do not change the face, not even the expression. The safest way is a prompt for the scene with free space, into which the real photo is placed afterwards. Other people need their consent. No invented person stands in for a real one.
 
-**If the user wants the picture made.** If the skill `banana` (plugin banana-claude) is in the list of available skills, hand it the prompts. It shows the exact plan with the highest price and asks before each paid call. Suggest a small draft of each option first, and full size only for the chosen ones. Do not call an image tool directly. If the skill is not there, give the prompts to the user for a tool or designer of their choice.
+**If the user wants the picture made.** If the skill `banana` (plugin banana-claude) is in the list of available skills, hand it the prompts. From version 4.0.0 on, banana-claude shows the exact plan with its price and asks before it pays for that plan; one yes can cover a set of up to nine pictures. Older versions do not make sure that a person is asked. Suggest a small draft of each option first, and full size only for the chosen ones. Do not call an image tool directly. If the skill is not there, give the prompts to the user for a tool or designer of their choice.
 
 ## Output
 
