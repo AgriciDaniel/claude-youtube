@@ -4,6 +4,7 @@
 #   .claude\agents\youtube-reader.md     its helper agent
 #
 # Anything already there is moved to .claude\backups\youtube-<date>-<time>\ first.
+# If a step fails after that, everything is put back.
 #
 # Optional settings:
 #   $env:CLAUDE_YOUTUBE_REF   a tag or branch to install; the default branch if unset
@@ -16,7 +17,8 @@ function Install-ClaudeYouTube {
     $ErrorActionPreference = "Stop"
     $homeRepo = "https://github.com/AgriciDaniel/claude-youtube"
     $listName = ".installed-files"
-    $state = @{ Backup = ""; RemovedLink = $false }
+    $state = @{ Backup = ""; NewBackups = $false; HalfMoved = $false; RemovedLink = $false }
+    $undo = New-Object System.Collections.ArrayList  # what was done, the path, the other place
 
     if (-not $env:USERPROFILE) {
         throw "USERPROFILE is not set. On macOS and Linux use install.sh."
@@ -38,12 +40,14 @@ function Install-ClaudeYouTube {
             } else {
                 [IO.File]::Delete($path)
             }
+            [void]$undo.Add(@("link", $path, $target, "$($item.LinkType)"))
             Write-Host "Removed the link $path"
             Write-Host "  What it pointed to is untouched: $target"
             $state.RemovedLink = $true
             return
         }
         if (-not $state.Backup) {
+            $state.NewBackups = -not (Test-Path -LiteralPath (Join-Path $claudeDir "backups"))
             $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
             $base = Join-Path (Join-Path $claudeDir "backups") "youtube-$stamp"
             $state.Backup = $base
@@ -55,9 +59,62 @@ function Install-ClaudeYouTube {
         }
         $place = Join-Path $state.Backup $Folder
         [void][IO.Directory]::CreateDirectory($place)
-        Move-Item -LiteralPath $path -Destination (Join-Path $place $Name)
+        $place = Join-Path $place $Name
+        try {
+            Move-Item -LiteralPath $path -Destination $place
+        } catch {
+            # A move can be a copy and a delete. If only the delete failed, drop the copy.
+            if ((Test-Path -LiteralPath $path -PathType Leaf) -and (Test-Path -LiteralPath $place -PathType Leaf) -and
+                (Get-FileHash -LiteralPath $path).Hash -eq (Get-FileHash -LiteralPath $place).Hash) {
+                Remove-Item -LiteralPath $place -Force
+            }
+            $state.HalfMoved = Test-Path -LiteralPath $place
+            throw "$path could not be moved: $($_.Exception.Message) Close programs that use it, then try again."
+        }
+        [void]$undo.Add(@("moved", $path, $place, ""))
         Write-Host "Moved your earlier $path"
-        Write-Host "  to $(Join-Path $place $Name)"
+        Write-Host "  to $place"
+    }
+
+    # Undoes the changes in reverse order and says how that went.
+    function Restore-Earlier {
+        $left = $state.HalfMoved
+        for ($i = $undo.Count - 1; $i -ge 0; $i--) {
+            $kind, $path, $other, $linkType = $undo[$i]
+            try {
+                if ($kind -eq "new") {
+                    Move-Item -LiteralPath $path -Destination $other
+                } elseif (Test-Path -LiteralPath $path) {
+                    throw "There is something else at $path"
+                } elseif ($kind -eq "moved") {
+                    Move-Item -LiteralPath $other -Destination $path
+                } else {
+                    if (-not $linkType) { $linkType = "SymbolicLink" }
+                    [void](New-Item -ItemType $linkType -Path $path -Value $other)
+                }
+            } catch {
+                $left = $true
+                if ($kind -eq "link") { Write-Host "Make this link again: $path to $other" }
+            }
+        }
+        if ($state.Backup -and (Test-Path -LiteralPath $state.Backup)) {
+            $folders = @(Get-ChildItem -LiteralPath $state.Backup -Recurse -Force -Directory | ForEach-Object { $_.FullName })
+            [array]::Reverse($folders)
+            $folders += $state.Backup
+            if ($state.NewBackups) { $folders += (Join-Path $claudeDir "backups") }
+            foreach ($folder in $folders) {
+                # Deletes a folder only if it is empty.
+                try { [IO.Directory]::Delete($folder, $false) } catch { continue }
+            }
+        }
+        if ($left) {
+            Write-Host "The installation did not finish, and not everything could be put back."
+            if ($state.Backup -and (Test-Path -LiteralPath $state.Backup)) {
+                Write-Host "Your earlier files are in $($state.Backup)"
+            }
+        } elseif ($undo.Count) {
+            Write-Host "The installation did not finish. Everything was put back as it was."
+        }
     }
 
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -120,21 +177,23 @@ function Install-ClaudeYouTube {
         # Swap. The old claude-youtube folder goes too, or both copies would load.
         Move-Aside "skills" "youtube"
         Move-Aside "skills" "claude-youtube"
-        Move-Item -LiteralPath $stagedSkill -Destination (Join-Path $skillsDir "youtube")
+        $place = Join-Path $skillsDir "youtube"
+        Move-Item -LiteralPath $stagedSkill -Destination $place
+        [void]$undo.Add(@("new", $place, $stagedSkill, ""))
         if (Test-Path -LiteralPath $stagedAgent -PathType Leaf) {
             Move-Aside "agents" "youtube-reader.md"
-            Move-Item -LiteralPath $stagedAgent -Destination (Join-Path $agentsDir "youtube-reader.md")
+            $place = Join-Path $agentsDir "youtube-reader.md"
+            Move-Item -LiteralPath $stagedAgent -Destination $place
+            [void]$undo.Add(@("new", $place, $stagedAgent, ""))
         }
         $finished = $true
     } finally {
         $env:GIT_TERMINAL_PROMPT = $oldPrompt
+        if (-not $finished) { Restore-Earlier }
         foreach ($folder in @($download, $stage)) {
             if (Test-Path -LiteralPath $folder) {
                 Remove-Item -LiteralPath $folder -Recurse -Force -ErrorAction SilentlyContinue
             }
-        }
-        if (-not $finished -and $state.Backup) {
-            Write-Host "The installation did not finish. Your earlier files are in $($state.Backup)"
         }
     }
 

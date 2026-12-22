@@ -194,6 +194,48 @@ class InstallerTests:
         self.assertIn("no skills/youtube/SKILL.md", output)
         self.assertEqual(snapshot(self.home), before)
 
+    def refuse_moves_of(self, folder):
+        """A folder without write permission cannot be moved to another parent."""
+        folder.chmod(0o555)
+        self.addCleanup(lambda: folder.exists() and folder.chmod(0o755))
+
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root may move everything")
+    def test_a_move_that_fails_undoes_the_ones_before(self):
+        write(self.skill / "SKILL.md", "old")
+        write(self.skill / "my notes.md", "mine")
+        old = self.skills / "claude-youtube"
+        write(old / "SKILL.md", "older")
+        self.refuse_moves_of(old)
+        before = snapshot(self.skills)
+        output = self.run_script("install", ok=False)
+        self.assertEqual(snapshot(self.skills), before)
+        self.assertEqual(self.backups(), [])
+        self.assertIn("could not be moved", output)
+        self.assertIn("Everything was put back as it was", output)
+        self.assertNotIn("Your earlier files are in", output)
+
+        old.chmod(0o755)
+        output = self.run_script("install")
+        self.assert_installed()
+        [backup] = self.backups()
+        self.assertEqual(snapshot(backup / "skills"), before)
+        self.assertIn(f"copy them back from {backup}", output)
+
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root may move everything")
+    def test_a_late_failure_takes_the_new_copy_away_again(self):
+        checkout = self.root / "checkout"
+        write(checkout / "SKILL.md", "work in progress")
+        self.skills.mkdir(parents=True)
+        self.skill.symlink_to(checkout)
+        write(self.skills / "claude-youtube" / "SKILL.md", "older")
+        write(self.agent, "an agent of the user")
+        write(self.claude / "backups" / "of another tool", "x")
+        self.refuse_moves_of(self.agent.parent)
+        before = snapshot(self.claude)
+        output = self.run_script("install", ok=False)
+        self.assertEqual(snapshot(self.claude), before)
+        self.assertIn("Everything was put back as it was", output)
+
     # Removing
 
     def test_uninstall_removes_what_was_installed(self):

@@ -4,6 +4,7 @@
 #   ~/.claude/agents/youtube-reader.md     its helper agent
 #
 # Anything already there is moved to ~/.claude/backups/youtube-<date>-<time>/ first.
+# If a step fails after that, everything is put back.
 #
 # Optional settings:
 #   CLAUDE_YOUTUBE_REF   a tag or branch to install; the default branch if unset
@@ -18,6 +19,9 @@ LIST_NAME=".installed-files"
 DOWNLOAD=""
 STAGE=""
 BACKUP=""
+NEW_BACKUPS=no
+HALF_MOVED=no
+UNDO=()  # three entries for each change: what was done, the path, the other place
 FINISHED=no
 
 fail() {
@@ -25,12 +29,42 @@ fail() {
     exit 1
 }
 
+# Undoes the changes in reverse order and says how that went.
+put_back() {
+    local i=${#UNDO[@]} path other left="$HALF_MOVED"
+    while [ "$i" -gt 0 ]; do
+        i=$((i - 3))
+        path="${UNDO[i + 1]}"
+        other="${UNDO[i + 2]}"
+        case "${UNDO[i]}" in
+            new) mv "$path" "$other" || left=yes ;;
+            moved) { [ ! -e "$path" ] && mv "$other" "$path"; } || left=yes ;;
+            link)
+                { [ ! -e "$path" ] && ln -s "$other" "$path"; } || {
+                    left=yes
+                    printf 'Make this link again: %s to %s\n' "$path" "$other" >&2
+                } ;;
+        esac
+    done
+    if [ -n "$BACKUP" ]; then
+        find "$BACKUP" -depth -type d -exec rmdir {} \; 2>/dev/null
+        if [ "$NEW_BACKUPS" = yes ]; then rmdir "$CLAUDE_DIR/backups" 2>/dev/null; fi
+    fi
+    if [ "$left" = yes ]; then
+        printf 'The installation did not finish, and not everything could be put back.\n' >&2
+        if [ -d "$BACKUP" ]; then
+            printf 'Your earlier files are in %s\n' "$BACKUP" >&2
+        fi
+    elif [ "${#UNDO[@]}" -gt 0 ]; then
+        printf 'The installation did not finish. Everything was put back as it was.\n' >&2
+    fi
+}
+
 clean_up() {
+    set +e
+    if [ "$FINISHED" = no ]; then put_back; fi
     if [ -n "$DOWNLOAD" ]; then rm -rf "${DOWNLOAD:?}"; fi
     if [ -n "$STAGE" ]; then rm -rf "${STAGE:?}"; fi
-    if [ "$FINISHED" = no ] && [ -n "$BACKUP" ]; then
-        printf 'The installation did not finish. Your earlier files are in %s\n' "$BACKUP" >&2
-    fi
 }
 
 sha256() {
@@ -43,14 +77,16 @@ sha256() {
 
 # Moves ~/.claude/$1 to the backup folder. Of a link, only the link is removed.
 set_aside() {
-    local path="$CLAUDE_DIR/$1" base n target
+    local path="$CLAUDE_DIR/$1" base n target place
     if [ -L "$path" ]; then
         target=$(readlink "$path")
         rm -f "$path"
+        UNDO+=(link "$path" "$target")
         printf 'Removed the link %s\n  What it pointed to is untouched: %s\n' "$path" "$target"
         REMOVED_LINK=yes
     elif [ -e "$path" ]; then
         if [ -z "$BACKUP" ]; then
+            [ -d "$CLAUDE_DIR/backups" ] || NEW_BACKUPS=yes
             base="$CLAUDE_DIR/backups/youtube-$(date +%Y%m%d-%H%M%S)"
             n=2
             BACKUP="$base"
@@ -59,10 +95,23 @@ set_aside() {
                 n=$((n + 1))
             done
         fi
-        mkdir -p "$(dirname "$BACKUP/$1")"
-        mv "$path" "$BACKUP/$1"
-        printf 'Moved your earlier %s\n  to %s\n' "$path" "$BACKUP/$1"
+        place="$BACKUP/$1"
+        mkdir -p "$(dirname "$place")"
+        if ! mv "$path" "$place"; then
+            # Between two disks a move is a copy and a delete. If only the delete failed, drop the copy.
+            if [ -f "$path" ] && [ -f "$place" ] && cmp -s "$path" "$place"; then rm -f "$place"; fi
+            if [ -e "$place" ]; then HALF_MOVED=yes; fi
+            fail "$path could not be moved, for the reason above. Close programs that use it, then try again."
+        fi
+        UNDO+=(moved "$path" "$place")
+        printf 'Moved your earlier %s\n  to %s\n' "$path" "$place"
     fi
+}
+
+# Moves $1 from the prepared copy to its place in ~/.claude.
+put_in_place() {
+    mv "$STAGE/$1" "$CLAUDE_DIR/$1" || fail "$CLAUDE_DIR/$1 could not be written."
+    UNDO+=(new "$CLAUDE_DIR/$1" "$STAGE/$1")
 }
 
 main() {
@@ -113,10 +162,10 @@ main() {
     # Swap. The old claude-youtube folder goes too, or both copies would load.
     set_aside "skills/youtube"
     set_aside "skills/claude-youtube"
-    mv "$STAGE/skills/youtube" "$CLAUDE_DIR/skills/youtube"
+    put_in_place "skills/youtube"
     if [ -f "$STAGE/agents/youtube-reader.md" ]; then
         set_aside "agents/youtube-reader.md"
-        mv "$STAGE/agents/youtube-reader.md" "$CLAUDE_DIR/agents/youtube-reader.md"
+        put_in_place "agents/youtube-reader.md"
     fi
     FINISHED=yes
 
