@@ -2,7 +2,7 @@
 
 A [Claude Code](https://claude.com/claude-code) skill for people who run a YouTube channel. It audits channels, finds video ideas, writes scripts, hooks, titles, descriptions and thumbnail briefs, plans Shorts and calendars, reads your Studio numbers, studies competitors, and plans monetisation under the rules that apply on your date.
 
-Version 1.0.0. Every rule and number in its reference files has a link and the date it was read. Numbers nobody could trace are gone. It costs nothing to run beyond Claude Code: there is no paid service in it, and no step that changes anything on YouTube.
+Version 1.0.0. Outside facts in its reference files carry a link and the date they were read; our own rules of thumb are marked as such. Numbers nobody could trace are gone. It costs nothing to run beyond Claude Code: there is no paid service in it, and no step that changes anything on YouTube.
 
 **Coming from 0.1.0?** Read [Upgrading](#upgrading-from-010) first.
 
