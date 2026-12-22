@@ -14,7 +14,7 @@ SIGNED_IN = """
 from google.oauth2.credentials import Credentials
 from pathlib import Path
 path = Path.home() / ".claude" / ".tmp" / "youtube_oauth_token.json"
-path.parent.mkdir(parents=True)
+path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps({"token": "FAKETOKEN", "refresh_token": "r", "client_id": "c",
                             "client_secret": "s", "expiry": "2999-01-01T00:00:00Z"}))
 """
@@ -71,6 +71,13 @@ class ApiErrorTest(ScriptCase, unittest.TestCase):
         result = self.run_script("search_competitor_videos.py", "cooking",
                                  answers=[("/search", 400, body)])
         self.assert_error(result, 400, "badRequest, API_KEY_INVALID")
+
+    def test_invalid_key_named_only_in_the_message(self):
+        body = api_error(400, "badRequest")
+        body["error"]["message"] = "API key not valid. Please pass a valid API key."
+        result = self.run_script("fetch_channel_data.py", "@someone", answers=[("/channels", 400, body)])
+        self.assert_error(result, 400, "badRequest, API_KEY_INVALID")
+        self.assertIn("YOUTUBE_API_KEY", self.assert_failed(result)["next_step"])
 
     def test_network_failure(self):
         for name in ("fetch_channel_data.py", "search_competitor_videos.py"):

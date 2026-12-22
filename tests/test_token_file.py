@@ -17,13 +17,14 @@ from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 later = datetime.datetime(2999, 1, 1)
 class Flow:
-    def run_local_server(self, port):
+    def run_local_server(self, port, timeout_seconds):
         return Credentials("FAKETOKEN", refresh_token="r", client_id="c",
                            client_secret="s", expiry=later)
 InstalledAppFlow.from_client_secrets_file = lambda *args, **kwargs: Flow()
 def refresh(self, request):
     self.token, self.expiry = "REFRESHED", later
 Credentials.refresh = refresh
+sys.stdin.isatty = lambda: True
 """
 
 
@@ -50,7 +51,7 @@ class TokenFileTest(ScriptCase, unittest.TestCase):
     def test_new_token(self):
         self.claude.mkdir()
         (self.claude / "youtube_client_secrets.json").write_text("{}")
-        self.run_ok("fetch_video_analytics.py", "abcdefghijk")
+        self.run_ok("utils/youtube_auth.py", "--login")
         self.assertEqual(json.loads(self.token.read_text())["token"], "FAKETOKEN")
         self.assert_private()
 

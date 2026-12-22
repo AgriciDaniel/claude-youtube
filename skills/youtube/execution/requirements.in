@@ -1,0 +1,7 @@
+# Input for requirements.txt. Update with:
+#   uv pip compile --universal --python-version 3.11 --generate-hashes requirements.in -o requirements.txt
+google-api-python-client
+google-auth-oauthlib
+yt-dlp[default]
+# Windows has no time zone data of its own; the quota counter needs it.
+tzdata; sys_platform == "win32"

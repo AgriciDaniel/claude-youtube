@@ -1,183 +1,196 @@
 """
-YouTube Data API v3 quota tracker.
+Count YouTube Data API calls for today, so that a run can stop before the limit.
 
-Tracks unit consumption per operation and warns before quota exhaustion.
-Daily quota: 10,000 units, resets at midnight Pacific Time.
+Google gives a project three separate daily limits, reset at midnight Pacific Time:
+100 search.list calls, 100 videos.insert calls, and 10,000 units for everything else.
+Source: https://developers.google.com/youtube/v3/determine_quota_cost (read 2026-12-22)
 
-Quota costs:
-    search.list    = 100 units
-    videos.list    = 1 unit
-    channels.list  = 1 unit
-    playlistItems.list = 1 unit
-    commentThreads.list = 1 unit
-    videos.insert  = 100 units
-
-Usage:
-    python execution/utils/quota_tracker.py --check
-    python execution/utils/quota_tracker.py --consume search.list
-    python execution/utils/quota_tracker.py --consume videos.list --count 10
-    python execution/utils/quota_tracker.py --reset
+This is a local count of what these scripts sent. Google Cloud console has the real one.
 """
 
-import argparse
-import json
 import sys
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-TMP_DIR = Path.home() / ".claude" / ".tmp"
-DAILY_QUOTA = 10000
-WARN_THRESHOLD = 0.80  # Warn at 80% consumed
+sys.dont_write_bytecode = True  # leave nothing in the skill folder
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from utils.common import (
+    TMP_DIR, Parser, emit, fail, load_state, notice, positive_int, save_state, start,
+)
 
-OPERATION_COSTS = {
-    "search.list": 100,
-    "videos.list": 1,
-    "channels.list": 1,
-    "playlistItems.list": 1,
-    "commentThreads.list": 1,
-    "captions.list": 1,
-    "playlists.list": 1,
-    "videos.insert": 100,
+LIMITS = {"search": 100, "insert": 100, "units": 10000}
+WARN_PERCENT = 80
+
+# Operation: (which limit it counts against, cost of one request)
+OPERATIONS = {
+    "search.list": ("search", 1),
+    "videos.insert": ("insert", 1),
+    "videos.list": ("units", 1),
+    "channels.list": ("units", 1),
+    "playlistItems.list": ("units", 1),
+    "playlists.list": ("units", 1),
+    "commentThreads.list": ("units", 1),
+    "captions.list": ("units", 50),
 }
 
-PACIFIC_OFFSET = timedelta(hours=-8)  # PST (approximate; doesn't handle DST)
+
+def pacific_now(utc_now=None):
+    """Return (Pacific time, warning). Without time zone data it uses UTC-8 and says so."""
+    utc_now = utc_now or datetime.now(timezone.utc)
+    try:
+        return utc_now.astimezone(ZoneInfo("America/Los_Angeles")), None
+    except ZoneInfoNotFoundError:
+        return utc_now.astimezone(timezone(timedelta(hours=-8))), (
+            "No time zone data on this system, so the day may switch one hour late in "
+            "summer. Installing the Python package tzdata fixes it.")
 
 
-def _pacific_date():
-    """Return current date in Pacific Time."""
-    utc_now = datetime.now(timezone.utc)
-    pacific_now = utc_now + PACIFIC_OFFSET
-    return pacific_now.strftime("%Y-%m-%d")
+def _load():
+    """Return (path, date, requests per operation, time zone warning) for today.
+
+    Files of older versions hold the same "operations" list, so they still load.
+    """
+    now, warning = pacific_now()
+    date = now.strftime("%Y-%m-%d")
+    path = TMP_DIR / f"youtube_quota_{date}.json"
+    saved = (load_state(path) or {}).get("operations")
+    operations = {name: count for name, count in (saved if isinstance(saved, dict) else {}).items()
+                  if name in OPERATIONS and type(count) is int and count > 0}
+    return path, date, operations, warning
 
 
-def _quota_file():
-    """Return path to today's quota file."""
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
-    return TMP_DIR / f"youtube_quota_{_pacific_date()}.json"
+def _counters(operations):
+    used = dict.fromkeys(LIMITS, 0)
+    for name, count in operations.items():
+        counter, cost = OPERATIONS[name]
+        used[counter] += cost * count
+    return {name: {"used": used[name], "limit": limit, "remaining": max(limit - used[name], 0)}
+            for name, limit in LIMITS.items()}
 
 
-def _load_quota():
-    """Load today's quota state."""
-    path = _quota_file()
-    if path.exists():
-        with open(path) as f:
-            return json.load(f)
-    return {"date": _pacific_date(), "consumed": 0, "operations": {}}
+def _save(path, date, operations):
+    save_state(path, {"date": date, "consumed": _counters(operations)["units"]["used"],
+                      "operations": operations})
 
 
-def _save_quota(data):
-    """Save quota state."""
-    path = _quota_file()
-    with open(path, "w") as f:
-        json.dump(data, f, indent=2)
+def _warnings(counters, extra=None):
+    found = [f"{name}: {c['used']} of {c['limit']} used today" for name, c in counters.items()
+             if c["used"] * 100 >= c["limit"] * WARN_PERCENT]
+    if extra:
+        found.append(extra)
+    return {"warning": ". ".join(found)} if found else {}
 
 
-def get_remaining():
-    """Return remaining quota units for today."""
-    data = _load_quota()
-    return DAILY_QUOTA - data["consumed"]
+def _unknown(operation):
+    return {"error": f"Unknown operation '{operation}'",
+            "next_step": "Use one of: " + ", ".join(sorted(OPERATIONS))}
+
+
+def _too_much(operation, count, counter, state):
+    return {
+        "error": f"{operation} x {count} needs {OPERATIONS[operation][1] * count} of the "
+                 f"'{counter}' limit, but {state['remaining']} of {state['limit']} are left today",
+        "next_step": "Ask for less, or wait for the reset at midnight Pacific Time.",
+    }
 
 
 def check_quota(operation=None, count=1):
-    """Check if an operation can be performed within quota.
-
-    Returns dict with status, remaining units, and warning if applicable.
-    """
-    data = _load_quota()
-    remaining = DAILY_QUOTA - data["consumed"]
-    used_pct = data["consumed"] / DAILY_QUOTA
-
+    """Report today's counters, and whether an operation still fits."""
+    if operation and operation not in OPERATIONS:
+        return {**_unknown(operation), "can_execute": False}
+    _, date, operations, zone_warning = _load()
+    counters = _counters(operations)
+    units = counters["units"]
     result = {
-        "date": data["date"],
-        "consumed": data["consumed"],
-        "remaining": remaining,
-        "daily_quota": DAILY_QUOTA,
-        "used_percent": round(used_pct * 100, 1),
+        "date": date,
+        "resets": "midnight Pacific Time",
+        "counters": counters,
+        "consumed": units["used"],
+        "remaining": units["remaining"],
+        "daily_quota": units["limit"],
+        "used_percent": round(units["used"] / units["limit"] * 100, 1),
+        "note": "Local count of requests from these scripts only.",
+        **_warnings(counters, zone_warning),
     }
-
-    if used_pct >= WARN_THRESHOLD:
-        result["warning"] = (
-            f"Quota {result['used_percent']}% consumed. "
-            f"Only {remaining} units remaining. Use sparingly."
-        )
-
     if operation:
-        cost = OPERATION_COSTS.get(operation, 0)
-        total_cost = cost * count
-        result["operation"] = operation
-        result["operation_cost"] = total_cost
-        result["can_execute"] = total_cost <= remaining
-
+        counter, cost = OPERATIONS[operation]
+        result.update(operation=operation, operation_cost=cost * count, counter=counter,
+                      can_execute=cost * count <= counters[counter]["remaining"])
         if not result["can_execute"]:
-            result["error"] = (
-                f"Operation {operation} (×{count}) costs {total_cost} units "
-                f"but only {remaining} remaining. Defer to tomorrow."
-            )
-
+            result.update(_too_much(operation, count, counter, counters[counter]))
     return result
 
 
 def consume_quota(operation, count=1):
-    """Record quota consumption for an operation.
+    """Record requests. Refuses, without recording, when they do not fit in today's limit."""
+    if operation not in OPERATIONS:
+        return _unknown(operation)
+    path, date, operations, zone_warning = _load()
+    counter, cost = OPERATIONS[operation]
+    state = _counters(operations)[counter]
+    if cost * count > state["remaining"]:
+        return {**_too_much(operation, count, counter, state), "remaining": state["remaining"]}
+    operations[operation] = operations.get(operation, 0) + count
+    _save(path, date, operations)
+    counters = _counters(operations)
+    return {"operation": operation, "counter": counter, "units_consumed": cost * count,
+            "remaining": counters[counter]["remaining"], **_warnings(counters, zone_warning)}
 
-    Returns dict with updated quota state.
-    """
-    cost = OPERATION_COSTS.get(operation, 0)
-    if cost == 0:
-        return {"warning": f"Unknown operation '{operation}'. No quota consumed."}
 
-    total_cost = cost * count
-    data = _load_quota()
-    remaining = DAILY_QUOTA - data["consumed"]
+class Calls:
+    """Send Data API requests and count each one once, as Google does."""
 
-    if total_cost > remaining:
-        return {
-            "error": f"Quota exceeded. Need {total_cost} units, only {remaining} available.",
-            "remaining": remaining,
-            "consumed": data["consumed"],
-        }
+    def __init__(self):
+        self.used = dict.fromkeys(LIMITS, 0)
 
-    data["consumed"] += total_cost
-    op_key = operation
-    data["operations"][op_key] = data["operations"].get(op_key, 0) + count
-    _save_quota(data)
+    def execute(self, request, operation):
+        answered = True
+        try:
+            return request.execute()
+        except Exception as e:
+            # Google also counts refused requests. One that got no answer is not counted.
+            answered = hasattr(e, "resp")
+            raise
+        finally:
+            if answered:
+                path, date, operations, _ = _load()
+                operations[operation] = operations.get(operation, 0) + 1
+                _save(path, date, operations)
+                counter, cost = OPERATIONS[operation]
+                self.used[counter] += cost
 
-    new_remaining = DAILY_QUOTA - data["consumed"]
-    result = {
-        "operation": operation,
-        "units_consumed": total_cost,
-        "remaining": new_remaining,
-        "used_percent": round(data["consumed"] / DAILY_QUOTA * 100, 1),
-    }
+    def summary(self):
+        return {"quota_consumed": self.used["units"], "search_calls_used": self.used["search"]}
 
-    if data["consumed"] / DAILY_QUOTA >= WARN_THRESHOLD:
-        result["warning"] = (
-            f"Quota {result['used_percent']}% consumed. "
-            f"Only {new_remaining} units remaining."
-        )
 
-    return result
+def require(operation, count):
+    """Stop the script when today's limit has no room for these requests."""
+    state = check_quota(operation, count)
+    if not state["can_execute"]:
+        fail(state["error"], state["next_step"])
+    if "warning" in state:
+        notice(warning=state["warning"])
+    return state
 
 
 def reset_quota():
-    """Force reset today's quota (for testing only)."""
-    data = {"date": _pacific_date(), "consumed": 0, "operations": {}}
-    _save_quota(data)
-    return {"status": "reset", "date": data["date"], "remaining": DAILY_QUOTA}
+    """Set today's local count back to zero. Google's own count does not change."""
+    path, date, _, _ = _load()
+    _save(path, date, {})
+    return {"status": "reset", "date": date, "consumed": 0}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="YouTube API quota tracker")
-    parser.add_argument("--check", action="store_true",
-                        help="Check current quota status")
-    parser.add_argument("--consume", type=str,
-                        help="Record quota consumption for an operation")
-    parser.add_argument("--count", type=int, default=1,
-                        help="Number of operations (default: 1)")
+    start()
+    parser = Parser("Show or change today's local count of YouTube Data API use.")
+    parser.add_argument("--check", action="store_true", help="show the three counters")
+    parser.add_argument("--consume", metavar="OP", help="record an operation, for example search.list")
+    parser.add_argument("--can-afford", metavar="OP", help="check whether an operation still fits today")
+    parser.add_argument("--count", type=positive_int, default=1,
+                        help="number of requests for --consume and --can-afford (default: 1)")
     parser.add_argument("--reset", action="store_true",
-                        help="Reset quota counter (testing only)")
-    parser.add_argument("--can-afford", type=str,
-                        help="Check if operation is affordable")
+                        help="set the local count to zero; Google's count does not change")
     args = parser.parse_args()
 
     if args.reset:
@@ -189,12 +202,12 @@ def main():
     elif args.check:
         result = check_quota()
     else:
-        parser.print_help()
-        return
+        parser.error("choose --check, --consume, --can-afford or --reset")
 
-    print(json.dumps(result, indent=2))
     if "error" in result:
+        notice(**result)
         sys.exit(1)
+    emit(result)
 
 
 if __name__ == "__main__":

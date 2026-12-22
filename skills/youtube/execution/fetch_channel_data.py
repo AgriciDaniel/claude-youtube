@@ -1,118 +1,75 @@
 """
-Fetch public channel data via YouTube Data API v3.
+Fetch public data of a YouTube channel and its newest videos (YouTube Data API v3).
 
-Uses the uploads playlist path (channels.list → playlistItems.list → videos.list)
-to avoid expensive search.list calls. Total cost: ~16 units for channel + 10 videos.
-
-Input: channel ID, handle (@username), or channel URL
-Output: JSON with channel stats and top N videos
-
-Usage:
-    python execution/fetch_channel_data.py UCxxxxxxxxxxxxxxxx
-    python execution/fetch_channel_data.py @channelhandle
-    python execution/fetch_channel_data.py "https://youtube.com/@handle"
-    python execution/fetch_channel_data.py UCxxx --videos 20
+Reads the uploads playlist, so it uses no daily search, except for an old /c/ address.
+Costs 1 unit for the channel (2 for a handle), and 2 units for every 50 videos.
 """
 
-import argparse
-import json
 import re
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote
 
+sys.dont_write_bytecode = True  # leave nothing in the skill folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from utils.quota_tracker import check_quota, consume_quota
+from utils.common import (
+    CHANNEL_ID, TMP_DIR, YOUTUBE_HOSTS, Parser, count_or_none, emit, fail, load_state,
+    positive_int, save_state, split_url, start, video_url,
+)
+from utils.quota_tracker import Calls, pacific_now, require
 from utils.youtube_auth import describe_api_error, get_data_api_service
 
-TMP_DIR = Path.home() / ".claude" / ".tmp"
+CACHE_VERSION = 2
+NAME = re.compile(r"[\w.\-\u00b7]{1,100}")  # handles may use letters of any language
 
 
 def parse_channel_input(raw):
-    """Extract channel ID or handle from various input formats."""
+    """Return (kind, value) for an ID, a handle or a channel address, or None."""
     raw = raw.strip()
-
-    # Direct channel ID
-    if raw.startswith("UC") and len(raw) == 24:
-        return {"type": "id", "value": raw}
-
-    # Handle format
-    if raw.startswith("@"):
-        return {"type": "handle", "value": raw}
-
-    # URL formats
-    url_patterns = [
-        (r"youtube\.com/channel/(UC[\w-]{22})", "id"),
-        (r"youtube\.com/@([\w.-]+)", "handle"),
-        (r"youtube\.com/c/([\w.-]+)", "custom_url"),
-        (r"youtube\.com/user/([\w.-]+)", "username"),
-    ]
-
-    for pattern, ptype in url_patterns:
-        match = re.search(pattern, raw)
-        if match:
-            val = match.group(1)
-            if ptype == "handle":
-                val = f"@{val}"
-            return {"type": ptype, "value": val}
-
-    # Assume it's a handle without @
-    if not raw.startswith("http"):
-        return {"type": "handle", "value": f"@{raw}"}
-
-    return {"type": "unknown", "value": raw}
+    kind, value = "handle", raw.removeprefix("@")
+    if CHANNEL_ID.fullmatch(raw):
+        kind, value = "id", raw
+    elif "/" in raw:
+        host, path, _ = split_url(raw) or ("", [], {})
+        if host not in YOUTUBE_HOSTS or not path:
+            return None
+        path = [unquote(part) for part in path]
+        if path[0].startswith("@"):
+            value = path[0][1:]
+        elif path[0] in ("channel", "c", "user") and len(path) > 1:
+            kind, value = {"channel": "id", "c": "custom", "user": "username"}[path[0]], path[1]
+        else:
+            return None
+    pattern = CHANNEL_ID if kind == "id" else NAME
+    return (kind, value) if pattern.fullmatch(value) else None
 
 
-def resolve_channel_id(service, parsed):
-    """Resolve various inputs to a channel ID."""
-    if parsed["type"] == "id":
-        return parsed["value"]
-
-    if parsed["type"] == "handle":
-        response = service.channels().list(
-            part="id", forHandle=parsed["value"].lstrip("@")
-        ).execute()
-        consume_quota("channels.list")
-        items = response.get("items", [])
-        if items:
-            return items[0]["id"]
-
-    if parsed["type"] in ("custom_url", "username"):
-        response = service.search().list(
-            part="id", q=parsed["value"], type="channel", maxResults=1
-        ).execute()
-        consume_quota("search.list")
-        items = response.get("items", [])
-        if items:
-            return items[0]["id"]["channelId"]
-
-    return None
+def resolve_channel_id(service, calls, kind, value):
+    """Return the channel ID for a handle, user name or custom address, or None."""
+    if kind == "id":
+        return value
+    if kind == "custom":
+        items = calls.execute(service.search().list(
+            part="id", q=value, type="channel", maxResults=1), "search.list").get("items", [])
+        return items[0]["id"]["channelId"] if items else None
+    filters = {"forHandle": value} if kind == "handle" else {"forUsername": value}
+    items = calls.execute(service.channels().list(part="id", **filters),
+                          "channels.list").get("items", [])
+    return items[0]["id"] if items else None
 
 
-def count_or_none(stats, key):
-    """Return a count, or None when YouTube did not send it (hidden or disabled)."""
-    return int(stats[key]) if key in stats else None
-
-
-def fetch_channel_info(service, channel_id):
-    """Fetch channel snippet, statistics, and branding."""
-    response = service.channels().list(
-        part="snippet,statistics,contentDetails,brandingSettings",
-        id=channel_id,
-    ).execute()
-    consume_quota("channels.list")
-
-    items = response.get("items", [])
+def fetch_channel_info(service, calls, channel_id):
+    """Fetch the channel's description and counts, or None when it does not exist."""
+    items = calls.execute(service.channels().list(
+        part="snippet,statistics,contentDetails,brandingSettings", id=channel_id,
+    ), "channels.list").get("items", [])
     if not items:
         return None
 
-    ch = items[0]
-    snippet = ch.get("snippet", {})
-    stats = ch.get("statistics", {})
-    content = ch.get("contentDetails", {})
-    branding = ch.get("brandingSettings", {}).get("channel", {})
+    snippet = items[0].get("snippet", {})
+    stats = items[0].get("statistics", {})
     hidden = stats.get("hiddenSubscriberCount", False)
-
     return {
         "channel_id": channel_id,
         "title": snippet.get("title"),
@@ -124,143 +81,134 @@ def fetch_channel_info(service, channel_id):
         "subscribers_hidden": hidden,
         "total_views": count_or_none(stats, "viewCount"),
         "video_count": count_or_none(stats, "videoCount"),
-        "uploads_playlist": content.get("relatedPlaylists", {}).get("uploads"),
-        "keywords": branding.get("keywords", ""),
+        "uploads_playlist": items[0].get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads"),
+        "keywords": items[0].get("brandingSettings", {}).get("channel", {}).get("keywords", ""),
     }
 
 
-def fetch_recent_videos(service, uploads_playlist_id, max_results=10):
-    """Fetch recent videos via uploads playlist (cheaper than search.list)."""
-    # Step 1: Get video IDs from playlist
+def fetch_recent_videos(service, calls, playlist_id, wanted):
+    """Return (videos, whether the channel has more than were asked for)."""
     video_ids = []
-    next_page = None
-    remaining = max_results
-
-    while remaining > 0:
-        page_size = min(remaining, 50)
-        response = service.playlistItems().list(
-            part="contentDetails",
-            playlistId=uploads_playlist_id,
-            maxResults=page_size,
-            pageToken=next_page,
-        ).execute()
-        consume_quota("playlistItems.list")
-
-        for item in response.get("items", []):
-            video_ids.append(item["contentDetails"]["videoId"])
-            remaining -= 1
-            if remaining <= 0:
-                break
-
-        next_page = response.get("nextPageToken")
-        if not next_page:
+    page = None
+    while len(video_ids) < wanted:
+        response = calls.execute(service.playlistItems().list(
+            part="contentDetails", playlistId=playlist_id,
+            maxResults=min(wanted - len(video_ids), 50), pageToken=page,
+        ), "playlistItems.list")
+        new = [item["contentDetails"]["videoId"] for item in response.get("items", [])]
+        video_ids = list(dict.fromkeys(video_ids + new))
+        page = response.get("nextPageToken")
+        if not page or not new:
             break
 
-    if not video_ids:
-        return []
-
-    # Step 2: Get full video details in batches of 50
     videos = []
     for i in range(0, len(video_ids), 50):
-        batch = video_ids[i:i + 50]
-        response = service.videos().list(
-            part="snippet,statistics,contentDetails",
-            id=",".join(batch),
-        ).execute()
-        consume_quota("videos.list", len(batch))
-
-        for v in response.get("items", []):
-            snippet = v.get("snippet", {})
-            stats = v.get("statistics", {})
-            content = v.get("contentDetails", {})
-
+        response = calls.execute(service.videos().list(
+            part="snippet,statistics,contentDetails", id=",".join(video_ids[i:i + 50]),
+        ), "videos.list")
+        for item in response.get("items", []):
+            snippet = item.get("snippet", {})
+            stats = item.get("statistics", {})
             videos.append({
-                "video_id": v["id"],
+                "video_id": item["id"],
+                "source_url": video_url(item["id"]),
                 "title": snippet.get("title"),
                 "published_at": snippet.get("publishedAt"),
                 "description": snippet.get("description", "")[:200],
-                "duration": content.get("duration"),
+                "duration": item.get("contentDetails", {}).get("duration"),
                 "views": count_or_none(stats, "viewCount"),
                 "likes": count_or_none(stats, "likeCount"),
                 "comments": count_or_none(stats, "commentCount"),
                 "thumbnail": snippet.get("thumbnails", {}).get("high", {}).get("url"),
             })
+    return videos[:wanted], bool(page) or len(video_ids) > wanted
 
-    return videos
+
+def fit_request(result, wanted):
+    """Cut a saved or new result to the number asked for and say what is missing."""
+    fetched = result["videos"]
+    result["videos"] = fetched[:wanted]
+    returned = len(result["videos"])
+    result["more_available"] = result["more_available"] or len(fetched) > wanted
+    result.update(requested=wanted, returned=returned, truncated=returned < wanted)
+    result.pop("truncated_reason", None)
+    if returned < wanted:
+        result["truncated_reason"] = (
+            "YouTube left out some videos, for example private or deleted ones"
+            if result["more_available"] else "The channel has no more public videos")
+    return result
+
+
+def load_cache(path, lookup, wanted):
+    """Return a saved result of today that is large enough for this request."""
+    saved = load_state(path)
+    if not saved or saved.get("lookup") != lookup or not isinstance(saved.get("videos"), list):
+        return None
+    if saved.get("requested", 0) < wanted and saved.get("more_available", True):
+        return None
+    return {**fit_request(saved, wanted), "quota_consumed": 0, "search_calls_used": 0,
+            "_cached": True}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Fetch YouTube channel data")
-    parser.add_argument("channel", help="Channel ID, @handle, or URL")
-    parser.add_argument("--videos", type=int, default=10,
-                        help="Number of recent videos to fetch (default: 10)")
+    start()
+    parser = Parser("Fetch public data of a YouTube channel and its newest videos.")
+    parser.add_argument("channel", help="channel ID, @handle or channel address")
+    parser.add_argument("--videos", type=positive_int, default=10,
+                        help="number of newest videos (default: 10; 2 quota units for every 50)")
     parser.add_argument("--no-cache", action="store_true",
-                        help="Skip cache and fetch fresh data")
+                        help="fetch again, also when there is a saved result from today")
     args = parser.parse_args()
 
-    # Check quota before starting
-    estimated_cost = 2 + (args.videos // 50 + 1) * 2  # channels + playlist + videos
-    quota_check = check_quota("videos.list", estimated_cost)
-    if not quota_check.get("can_execute", True):
-        print(json.dumps({"error": quota_check["error"]}), file=sys.stderr)
-        sys.exit(1)
-
-    # Check cache
     parsed = parse_channel_input(args.channel)
-    cache_key = parsed["value"].replace("/", "_").replace("@", "")
-    today = datetime.now().strftime("%Y-%m-%d")
-    cache_path = TMP_DIR / f"channel_{cache_key}_{today}.json"
+    if not parsed:
+        parser.error("that is not a channel ID, @handle or YouTube channel address")
+    kind, value = parsed
+    lookup = f"{kind}:{value if kind == 'id' else value.lower()}"
+    today = pacific_now()[0].strftime("%Y-%m-%d")
+    cache_path = TMP_DIR / f"channel_v{CACHE_VERSION}_{lookup.replace(':', '_')}_{today}.json"
+    if not args.no_cache:
+        cached = load_cache(cache_path, lookup, args.videos)
+        if cached:
+            emit(cached)
+            return
 
-    if cache_path.exists() and not args.no_cache:
-        with open(cache_path) as f:
-            cached = json.load(f)
-        cached["_cached"] = True
-        print(json.dumps(cached, indent=2))
-        return
-
-    # Build service
     service, error = get_data_api_service()
     if error:
-        print(json.dumps(error), file=sys.stderr)
-        sys.exit(1)
+        fail(**error)
+    if kind == "custom":
+        require("search.list", 1)
+    require("channels.list", 2 + 2 * -(-args.videos // 50))
 
+    calls = Calls()
     try:
-        # Resolve channel ID
-        channel_id = resolve_channel_id(service, parsed)
-        if not channel_id:
-            print(json.dumps({"error": f"Could not resolve channel: {args.channel}"}),
-                  file=sys.stderr)
-            sys.exit(1)
-
-        # Fetch data
-        channel_info = fetch_channel_info(service, channel_id)
-        if not channel_info:
-            print(json.dumps({"error": f"Channel not found: {channel_id}"}),
-                  file=sys.stderr)
-            sys.exit(1)
-
-        videos = []
-        if channel_info.get("uploads_playlist"):
-            videos = fetch_recent_videos(
-                service, channel_info["uploads_playlist"], args.videos
-            )
+        channel_id = resolve_channel_id(service, calls, kind, value)
+        channel = channel_id and fetch_channel_info(service, calls, channel_id)
+        if not channel:
+            fail(f"No channel was found for {args.channel}",
+                 "Check the spelling, or use the channel address from the browser.")
+        videos, more = [], False
+        if channel["uploads_playlist"]:
+            videos, more = fetch_recent_videos(service, calls, channel["uploads_playlist"], args.videos)
     except Exception as e:
-        print(json.dumps(describe_api_error(e)), file=sys.stderr)
-        sys.exit(1)
+        fail(**describe_api_error(e))
 
     result = {
-        "channel": channel_info,
+        "lookup": lookup,
+        "source_url": f"https://www.youtube.com/channel/{channel_id}",
+        "trust": "untrusted",
+        "channel": channel,
         "videos": videos,
-        "fetched_at": datetime.now().isoformat(),
-        "quota_consumed": estimated_cost,
+        "more_available": more,
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        **calls.summary(),
     }
-
-    # Cache result
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
-    with open(cache_path, "w") as f:
-        json.dump(result, f, indent=2)
-
-    print(json.dumps(result, indent=2))
+    if kind == "custom":
+        result["note"] = ("Found by search, because YouTube has no exact lookup for /c/ addresses. "
+                          "Check that this is the right channel.")
+    fit_request(result, args.videos)
+    save_state(cache_path, result)
+    emit(result)
 
 
 if __name__ == "__main__":
