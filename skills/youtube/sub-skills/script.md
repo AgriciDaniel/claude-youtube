@@ -15,6 +15,7 @@ A full script to speak and film, planned so that viewers have a reason to stay, 
 | Title and thumbnail idea | Helps | The opening confirms them |
 | Tone (else conversational) | Helps | |
 | Goal of the call to action (else the next video) | Helps | One goal for each video |
+| Narration: one speaker (default), several characters, or a narrator with characters | Helps | For stories, sketches and audio drama |
 
 With a topic only, ask in one message for the creator's own part, the length and the audience. If nobody can answer, write the script, say in the first line that it is generic, and mark the two or three places where their own test, story or view belongs.
 
@@ -38,9 +39,11 @@ With a topic only, ask in one message for the creator's own part, the length and
 
 **Sponsored part.** Write the disclosure to be spoken before or as the part starts, and the text for the screen. Praise only what the creator has really tried.
 
+**Several voices.** Only if the user asks for characters. Give each one a wish and a way of speaking that a listener can tell apart without the picture. The narrator says only what cannot be heard or seen. Put the speaker's name in capitals before every line. Real people get no invented words, unless it is clearly satire and the user wants it. This skill writes the script; it makes no voices.
+
 ## Output
 
-1. **Overview:** topic, audience, promise, payoff, what only this creator adds, target length and word budget.
+1. **Overview:** topic, audience, promise, payoff, what only this creator adds, target length and word budget. With several voices, a cast table: name, role, wish, way of speaking.
 2. **Script:** sections with start and end time. In each, the words to speak as plain paragraphs, and cues on their own lines: `[PICTURE]`, `[B-ROLL]`, `[TEXT ON SCREEN]`, `[SOUND]`, `[PACE]`.
    - Opening
    - First useful result
@@ -62,6 +65,7 @@ Times are planned until the video is cut. Tell the user to set the chapters from
 - [ ] Section times join without gaps and end at the target length.
 - [ ] The opening keeps the promise of the title, and every question raised is answered.
 - [ ] At least one part could come only from this creator, or the script says that it is generic.
+- [ ] With several voices, every line has a speaker, and every speaker is in the cast table.
 - [ ] No invented source, quote or result; every open one is marked and listed.
 - [ ] No percentage or promise for how many viewers will stay.
 - [ ] Listed as not checked: facts without an opened source, and whether the creator can film what the cues ask for.

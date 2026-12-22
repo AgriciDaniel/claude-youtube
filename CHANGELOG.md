@@ -24,6 +24,10 @@ The first release with a version you can install as a plugin. Every reference fi
 * **Fixed limits** for click rate and retention, income tables, growth multipliers and best upload days are gone. YouTube says otherwise or no source could be found.
 * **Missing data** is reported as missing. The competitor study no longer has to invent an audience section, and the audit gives no grade without data.
 
+### New
+
+* `/youtube script` can write for several characters, or for a narrator with characters, when you ask for it. The idea came from saqwild in #1.
+
 ### Scripts
 
 * Transcripts use the creator's own subtitles first, understand short time stamps and drop the repeated lines of automatic captions. Reported by [mlubbad](https://github.com/mlubbad) in #6.
