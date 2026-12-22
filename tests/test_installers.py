@@ -8,6 +8,7 @@ from a pipe by bash, or through Invoke-Expression by PowerShell if it is there.
 """
 
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -164,6 +165,26 @@ class InstallerTests:
         self.assertEqual(len(self.backups()), 2)
         self.assertEqual((self.backups()[0] / "skills" / "youtube" / "SKILL.md").read_text(),
                          "edited")
+
+    def test_paid_servers_from_the_old_readme_are_named_and_left(self):
+        settings, state = self.claude / "settings.json", self.home / ".claude.json"
+        server = {"command": "x", "env": {"PASSWORD": "not for the screen"}}
+        write(settings, json.dumps({"mcpServers": {"nanobanana": server}}))
+        write(state, json.dumps({"projects": {"/p": {"mcpServers": {"dataforseo": server}}}}, indent=2))
+        before = settings.read_bytes(), state.read_bytes()
+        output = self.run_script("install")
+        self.assert_installed()
+        self.assertIn(f"{settings} still names the MCP server nanobanana.", output)
+        self.assertIn(f"{state} still names the MCP server dataforseo.", output)
+        self.assertEqual(output.count("still names"), 2)
+        self.assertIn("claude mcp remove", output)
+        self.assertNotIn("not for the screen", output)
+        self.assertEqual((settings.read_bytes(), state.read_bytes()), before)
+
+    def test_no_note_without_a_server_of_that_name(self):
+        write(self.claude / "settings.json", json.dumps(
+            {"permissions": {"allow": ["mcp__dataforseo__x"]}, "mcpServers": {"other": {"args": ["nanobanana"]}}}))
+        self.assertNotIn("still names", self.run_script("install"))
 
     def test_failed_download_changes_nothing(self):
         missing = (self.root / "no such repo").as_uri()

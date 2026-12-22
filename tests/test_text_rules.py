@@ -20,6 +20,8 @@ UPGRADING = "Upgrading from 0.1.0"
 
 # The tools that version 1.0.0 removed.
 REMOVED = re.compile(r"data[ -]?for[ -]?seo|nano[ -]?banana|generate_image\b|\bserp_\w+|\bkw_data_\w+", re.I)
+# The installers look for two of them in a person's settings, to say that they are still there.
+LOOKS_FOR = {"install.sh": 'OLD_SERVERS="dataforseo nanobanana"', "install.ps1": '$oldServers = @("dataforseo", "nanobanana")'}
 # Services that cost money or need an account. A study by one of them is a source, not a tool.
 SERVICES = re.compile(r"serpapi|serper\.dev|firecrawl|\bapify\b|bright ?data|scrapingbee|eleven ?labs|heygen|"
                       r"midjourney|replicate\.com|\bfal\.ai|semrush|ahrefs|vidiq|tubebuddy|\bmcp__\w+", re.I)
@@ -101,6 +103,8 @@ def paid_tools(files):
     for name, text in files.items():
         if name == "README.md":
             text = without_section(text, UPGRADING)
+        if name in LOOKS_FOR:
+            text = "\n".join("" if line.strip() == LOOKS_FOR[name] else line for line in text.split("\n"))
         if name != "CHANGELOG.md" and not name.startswith("tests/"):
             found += hits(REMOVED, name, text)
         if is_instruction(name):

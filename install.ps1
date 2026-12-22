@@ -17,6 +17,7 @@ function Install-ClaudeYouTube {
     $ErrorActionPreference = "Stop"
     $homeRepo = "https://github.com/AgriciDaniel/claude-youtube"
     $listName = ".installed-files"
+    $oldServers = @("dataforseo", "nanobanana")
     $state = @{ Backup = ""; NewBackups = $false; HalfMoved = $false; RemovedLink = $false }
     $undo = New-Object System.Collections.ArrayList  # what was done, the path, the other place
 
@@ -210,6 +211,23 @@ function Install-ClaudeYouTube {
     if ($state.RemovedLink) {
         Write-Host "To run from your own checkout again, uninstall and then link the new folder names:"
         Write-Host "  <checkout>\skills\youtube  and  <checkout>\agents\youtube-reader.md"
+    }
+    # The README of 0.1.0 had people add two paid MCP servers. Only looks for their names and changes nothing.
+    $found = $false
+    foreach ($file in @((Join-Path $claudeDir "settings.json"), (Join-Path $env:USERPROFILE ".claude.json"))) {
+        foreach ($server in $oldServers) {
+            try {
+                $named = Select-String -LiteralPath $file -Pattern "`"$server`"\s*:\s*\{" -Quiet -ErrorAction Stop
+            } catch { $named = $false }  # no such file, or it cannot be read
+            if ($named) {
+                Write-Host "Note: $file still names the MCP server $server."
+                $found = $true
+            }
+        }
+    }
+    if ($found) {
+        Write-Host "This skill no longer uses it, and its calls can cost money. If nothing else needs it, remove it:"
+        Write-Host "run `"claude mcp remove <name>`", or take its entry out of that file."
     }
     Write-Host "Start a new Claude Code session and type: /youtube audit"
     Write-Host "To uninstall: irm $homeRepo/raw/HEAD/uninstall.ps1 | iex"

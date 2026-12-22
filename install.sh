@@ -16,6 +16,7 @@ set -euo pipefail
 
 HOME_REPO="https://github.com/AgriciDaniel/claude-youtube"
 LIST_NAME=".installed-files"
+OLD_SERVERS="dataforseo nanobanana"
 DOWNLOAD=""
 STAGE=""
 BACKUP=""
@@ -122,6 +123,23 @@ warn_about_config_dir() {
     fi
 }
 
+# The README of 0.1.0 had people add two paid MCP servers. Only looks for their names and changes nothing.
+name_old_servers() {
+    local file server found=no
+    for file in "$CLAUDE_DIR/settings.json" "$HOME/.claude.json"; do
+        for server in $OLD_SERVERS; do
+            if grep -Eiq "\"$server\"[[:space:]]*:[[:space:]]*[{]" "$file" 2>/dev/null; then
+                printf 'Note: %s still names the MCP server %s.\n' "$file" "$server"
+                found=yes
+            fi
+        done
+    done
+    if [ "$found" = yes ]; then
+        printf 'This skill no longer uses it, and its calls can cost money. If nothing else needs it, remove it:\n'
+        printf 'run "claude mcp remove <name>", or take its entry out of that file.\n'
+    fi
+}
+
 main() {
     local repo="${CLAUDE_YOUTUBE_REPO:-$HOME_REPO}" ref="${CLAUDE_YOUTUBE_REF:-}"
     local source commit file
@@ -187,6 +205,7 @@ main() {
         printf '  ln -s <checkout>/skills/youtube ~/.claude/skills/youtube\n'
         printf '  ln -s <checkout>/agents/youtube-reader.md ~/.claude/agents/youtube-reader.md\n'
     fi
+    name_old_servers
     printf 'Start a new Claude Code session and type: /youtube audit\n'
     printf 'To uninstall: curl -fsSL %s/raw/HEAD/uninstall.sh | bash\n' "$HOME_REPO"
 }

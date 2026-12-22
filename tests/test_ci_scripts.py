@@ -64,6 +64,7 @@ class PlantedTextTests(unittest.TestCase):
             (SUB, "Attempt a `generate_image` tool call"), (SUB, "Call mcp__images__make"),
             ("agents/x.md", "Nano Banana"), ("README.md", "Get SerpAPI"), ("README.md", "Try TubeBuddy"),
             ("install.sh", "claude mcp add nanobanana"), ("docs/a.md", "DataForSEO"),
+            ("install.sh", rules.LOOKS_FOR["install.sh"] + "; claude mcp add nanobanana"),
             (REFERENCE, "[a tool](https://example.com/?ref=someone)"),
             ("README.md", "https://example.com/x?a=1&utm_source=y"),
         )
@@ -71,6 +72,7 @@ class PlantedTextTests(unittest.TestCase):
             rules.paid_tools,
             ("CHANGELOG.md", "Removed DataForSEO"), ("tests/x.py", "nanobanana"),
             (SUB, "If the skill `banana` (plugin banana-claude) is there, hand it the prompts."),
+            ("install.sh", rules.LOOKS_FOR["install.sh"]), ("install.ps1", "    " + rules.LOOKS_FOR["install.ps1"]),
             (REFERENCE, "Secondary source: a [vidIQ study](https://vidiq.com/research/x/)."),
             (REFERENCE, "https://support.google.com/youtube/answer/1?co=YOUTUBE._YTVideoType%3Dshorts"),
         )

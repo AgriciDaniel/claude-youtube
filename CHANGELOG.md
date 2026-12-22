@@ -10,7 +10,7 @@ The first release with a version you can install as a plugin. Every reference fi
 * **The folder is now `skills/youtube`**, not `skills/claude-youtube`. The installer moves an old copy to `~/.claude/backups`. The plugin does not, so run the new `uninstall.sh` before you install it. Development links must be made again.
 * **The key file `~/.claude/youtube-credentials.json` is no longer read.** Set `YOUTUBE_API_KEY`. The scripts print the one command that takes the key from the old file.
 * **Python 3.11 or later** is needed for the scripts.
-* **DataForSEO and NanoBanana are gone.** The DataForSEO tools the skill named no longer exist in its server, and neither path could be made safe here. Search volume is not included any more; the skill accepts a keyword file from you. For images it writes the prompt, and the banana-claude plugin can take it over if you have it. You can remove both servers from your Claude settings if nothing else uses them.
+* **DataForSEO and NanoBanana are gone.** The DataForSEO tools the skill named no longer exist in its server, and neither path could be made safe here. Search volume is not included any more; the skill accepts a keyword file from you. For images it writes the prompt, and the banana-claude plugin can take it over if you have it. Remove both servers from your Claude settings if nothing else uses them; the installer names the ones it finds.
 
 ### Corrected
 
