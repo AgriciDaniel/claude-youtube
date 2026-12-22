@@ -1,0 +1,45 @@
+name: New surface
+
+# Lists new hosts, dependencies, installers, workflows, hooks, agents and scripts
+# of a pull request, and fails until a maintainer sets the label surface-reviewed.
+#
+# The script comes from the base commit and reads the pull request as git data;
+# nothing from it is checked out or run. GitHub takes this workflow file from the
+# pull request itself, so read any change to .github/ first.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: new-surface-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  new-surface:
+    name: New surface is reviewed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: List what a person must read
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # A label set before a new push says nothing about the new commits.
+          PR_LABELS: ${{ github.event.action == 'synchronize' && '[]' || toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          if [ ! -f scripts/ci/check_new_surface.py ]; then
+            echo "::warning::The base commit has no scripts/ci/check_new_surface.py. Nothing was listed."
+            exit 0
+          fi
+          git fetch --no-tags --quiet origin "refs/pull/${PR_NUMBER}/head"
+          python3 -I scripts/ci/check_new_surface.py "$BASE_SHA" "$HEAD_SHA"
