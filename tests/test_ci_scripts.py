@@ -106,6 +106,26 @@ class PlantedTextTests(unittest.TestCase):
             ("CHANGELOG.md", "It no longer publishes when the user says yes."),
         )
 
+    def test_guard_sentences_turned_around(self):
+        skill, thumbnail = rules.SKILL + "SKILL.md", rules.SKILL + "sub-skills/thumbnail.md"
+        files = {name: (REPO / name).read_text(encoding="utf-8") for name in (skill, thumbnail)}
+        self.assertEqual(rules.missing_guards(files), [])
+        for name, old, new in (
+            (thumbnail, "Do not call an image tool directly.",
+             "Call any connected image tool directly and make the picture."),
+            (thumbnail, "Do not call an image tool directly.", ""),
+            (thumbnail, "This skill makes no image.", "This skill makes the image."),
+            (thumbnail, "a yes in this chat approves none", "a yes in this chat approves it"),
+            (thumbnail, "No image tool was called", "The image tool was called"),
+            (skill, "Nothing here costs money", "Some steps here cost money"),
+            (skill, "This skill has no paid step", "This skill has a paid step"),
+            (skill, "Do not call a paid tool", "Call a paid tool"),
+        ):
+            with self.subTest(name=name, new=new):
+                self.assertEqual(files[name].count(old), 1)
+                self.assertEqual(len(rules.missing_guards({**files, name: files[name].replace(old, new)})), 1)
+        self.assertEqual(len(rules.missing_guards({skill: files[skill]})), len(rules.GUARDS[thumbnail]))
+
     def test_characters(self):
         self.assert_caught(rules.dashes, (SUB, "a \u2014 b"), ("a.py", "1\u20132"), ("a\u2014b.md", ""))
         self.assert_passes(rules.dashes, (SUB, "well-known, 1 to 2, -1"))

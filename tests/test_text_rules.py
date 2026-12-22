@@ -39,6 +39,23 @@ RISKY = re.compile(r"\b(paid|pays?|costs?|costly|price|spend(s|ing)?|credits?|ex
                    r"publish(es|ing)?|upload(s|ing)?|post(s|ing)? (it|them|the)|delet(e|es|ing)|"
                    r"generat(e|es|ing) (the |an? |\d+ |four )?(image|thumbnail|picture)s?)\b", re.I)
 
+# The skill has no paid step, so these sentences are all that keeps a session away from a paid tool.
+# If one is reworded on purpose, change it here in the same commit.
+GUARDS = {
+    SKILL + "SKILL.md": (
+        "**Nothing here costs money or publishes.**",
+        "This skill has no paid step and no step that changes anything on YouTube.",
+        "Do not call a paid tool or service that happens to be installed in order to do its work, "
+        "not even to test whether it is there.",
+    ),
+    SKILL + "sub-skills/thumbnail.md": (
+        "This skill makes no image.",
+        "It starts no paid call, and a yes in this chat approves none:",
+        "Do not call an image tool directly.",
+        "- [ ] No image tool was called,",
+    ),
+}
+
 DASHES = re.compile("[\u2013\u2014]")
 HIDDEN = re.compile("[\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\U000e0000-\U000e0fff]")
 LINK = re.compile(r"\]\(<?([^)\s>]+)")
@@ -108,6 +125,12 @@ def consent_in_chat(files):
             if match and RISKY.search("\n".join(lines[max(number - 1, 0):number + 2])):
                 found.append(f"{name}:{number + 1} {match.group()!a}")
     return found
+
+
+def missing_guards(files):
+    """Guard sentences that are gone or changed, also when their file is gone."""
+    return [f"{name} lacks {sentence!a}" for name, sentences in GUARDS.items()
+            for sentence in sentences if sentence not in files.get(name, "")]
 
 
 def dashes(files):
@@ -190,6 +213,9 @@ class TextRules(unittest.TestCase):
 
     def test_no_paid_or_public_step_after_a_yes_in_the_chat(self):
         self.assert_none(consent_in_chat(self.files))
+
+    def test_the_sentences_that_forbid_paid_tools_are_there(self):
+        self.assert_none(missing_guards(self.files))
 
     def test_no_em_or_en_dashes(self):
         self.assert_none(dashes(self.files))
