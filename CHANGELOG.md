@@ -19,7 +19,7 @@ The first release with a version you can install as a plugin. Every reference fi
 * **Links in Shorts comments and descriptions cannot be clicked.** The way to a long video is the Related video setting.
 * **Thumbnail tests** are decided by watch time, not by clicks, and take up to three options.
 * **Shopping affiliate** starts with the early tier at 500 subscribers, not at 10,000. Memberships have up to 6 levels.
-* **View counts** changed on 27 August and 16 November 2026. `/youtube analyze` checks whether your period crosses one of these days before it says anything about growth.
+* **View counts** changed between 24 and 27 August and on 16 November 2026. `/youtube analyze` checks whether your period crosses one of these days before it says anything about growth.
 * **Realistic AI content and paid mentions** have settings in the upload form that the old upload package did not mention.
 * **Fixed limits** for click rate and retention, income tables, growth multipliers and best upload days are gone. YouTube says otherwise or no source could be found.
 * **Missing data** is reported as missing. The competitor study no longer has to invent an audience section, and the audit gives no grade without data.

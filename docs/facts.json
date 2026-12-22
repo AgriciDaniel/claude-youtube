@@ -56,7 +56,7 @@
     "source": "primary"
   },
   {
-    "claim": "What counts in views changed on 2026-08-27 and 2026-11-16; engaged views do not include co-views",
+    "claim": "What counts in views changed on 2026-08-27 (date of the API notes; the YouTube blog says 2026-08-24) and 2026-11-16; engaged views do not include co-views",
     "file": "skills/youtube/execution/fetch_video_analytics.py",
     "url": "https://developers.google.com/youtube/analytics/revision_history",
     "read": "2026-12-22",
@@ -208,7 +208,7 @@
     "source": "primary"
   },
   {
-    "claim": "27 August 2026: public views count from the start of playback in all formats",
+    "claim": "API notes dated 27 August 2026: public views count from the start of playback in all formats",
     "file": "skills/youtube/references/algorithm-guide.md",
     "url": "https://developers.google.com/youtube/analytics/revision_history",
     "read": "2026-12-22",
@@ -221,6 +221,14 @@
     "url": "https://support.google.com/youtube/answer/10008196",
     "read": "2026-12-22",
     "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Views in all formats count from the first frame \"Starting August 24, 2026\"",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://blog.youtube/inside-youtube/engaged-views-youtube-explained/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
     "source": "primary"
   },
   {
@@ -816,7 +824,7 @@
     "source": "primary"
   },
   {
-    "claim": "Views count from the first moment of playback in all formats (2026-08-27); co-views in views and watch time (2026-11-16); earnings and eligibility unaffected; data delay 48 to 72 hours; reach reports since 2026-01-15",
+    "claim": "Views count from the first moment of playback in all formats (notes dated 2026-08-27); co-views in views and watch time (2026-11-16); earnings and eligibility unaffected; data delay 48 to 72 hours; reach reports since 2026-01-15",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/analytics/revision_history",
     "read": "2026-12-22",
@@ -891,6 +899,14 @@
     "claim": "Reporting API reports cover 24 hours and last 60 days, historical ones 30",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/reporting/v1/reports",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Views in all formats count from the first frame \"Starting August 24, 2026\"",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://blog.youtube/inside-youtube/engaged-views-youtube-explained/",
     "read": "2026-12-22",
     "recheck": "2027-06-22",
     "source": "primary"

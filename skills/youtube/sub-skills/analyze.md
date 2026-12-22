@@ -24,7 +24,7 @@ If the user is signed in, use the script and ask only for what it lacks. If ther
 
 ## Steps
 
-1. **Check the dates first.** Do the two periods lie on different sides of 27 August or 16 November 2026, or does one contain such a day? Write the answer down, by date, before any other reading. If the dates are unknown, ask; if nobody answers, treat every view comparison as unsafe.
+1. **Check the dates first.** Do the two periods lie on different sides of 24 to 27 August or 16 November 2026, or does one contain such a day? YouTube names both 24 and 27 August, so a period that begins or ends on one of these four days is not clean. Write the answer down, by date, before any other reading. If the dates are unknown, ask; if nobody answers, treat every view comparison as unsafe.
 2. **Get the numbers.**
    - Signed in: `fetch_channel_data.py` gives the video IDs, then `fetch_video_analytics.py` with those IDs, `--daily --traffic-sources`. The range always ends three days ago, so for an earlier period take enough `--days` to reach back over both periods and split the daily rows by date.
    - Reports by video and by source are sums over the whole range. For the period before, run a second, longer range and subtract. This works for views, minutes and subscribers, not for averages.

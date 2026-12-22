@@ -83,7 +83,7 @@ def main():
         f"The median uses videos that are at least {MIN_AGE_DAYS} days old, and needs {MIN_VIDEOS} of them.",
         "null means not available, not zero.",
         "Videos of up to 3 minutes are mostly Shorts, but the data does not show the shape.",
-        "What counts as a view changed on 2026-08-27 and 2026-11-16."]})
+        "What counts as a view changed between 2026-08-24 and 2026-08-27, and on 2026-11-16."]})
 
 
 if __name__ == "__main__":

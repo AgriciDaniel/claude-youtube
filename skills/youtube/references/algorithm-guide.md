@@ -117,7 +117,7 @@ YouTube gives no optimisation tips for it. Our inference: answer one clear quest
 | Date | Change | Where |
 |---|---|---|
 | August | The Inspiration tab starts to go away; Ask Studio takes over | `seo-playbook.md` |
-| 27 August | Public views count from the first moment of playback in all formats ([API revision history](https://developers.google.com/youtube/analytics/revision_history), read 2026-12-22) | `analytics-guide.md` |
+| 24 to 27 August | Public views count from the first moment of playback in all formats. The [YouTube blog](https://blog.youtube/inside-youtube/engaged-views-youtube-explained/) says 24 August, the [API revision history](https://developers.google.com/youtube/analytics/revision_history) is dated 27 August (both read 2026-12-22) | `analytics-guide.md` |
 | 1 October | Less reach announced for channels that mainly repost other people's Shorts | `shorts-playbook.md` |
 | 16 November | Public views include people watching together on a TV ([policy updates](https://support.google.com/youtube/answer/10008196), read 2026-12-22) | `analytics-guide.md` |
 | December | Dynamic thumbnails reach the first channels | `thumbnail-ctr-guide.md` |

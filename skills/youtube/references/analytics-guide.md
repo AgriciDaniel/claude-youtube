@@ -16,14 +16,14 @@ Home for view counting, metric meanings, RPM and CPM, and API metric names. Clic
 
 ## The two counting changes of 2026
 
-* **27 August 2026:** a public view counts the moment a video starts to play, in every format. That includes autoplay and holding the pointer over a video. Before, this was so for Shorts only.
+* **24 to 27 August 2026:** a public view counts the moment a video starts to play, in every format. That includes autoplay and holding the pointer over a video. Before, this was so for Shorts only. YouTube names two days: its blog says "Starting August 24, 2026" ([YouTube blog](https://blog.youtube/inside-youtube/engaged-views-youtube-explained/), 2026-08-19, read 2026-12-22), and the API notes are dated 27 August. Treat all four days as the change.
 * **16 November 2026:** public views and watch time include co-views, an estimate of several people watching one TV screen. Live concurrent viewers include them too.
 
 Creator earnings and Partner Program eligibility did not change. Sources: [API revision history](https://developers.google.com/youtube/analytics/revision_history), entries of both dates, and [YouTube Help](https://support.google.com/youtube/answer/12220281), read 2026-12-22.
 
 | Metric | What it means now | Changed in 2026 |
 | --- | --- | --- |
-| Views | Every start of playback, plus co-views | 27 August and 16 November |
+| Views | Every start of playback, plus co-views | 24 to 27 August and 16 November |
 | Engaged views | Viewer stayed past the start, loops and co-views left out | No |
 | Watch time (hours) | Time watched, co-views included | 16 November |
 | Average view duration, average percentage viewed | Based on engaged views and their watch time | No |
@@ -38,10 +38,10 @@ YouTube words the engaged view in two ways: Help says "past the initial seconds"
 
 ## Compare periods across the changes
 
-Ask first: does either period reach over 27 August or 16 November 2026?
+Ask first: does either period reach over 24 to 27 August or 16 November 2026, or begin or end on one of these days?
 
 1. **Trends and money:** use engaged views on both sides. They are the like for like number across both dates.
-2. **Views across 27 August:** a jump is partly or wholly the new count. The pages read give no factor to convert old into new, so do not invent one.
+2. **Views across 24 to 27 August:** a jump is partly or wholly the new count. The pages read give no factor to convert old into new, so do not invent one.
 3. **Views across 16 November:** divide total views by the co-view rate in Studio to get views without co-viewers. The separate "Views (Co-viewed)" metric in Advanced Mode is only there until May 2027 ([YouTube Help](https://support.google.com/youtube/answer/12220281), read 2026-12-22).
 4. **Watch time across 16 November:** channels with many TV viewers can rise without more viewing sessions. Use average view duration to check.
 5. **Rates per view** (likes, comments, subscribers per 1,000 views) fall when views are counted more generously. Work them out per engaged view.

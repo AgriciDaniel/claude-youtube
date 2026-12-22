@@ -39,7 +39,7 @@ NOTES = [
     f"The range ends {DELAY_DAYS} days ago, because YouTube needs 48 to 72 hours to process the data.",
     "Thumbnail impressions and click rate are not available here. Ask the user for them from "
     "YouTube Studio.",
-    "Compare periods with engagedViews. What counts in views changed on 2026-08-27 and 2026-11-16.",
+    "Compare periods with engagedViews. What counts in views changed between 2026-08-24 and 2026-08-27, and on 2026-11-16.",
 ]
 
 
