@@ -106,6 +106,10 @@ name_saved_data() {
         fi
         printf '  rm %q\n' "$path"
     done
+    if [ -d "$CLAUDE_DIR/youtube-venv" ]; then
+        printf '\nThe Python packages of the scripts are still in their own folder. To delete it, run:\n'
+        printf '  rm -r %q\n' "$CLAUDE_DIR/youtube-venv"
+    fi
     if [ -f "$data/youtube_oauth_token.json" ]; then
         printf '\nyoutube_oauth_token.json gives access to your YouTube channel data. Deleting it does not\n'
         printf 'end that access. End it in your Google Account, under the app you signed in with:\n'

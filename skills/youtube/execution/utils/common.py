@@ -82,11 +82,11 @@ def positive_int(text):
     return int(text)
 
 
-def command(*args, python=sys.executable):
+def command(*args, python=sys.executable, isolated=sys.flags.isolated):
     """Return a command line for this Python, or another one, that works from any folder."""
     # Isolated mode hides packages installed for the user only, so it is kept as it is.
-    isolated = ["-I"] if sys.flags.isolated else []
-    parts = [str(python), *isolated, *map(str, args)]
+    # The install commands always use it: -m would load modules from the current folder.
+    parts = [str(python), *(["-I"] if isolated else []), *map(str, args)]
     if os.name == "nt":
         return "& " + " ".join(f'"{part}"' for part in parts)  # PowerShell
     return shlex.join(parts)
@@ -96,10 +96,12 @@ def install_steps():
     """Return how to install the packages in a private environment for this skill."""
     requirements = EXECUTION / "requirements.txt"
     if sys.prefix != sys.base_prefix:
-        return f"Ask the user before you run: {command('-m', 'pip', 'install', '-r', requirements)}"
+        install = command("-m", "pip", "install", "-r", requirements, isolated=True)
+        return f"Ask the user before you run: {install}"
     python = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    install = command("-m", "pip", "install", "-r", requirements, python=python)
-    return (f"Ask the user before you run: {command('-m', 'venv', VENV)} and then: {install} . "
+    install = command("-m", "pip", "install", "-r", requirements, python=python, isolated=True)
+    create = command("-m", "venv", VENV, isolated=True)
+    return (f"Ask the user before you run: {create} and then: {install} . "
             f"After that, run the scripts with {python}.")
 
 

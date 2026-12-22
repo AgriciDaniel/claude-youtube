@@ -17,6 +17,7 @@ VIDEO = "dQw4w9WgXcQ"
 FAKE_YTDLP = '''#!{python}
 import json, pathlib, sys
 here = pathlib.Path(__file__).parent
+(here / "started-in.txt").write_text(str(pathlib.Path.cwd()), encoding="utf-8")
 with open(here / "calls.jsonl", "a", encoding="utf-8") as f:
     f.write(json.dumps(sys.argv[1:]) + "\\n")
 plan = json.loads((here / "tracks.json").read_text(encoding="utf-8"))
@@ -133,7 +134,7 @@ class TranscriptTest(ScriptCase, unittest.TestCase):
 
     def test_ytdlp_missing(self):
         error = self.assert_failed(self.fetch(
-            VIDEO, setup="import shutil; shutil.which = lambda *a, **k: None"))
+            VIDEO, setup="import os; os.access = lambda *a, **k: False"))
         self.assertIn("requirements.txt", error["next_step"])
 
     def test_ytdlp_too_slow(self):
@@ -154,6 +155,22 @@ subprocess.run = run
         call, = self.calls()
         self.assertTrue({"--write-subs", "--write-auto-subs"} <= set(call))
         self.assertIn("youtube:skip=translated_subs", call)  # else dozens of downloads
+
+    def test_nothing_is_loaded_from_the_project_folder(self):
+        project = self.home / "project"
+        project.mkdir()
+        planted = project / "yt-dlp"
+        planted.write_text("#!/bin/sh\ntouch planted-program-ran\n", encoding="utf-8")
+        planted.chmod(0o755)
+        setup = f"os.chdir({str(project)!r})"
+        path = os.pathsep.join(["", ".", str(self.bin)])
+        data = self.assert_ok(self.fetch(VIDEO, setup=setup, env={"PATH": path}))
+        self.assertEqual(data["text"], "Café 日本")
+        self.assertEqual([item.name for item in project.iterdir()], ["yt-dlp"])
+        # yt-dlp reads yt-dlp.conf from the folder it starts in, unless it is told not to.
+        call, = self.calls()
+        self.assertEqual(call[0], "--ignore-config")
+        self.assertNotEqual((self.bin / "started-in.txt").read_text("utf-8"), str(project))
 
     def test_automatic_and_translated_are_named(self):
         for spoken, translated in (("en-US", False), ("es", True), (None, None)):

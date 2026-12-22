@@ -10,7 +10,6 @@ import html
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -34,8 +33,18 @@ TIMING = re.compile(r"(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})\s*-->")
 
 
 def find_ytdlp():
-    """Find yt-dlp on the PATH, or beside this Python when a virtual environment is not active."""
-    return shutil.which("yt-dlp") or shutil.which("yt-dlp", path=str(Path(sys.executable).parent))
+    """Find yt-dlp on the PATH, or beside this Python when a virtual environment is not active.
+
+    shutil.which is not used: on Windows it looks in the current folder first, and that is
+    the user's project, where anybody's file could lie.
+    """
+    name = "yt-dlp.exe" if os.name == "nt" else "yt-dlp"
+    folders = [Path(entry) for entry in os.environ.get("PATH", "").split(os.pathsep) if entry]
+    for folder in [*folders, Path(sys.executable).parent]:
+        program = folder / name
+        if folder.is_absolute() and program.is_file() and os.access(program, os.X_OK):
+            return str(program)
+    return None
 
 
 def fetch_via_ytdlp(video_id, lang):
@@ -46,7 +55,8 @@ def fetch_via_ytdlp(video_id, lang):
 
     with tempfile.TemporaryDirectory() as folder:
         cmd = [
-            ytdlp, "--skip-download", "--no-simulate", "--no-playlist",
+            # yt-dlp would also read a yt-dlp.conf in the current folder, and one can run commands.
+            ytdlp, "--ignore-config", "--skip-download", "--no-simulate", "--no-playlist",
             "--write-subs", "--write-auto-subs",
             "--sub-langs", lang if "-" in lang else f"{lang},{lang}-{VARIANTS},-{lang}-orig",
             # Without this, one machine translation per creator language would be fetched too.
@@ -60,7 +70,7 @@ def fetch_via_ytdlp(video_id, lang):
         environment["PYTHONIOENCODING"] = "utf-8"
         try:
             run = subprocess.run(cmd, capture_output=True, stdin=subprocess.DEVNULL,
-                                 encoding="utf-8", errors="replace", timeout=TIMEOUT_SECONDS,
+                                 encoding="utf-8", errors="replace", timeout=TIMEOUT_SECONDS, cwd=folder,
                                  env=environment)
         except subprocess.TimeoutExpired:
             return None, {"reason": f"yt-dlp gave no result within {TIMEOUT_SECONDS} seconds"}

@@ -10,7 +10,8 @@ import unittest
 from helpers import EXECUTION, ScriptCase
 
 SCRIPTS = ["fetch_channel_data.py", "fetch_transcript.py", "fetch_video_analytics.py",
-           "search_competitor_videos.py", "utils/quota_tracker.py", "utils/youtube_auth.py"]
+           "search_competitor_videos.py", "channel_numbers.py", "count_text.py",
+           "utils/quota_tracker.py", "utils/youtube_auth.py"]
 
 
 class CommandLineTest(ScriptCase, unittest.TestCase):
@@ -28,6 +29,17 @@ class CommandLineTest(ScriptCase, unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("exit codes:", result.stdout)
                 self.assertNotIn("python execution/", (EXECUTION / name).read_text(encoding="utf-8"))
+
+    def test_install_commands_load_nothing_from_the_current_folder(self):
+        # Also when a person runs a script without -I.
+        for code in ("", "sys.prefix = sys.base_prefix = 'x'"):
+            result = subprocess.run(
+                [sys.executable, "-c", f"import sys; {code or 'pass'}; sys.path.insert(0, {str(EXECUTION)!r}); "
+                 "from utils.common import install_steps; print(install_steps())"],
+                capture_output=True, encoding="utf-8", timeout=60)
+            self.assertIn("-m", result.stdout, result.stderr)
+            self.assertEqual(result.stdout.count(" -m "), result.stdout.count(" -I -m ")
+                             + result.stdout.count('"-I" "-m"'))
 
     def test_wrong_option(self):
         for name in SCRIPTS:

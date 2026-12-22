@@ -26,7 +26,7 @@ python -m unittest discover -s tests
 python -I scripts/ci/check_facts.py
 ```
 
-The tests use no network and need no key. CI runs them on Linux, macOS and Windows with Python 3.11 and 3.14. The PowerShell installer tests are skipped where PowerShell is missing.
+The tests use no network and need no key. CI runs them on Linux, macOS and Windows with Python 3.11 and 3.14. The full PowerShell installer tests need `pwsh` on Linux or macOS and are skipped elsewhere; on Windows a shorter install and uninstall test runs.
 
 To see what a reviewer will see, commit and run `python -I scripts/ci/check_new_surface.py origin/main`. Exit code 1 only means that there is something to read.
 

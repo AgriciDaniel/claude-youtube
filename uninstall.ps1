@@ -160,6 +160,12 @@ function Uninstall-ClaudeYouTube {
             Write-Host "  Remove-Item -LiteralPath '$($path.Replace("'", "''"))'"
         }
     }
+    $venv = Join-Path $claudeDir "youtube-venv"
+    if (Test-Path -LiteralPath $venv) {
+        Write-Host ""
+        Write-Host "The Python packages of the scripts are still in their own folder. To delete it, run:"
+        Write-Host "  Remove-Item -Recurse -LiteralPath '$($venv.Replace("'", "''"))'"
+    }
     if (Test-Path -LiteralPath $token) {
         Write-Host ""
         Write-Host "youtube_oauth_token.json gives access to your YouTube channel data. Deleting it does not"

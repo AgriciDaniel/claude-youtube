@@ -21,10 +21,12 @@ Older versions need two steps: `/plugin marketplace add AgriciDaniel/claude-yout
 ```bash
 git clone https://github.com/AgriciDaniel/claude-youtube.git
 cd claude-youtube
-./install.sh          # Windows: .\install.ps1
+./install.sh
 ```
 
-It downloads the current version from GitHub, also when you run it from a checkout. It copies the skill to `~/.claude/skills/youtube` and the reading agent to `~/.claude/agents/youtube-reader.md`. Anything already there is moved to a dated folder under `~/.claude/backups` first. `CLAUDE_YOUTUBE_REF=<tag>` installs a given version. To remove it, run `./uninstall.sh`: it takes away only files it installed and you did not change.
+On Windows, in PowerShell, the last line is `powershell -ExecutionPolicy Bypass -File .\install.ps1`.
+
+It downloads the current version from GitHub, also when you run it from a checkout. It copies the skill to `~/.claude/skills/youtube` and the reading agent to `~/.claude/agents/youtube-reader.md`. Anything already there is moved to a dated folder under `~/.claude/backups` first. Set `CLAUDE_YOUTUBE_REF` to a tag to install that version. To remove the skill, run `./uninstall.sh` (Windows: `powershell -ExecutionPolicy Bypass -File .\uninstall.ps1`): it takes away only files it installed and you did not change.
 
 Use one way or the other. With both, the skill loads twice.
 
@@ -72,18 +74,33 @@ Without any of the optional parts the skill works from what you tell it, and say
 
 ### Data scripts
 
-They use free Google quota and only read. Install their packages into a private environment; the skill finds it there:
+They use free Google quota and only read. Their packages go into a private environment, where the skill finds them. `<skill folder>` is `~/.claude/skills/youtube` after `install.sh`. With the plugin, ask Claude to set up the YouTube scripts: it shows you these commands with the right folder.
+
+Linux and macOS:
 
 ```bash
 python3 -I -m venv ~/.claude/youtube-venv
 ~/.claude/youtube-venv/bin/python -I -m pip install -r <skill folder>/execution/requirements.txt
 ```
 
-The skill folder is `~/.claude/skills/youtube` after `install.sh`. With the plugin, ask Claude to set up the YouTube scripts: it shows you the exact commands. On Windows the second line starts with `~/.claude/youtube-venv/Scripts/python.exe`. All versions are pinned with hashes. Transcripts also need a JavaScript runtime for YouTube, by default [Deno](https://deno.com).
+Windows, in PowerShell:
 
-**Public data.** Create an API key in the [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com) with YouTube Data API v3 enabled, run `export YOUTUBE_API_KEY="your key"` in your terminal, and start Claude Code from it. Never paste a key into the chat.
+```powershell
+py -I -m venv "$HOME\.claude\youtube-venv"
+& "$HOME\.claude\youtube-venv\Scripts\python.exe" -I -m pip install -r "<skill folder>\execution\requirements.txt"
+```
 
-**Your own private numbers.** Enable the YouTube Analytics API too, create an OAuth client of type Desktop app, save its file as `~/.claude/youtube_client_secrets.json`, and run `utils/youtube_auth.py --login` from the `execution` folder in your own terminal. While the consent screen is in Testing, Google ends a sign-in after 7 days.
+All versions are pinned with hashes. Transcripts also need a JavaScript runtime for YouTube, by default [Deno](https://deno.com).
+
+**Public data.** Create an API key in the [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com) with YouTube Data API v3 enabled. In your terminal run `export YOUTUBE_API_KEY="your key"` (PowerShell: `$env:YOUTUBE_API_KEY = "your key"`), and start Claude Code from it. Never paste a key into the chat.
+
+**Your own private numbers.** Enable the YouTube Analytics API too, create an OAuth client of type Desktop app, and save its file as `~/.claude/youtube_client_secrets.json`. Then sign in once, in your own terminal:
+
+```bash
+~/.claude/youtube-venv/bin/python -I <skill folder>/execution/utils/youtube_auth.py --login
+```
+
+On Windows use the `python.exe` from above. While the consent screen is in Testing, Google ends a sign-in after 7 days.
 
 ## What it does not do
 
@@ -95,7 +112,7 @@ The skill folder is `~/.claude/skills/youtube` after `install.sh`. With the plug
 
 ## Upgrading from 0.1.0
 
-1. **The folder has a new name.** The old README told you to copy the skill to `~/.claude/skills/claude-youtube`. It now lives in `~/.claude/skills/youtube`. The installer moves an old copy to `~/.claude/backups`, so that it does not load twice. If you linked the old folder for development, link `skills/youtube` again.
+1. **Move the old copy away first.** The old README told you to copy the skill to `~/.claude/skills/claude-youtube`; it now lives in `~/.claude/skills/youtube`. The installer moves an old copy to `~/.claude/backups` by itself. **The plugin does not:** an old copy would stay and answer `/youtube` in its place. So before you install the plugin, clone this repository and run its `uninstall.sh` (or `uninstall.ps1`), which moves the old copy to the same backup folder. If you linked the old folder for development, link `skills/youtube` again.
 2. **The paid tools are gone.** The skill no longer calls DataForSEO or an image server. If you added `dataforseo` or `nanobanana` to your Claude settings only for this skill, you can remove them there.
 3. **The key file is no longer read.** Set `YOUTUBE_API_KEY` instead of using `~/.claude/youtube-credentials.json`. The scripts print the command when they find the old file.
 4. **Replace your API key if you ran the scripts in 0.1.0.** An error message could print it. Make a new key in the Google Cloud Console and delete the old one. Your Google sign-in keeps working.

@@ -258,12 +258,15 @@ class InstallerTests:
                 "transcript_abc_en.json"]
         for name in ours + ["of another tool.json"]:
             write(data / name, "{}")
+        write(self.claude / "youtube-venv" / "pyvenv.cfg", "")
         before = snapshot(data)
         output = self.run_script("uninstall")
         self.assertEqual(snapshot(data), before)
         for name in ours:
             self.assertIn(name, output)
         self.assertNotIn("of another tool", output)
+        self.assertIn("youtube-venv", output)
+        self.assertTrue((self.claude / "youtube-venv" / "pyvenv.cfg").exists())
         self.assertIn("https://myaccount.google.com/linkedapps", output)
 
     def test_uninstall_when_not_installed(self):

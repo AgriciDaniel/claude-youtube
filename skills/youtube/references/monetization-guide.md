@@ -158,7 +158,7 @@ AI as a tool is allowed when the result shows the creator's own insight.
 United States, from the [FTC's endorsement questions and answers](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking), read 2026-12-22:
 
 * Put the disclosure in the video itself, because viewers easily miss one that sits only in the description.
-* If the endorsement is both seen and heard, disclose "both visually and audibly".
+* If the endorsement is both seen and heard, make the disclosure seen and heard too.
 * In a live stream, viewers join at any time, so a continuous disclosure is safest.
 * Do not rely on the platform's label alone. The FTC advises adding your own disclosure as well.
 * The Guides "don't have the force of law", but practices that go against them can lead to action. Brands are the usual focus; creators can be liable too.
