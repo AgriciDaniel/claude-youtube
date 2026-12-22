@@ -4,6 +4,7 @@ import private_home  # noqa: F401  first: no test may reach a person's files
 
 import json
 import os
+import time
 import unittest
 
 from helpers import CHANNEL_ID, HAS_GOOGLE, NEEDS_GOOGLE, ScriptCase, api_error
@@ -58,6 +59,7 @@ class ChannelTest(ScriptCase, unittest.TestCase):
     def test_addresses(self):
         for raw, field, value in (("https://www.youtube.com/@Some.One/videos", "forHandle", "Some.One"),
                                   ("youtube.com/@%D0%9C%D0%B8%D1%80", "forHandle", "Мир"),
+                                  ("@हिन्दी", "forHandle", "हिन्दी"),
                                   ("https://youtube.com/user/Someone", "forUsername", "Someone")):
             with self.subTest(raw):
                 self.log.unlink(missing_ok=True)
@@ -93,6 +95,20 @@ class ChannelTest(ScriptCase, unittest.TestCase):
         self.assertEqual((data["quota_consumed"], data["search_calls_used"]), (6, 0))
         counters = self.assert_ok(self.run_script("utils/quota_tracker.py", "--check"))["counters"]
         self.assertEqual((counters["units"]["used"], counters["search"]["used"]), (6, 0))
+
+    def test_old_saved_results_are_deleted_and_nothing_else(self):
+        folder = self.claude / ".tmp"
+        folder.mkdir(parents=True)
+        ours = ["channel_v2_handle_a_2026-01-01.json", "transcript_v2_dQw4w9WgXcQ_en.json"]
+        others = ["youtube_oauth_token.json", "channel_someone.json", "transcript_v2_notes.txt", "my_channel_v2_x.json"]
+        for name in ours + others + ["channel_v2_id_new.json"]:
+            (folder / name).write_text("{}")
+            if name != "channel_v2_id_new.json":
+                os.utime(folder / name, (time.time() - 31 * 86400,) * 2)
+        self.assert_ok(self.fetch(CHANNEL_ID, answers=self.pages(1, 1)))
+        left = {path.name for path in folder.iterdir()}
+        self.assertFalse(left & set(ours))
+        self.assertLessEqual({*others, "channel_v2_id_new.json"}, left)
 
     def test_label_and_private_file(self):
         data = self.assert_ok(self.fetch(CHANNEL_ID, answers=self.pages(3, 3)))

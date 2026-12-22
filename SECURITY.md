@@ -10,7 +10,7 @@ Only the latest version gets fixes.
 
 * **Money and publishing:** nothing. No file in this repository calls a paid service, uploads, edits or deletes anything on YouTube. A test looks for the names of paid tools and for launchers that fetch code.
 * **Network:** the scripts talk to Google's YouTube APIs (`youtube.googleapis.com`, `youtubeanalytics.googleapis.com`) and sign-in (`accounts.google.com`, `oauth2.googleapis.com`). `yt-dlp`, if you install it, fetches transcripts from YouTube.
-* **Your files:** results and the sign-in token are kept in `~/.claude/.tmp`, readable only by you.
+* **Your files:** results and the sign-in token are kept in `~/.claude/.tmp`, readable only by you. Channel files and transcripts older than 30 days are deleted there when a new one is saved. Results you save elsewhere are yours to delete.
 
 ## Keys and sign-in
 

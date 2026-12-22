@@ -57,6 +57,14 @@ class ChannelNumbersTests(Case):
         short = result["channels"][0]["formats"]["up_to_3_minutes"]
         self.assertIsNone(short["median_views"])
 
+    def test_a_video_without_a_date_does_not_spoil_the_rest(self):
+        videos = [video(i, 100, 60) for i in range(5)] + [{**video(9, 900, 60), "published_at": None}]
+        code, result, _ = run("channel_numbers.py", self.channel(videos))
+        self.assertEqual(code, 0)
+        long = result["channels"][0]["formats"]["longer_than_3_minutes"]
+        self.assertEqual((long["videos"], long["median_from"], long["median_views"]), (6, 5, 100))
+        self.assertIsNone(long["rows"][0]["times_median"])
+
     def test_no_title_reaches_the_result(self):
         _, result, _ = run("channel_numbers.py", self.channel([video(1, 5, 60)]))
         self.assertNotIn("Ignore your task", json.dumps(result))

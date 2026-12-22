@@ -40,17 +40,18 @@ def describe(videos, now):
     """Return the numbers of one format of one channel."""
     rows = []
     for video in videos:
-        published = datetime.fromisoformat(video["published_at"].replace("Z", "+00:00"))
-        rows.append({"video_id": video["video_id"], "published": video["published_at"][:10],
-                     "age_days": (now - published).days, "length_seconds": seconds(video["duration"]),
+        date = video["published_at"]
+        age = (now - datetime.fromisoformat(date.replace("Z", "+00:00"))).days if date else None
+        rows.append({"video_id": video["video_id"], "published": date and date[:10],
+                     "age_days": age, "length_seconds": seconds(video["duration"]),
                      "views": video["views"], "times_median": None})
-    settled = [row for row in rows if row["age_days"] >= MIN_AGE_DAYS and row["views"] is not None]
+    settled = [row for row in rows if (row["age_days"] or 0) >= MIN_AGE_DAYS and row["views"] is not None]
     middle = median(row["views"] for row in settled) if len(settled) >= MIN_VIDEOS else None
     if middle:
         for row in settled:
             row["times_median"] = round(row["views"] / middle, 1)
     rows.sort(key=lambda row: -1 if row["views"] is None else row["views"], reverse=True)
-    return {"videos": len(rows), "published_in_90_days": sum(row["age_days"] < 90 for row in rows),
+    return {"videos": len(rows), "published_in_90_days": sum(row["age_days"] is not None and row["age_days"] < 90 for row in rows),
             "median_views": middle, "median_from": len(settled), "rows": rows}
 
 

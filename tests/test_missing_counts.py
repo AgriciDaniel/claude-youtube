@@ -5,7 +5,7 @@ import private_home  # noqa: F401  first: no test may reach a person's files
 import json
 import unittest
 
-from helpers import HAS_GOOGLE, NEEDS_GOOGLE, ScriptCase
+from helpers import HAS_GOOGLE, NEEDS_GOOGLE, ScriptCase, api_error
 
 CHANNEL_ID = "UC" + "x" * 22
 FULL = {"viewCount": "100", "likeCount": "8", "commentCount": "0"}
@@ -69,8 +69,19 @@ class MissingCountTest(ScriptCase, unittest.TestCase):
         views = {"a": "100", "b": "100", "c": "1000"}
         stats = {v: {"viewCount": n} for v, n in views.items()}
         videos = {v["video_id"]: v for v in self.search({**stats, "hidden": {}}, "--flag-outliers")}
-        self.assertEqual(videos["c"]["vs_channel_avg"], 2.5)
+        self.assertEqual(videos["c"]["vs_channel_avg"], 10.0)  # its own views do not count
+        self.assertEqual([videos[v]["is_outlier"] for v in "abc"], [False, False, True])
         self.assertNotIn("is_outlier", videos["hidden"])
+
+    def test_channel_without_uploads(self):
+        result = self.run_script("fetch_channel_data.py", CHANNEL_ID, answers=[
+            ("/channels", 200, {"items": [{
+                "id": CHANNEL_ID, "statistics": {"subscriberCount": "3", "videoCount": "0"},
+                "contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]}),
+            ("/playlistItems", 404, api_error(404, "playlistNotFound"))])
+        data = self.assert_ok(result)
+        self.assertEqual((data["channel"]["subscriber_count"], data["videos"], data["returned"]), (3, [], 0))
+        self.assertIn("no more public videos", data["truncated_reason"])
 
 
 if __name__ == "__main__":

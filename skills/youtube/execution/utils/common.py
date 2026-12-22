@@ -11,6 +11,7 @@ import re
 import shlex
 import sys
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -22,6 +23,8 @@ EXIT_CODES = """exit codes:
   1  something failed; the error and the next step are JSON on stderr
   2  the arguments are wrong"""
 
+# Files of version 1 and later. The folder is shared with other tools.
+OWN_RESULT = re.compile(r"(channel|transcript)_v\d+_.+\.json")
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 CHANNEL_ID = re.compile(r"UC[A-Za-z0-9_-]{22}")
 YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com",
@@ -188,6 +191,21 @@ def save_state(path, data):
         write_private(path, json.dumps(data, indent=2, ensure_ascii=False))
     except OSError as e:
         notice(warning=f"Could not save {path}: {e.strerror}")
+
+
+def forget_old_results():
+    """Delete channel files and transcripts that these scripts saved more than 30 days ago.
+
+    YouTube allows no longer storage of public data without a new request:
+    https://developers.google.com/youtube/terms/developer-policies (III.E.4, read 2026-12-22)
+    """
+    limit = time.time() - 30 * 86400
+    for path in TMP_DIR.glob("*.json"):
+        try:
+            if OWN_RESULT.fullmatch(path.name) and not path.is_symlink() and path.stat().st_mtime < limit:
+                path.unlink()
+        except OSError as e:
+            notice(warning=f"Could not delete the old file {path}: {e.strerror}")
 
 
 def load_state(path):

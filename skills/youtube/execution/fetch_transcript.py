@@ -19,8 +19,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # leave nothing in the skill folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.common import (
-    TMP_DIR, Parser, add_output, deliver, fail, install_steps, load_state, parse_video_id,
-    save_state, start, video_url,
+    TMP_DIR, Parser, add_output, deliver, fail, forget_old_results, install_steps, load_state,
+    parse_video_id, save_state, start, video_url,
 )
 
 CACHE_VERSION = 2
@@ -248,6 +248,7 @@ def main():
             "segments": segments,
             "text": " ".join(segment["text"] for segment in segments),
         }
+        forget_old_results()
         save_state(cache_path, result)
 
     if args.format != "both":

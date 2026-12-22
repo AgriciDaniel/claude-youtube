@@ -5,8 +5,8 @@ Reads the uploads playlist, so it uses no daily search, except for an old /c/ ad
 Costs 1 unit for the channel (2 for a handle), and 2 units for every 50 videos.
 """
 
-import re
 import sys
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote
@@ -15,13 +15,19 @@ sys.dont_write_bytecode = True  # leave nothing in the skill folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.common import (
     CHANNEL_ID, TMP_DIR, YOUTUBE_HOSTS, Parser, add_output, count_or_none, deliver, fail,
-    load_state, positive_int, save_state, split_url, start, video_url,
+    forget_old_results, load_state, positive_int, save_state, split_url, start, video_url,
 )
 from utils.quota_tracker import Calls, pacific_now, require
 from utils.youtube_auth import describe_api_error, get_data_api_service
 
 CACHE_VERSION = 2
-NAME = re.compile(r"[\w.\-\u00b7]{1,100}")  # handles may use letters of any language
+
+
+def is_name(text):
+    """Letters of any language, with the vowel signs that some scripts put on them."""
+    return 0 < len(text) <= 100 and all(
+        sign.isalnum() or sign in "_.-\u00b7" or unicodedata.category(sign) in ("Mn", "Mc")
+        for sign in text)
 
 
 def parse_channel_input(raw):
@@ -41,8 +47,8 @@ def parse_channel_input(raw):
             kind, value = {"channel": "id", "c": "custom", "user": "username"}[path[0]], path[1]
         else:
             return None
-    pattern = CHANNEL_ID if kind == "id" else NAME
-    return (kind, value) if pattern.fullmatch(value) else None
+    valid = CHANNEL_ID.fullmatch(value) if kind == "id" else is_name(value)
+    return (kind, value) if valid else None
 
 
 def resolve_channel_id(service, calls, kind, value):
@@ -190,7 +196,14 @@ def main():
                  "Check the spelling, or use the channel address from the browser.")
         videos, more = [], False
         if channel["uploads_playlist"]:
-            videos, more = fetch_recent_videos(service, calls, channel["uploads_playlist"], args.videos)
+            try:
+                videos, more = fetch_recent_videos(
+                    service, calls, channel["uploads_playlist"], args.videos)
+            except Exception as e:
+                # YouTube names an uploads list also for a channel without public videos,
+                # and then does not find it. That is an empty channel, not a failure.
+                if "playlistNotFound" not in describe_api_error(e)["reason"]:
+                    raise
     except Exception as e:
         fail(**describe_api_error(e))
 
@@ -208,6 +221,7 @@ def main():
         result["note"] = ("Found by search, because YouTube has no exact lookup for /c/ addresses. "
                           "Check that this is the right channel.")
     fit_request(result, args.videos)
+    forget_old_results()
     save_state(cache_path, result)
     deliver(result, args.output)
 

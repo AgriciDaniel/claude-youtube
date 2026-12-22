@@ -88,6 +88,14 @@
     "source": "primary"
   },
   {
+    "claim": "Public API data may be stored for at most 30 days without a new request (III.E.4)",
+    "file": "skills/youtube/execution/utils/common.py",
+    "url": "https://developers.google.com/youtube/terms/developer-policies",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
     "claim": "Recommendations rest on viewer personalisation and content performance",
     "file": "skills/youtube/references/algorithm-guide.md",
     "url": "https://support.google.com/youtube/answer/16533387",

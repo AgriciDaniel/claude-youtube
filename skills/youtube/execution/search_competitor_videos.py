@@ -65,18 +65,20 @@ def describe_video(video_id, snippet, details):
 
 
 def flag_outliers(videos, multiplier=3.0):
-    """Compare each video with the average of its channel's videos in this result."""
+    """Compare each video with the average of its channel's other videos in this result."""
     channels = {}
     for video in videos:
         if video["views"] is not None:
             channels.setdefault(video["channel_id"], []).append(video)
     for group in channels.values():
-        average = sum(video["views"] for video in group) / len(group)
-        if len(group) < 3 or not average:
+        if len(group) < 3:
             continue
+        total = sum(video["views"] for video in group)
         for video in group:
-            video["vs_channel_avg"] = round(video["views"] / average, 1)
-            video["is_outlier"] = video["views"] / average >= multiplier
+            average = (total - video["views"]) / (len(group) - 1)
+            if average:
+                video["vs_channel_avg"] = round(video["views"] / average, 1)
+                video["is_outlier"] = video["views"] / average >= multiplier
 
 
 def read_query(parser, args):
@@ -111,7 +113,7 @@ def main():
                         default="relevance", help="how YouTube picks the videos")
     parser.add_argument("--days", type=positive_int, help="only videos from the last N days")
     parser.add_argument("--flag-outliers", action="store_true",
-                        help="mark videos with 3 times the average of their channel in this result")
+                        help="mark videos with 3 times the average of their channel's other videos in this result")
     add_output(parser)
     args = parser.parse_args()
 
@@ -167,8 +169,8 @@ def main():
     notes = ["Only public numbers. Retention, click rate and revenue of other channels are private.",
              "Keyword search volume is not included."]
     if args.flag_outliers:
-        notes.append("vs_channel_avg compares with the channel's videos in this result, not with "
-                     "all its videos. It is missing when a channel has fewer than 3 here.")
+        notes.append("vs_channel_avg compares with the channel's other videos in this result, not "
+                     "with all its videos. It is missing when a channel has fewer than 3 here.")
     result = {
         "query": query,
         "source_url": "https://www.youtube.com/results?" + urlencode({"search_query": query}),
