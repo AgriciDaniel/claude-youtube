@@ -129,6 +129,6 @@ For a video hosted on YouTube, the description does the work. Google can find ke
 
 Offer `VideoObject` markup only if the user has their own page whose main purpose is that one video. A blog post with an embedded video is not such a page ([video best practices](https://developers.google.com/search/docs/appearance/video), updated 2025-12-18, read 2026-12-22). For that page, following the structured data page linked above:
 
-- Required: `name`, `thumbnailUrl`, `uploadDate` with a time zone.
+- Required: `name`, `thumbnailUrl`, `uploadDate`. Google recommends a time zone in the date; without one it takes that of its crawler.
 - For a YouTube embed, use `embedUrl` with the player address. Leave out `contentUrl`: it must point to the video file itself, not to a page.
 - Leave out view counts unless they are real and kept up to date.

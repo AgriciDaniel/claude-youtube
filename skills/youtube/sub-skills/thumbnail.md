@@ -2,7 +2,7 @@
 
 A brief a designer can work from, with up to three different ideas, one ready image prompt for each, and a plan for the test in Studio.
 
-This skill makes no image. It writes the brief and the prompts.
+This skill makes no image. It writes the brief and the prompts. It starts no paid call, and a yes in this chat approves none: only the image plugin asks for that, with its own price.
 
 ## Inputs
 

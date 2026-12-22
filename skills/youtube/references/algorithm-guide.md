@@ -101,10 +101,11 @@ Viewers can hype a new video. Points put it on a leaderboard for their country.
 - Who: channels in the YouTube Partner Program with 500 to 500,000 subscribers, in the countries on YouTube's list. Below 500 subscribers it is not available, so leave it out of the plan.
 - What: long videos in the first 7 days after publishing. Not Shorts, not made for kids, not age-restricted, not videos with copyright claims.
 - How much: each viewer has 3 free hypes a week. Small channels get more points for each one: 7,500 at 500 subscribers, 50 at 500,000.
+- Paid: in 13 countries, among them the United States and the United Kingdom since 6 November 2026, viewers can buy more hypes with Jewels, and the creator earns from them. This needs the Virtual Items module. YouTube gives no price and no share (secondary source: [PPC Land](https://ppc.land/youtube-creators-in-us-uk-and-7-more-markets-gain-income-from-paid-hypes/), 2026-11-06, read 2026-12-22).
 
 Sources: [eligibility and countries](https://support.google.com/youtube/answer/15509925), [how to hype](https://support.google.com/youtube/answer/15333273), read 2026-12-22. The first page has two lists, one for creators and a longer one for viewers. Check the creator's country there.
 
-Action for eligible channels: ask for a hype once in the video and once in a post during the first 7 days, and say that it is free.
+Action for eligible channels: ask for a hype once in the video and once in a post during the first 7 days, and say that the first three a week are free.
 
 ## Ask YouTube
 

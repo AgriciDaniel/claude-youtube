@@ -14,7 +14,7 @@ Starting point. The parts are explained in [Content mix](../references/repurposi
 |---|---|---|
 | Hero | about two fifths | Big premises, challenges, collaborations |
 | Hub | about two fifths | A returning format, characters, a running rivalry |
-| Trend | about a fifth | A current event or meme, played through your own format |
+| Trend | about a fifth | A current event or meme, played through your own format. An extra part of this template: the guide has only the three classic ones |
 
 Behind the scenes material fits posts and memberships better than a main upload.
 

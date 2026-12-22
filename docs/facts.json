@@ -232,6 +232,14 @@
     "source": "primary"
   },
   {
+    "claim": "Paid hype in 13 countries, nine of them since 6 November 2026; Virtual Items module; no price or share published",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://ppc.land/youtube-creators-in-us-uk-and-7-more-markets-gain-income-from-paid-hypes/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "secondary"
+  },
+  {
     "claim": "Title limit 100 characters",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://support.google.com/youtube/answer/57407",
@@ -628,7 +636,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12843009",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -636,7 +644,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/72851",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -644,7 +652,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/13429240",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -652,7 +660,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12504220",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -660,7 +668,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12843009",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -668,7 +676,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12843009",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -676,7 +684,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12504220",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -684,7 +692,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12504220",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -700,7 +708,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/72902",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -740,7 +748,7 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/72857",
     "read": "2026-12-22",
-    "recheck": "2027-02-02",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -853,6 +861,22 @@
     "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/",
     "read": "2026-12-22",
     "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Gifts need the Virtual Items module (search index, not opened)",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15534883",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "YouTube adds AI labels itself since May 2026; correction in Studio, permanent for its own tools and C2PA",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
     "source": "primary"
   },
   {

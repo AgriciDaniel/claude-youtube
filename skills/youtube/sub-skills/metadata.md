@@ -59,6 +59,7 @@ Plain text blocks to copy, each complete as it stands. No placeholder such as "l
 | Collaborators | Who to invite, if somebody else appears |
 | Music, footage, linked material | Source, licence and required credit of each; what is unknown |
 | Related video | For a Short only: the long video that continues the idea |
+| Visibility | Public, unlisted or scheduled. A Premiere only if the creator will be there to chat |
 | Publish time | From the creator's own report "When your viewers are on YouTube". It helps the first hours, not the long-term result. Without the report: no time given |
 
 7. **Still to add:** missing links, open questions, and the settings only the creator can decide.

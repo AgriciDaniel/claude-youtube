@@ -115,12 +115,12 @@ A channel that does not earn yet has no RPM. Say that the income cannot be estim
 
 ## Fan funding
 
-Open from the early tier, for creators aged 18 or over in an eligible country who accept the Commerce Product module.
+Open from the early tier, for creators aged 18 or over in an eligible country who accept the Commerce Product module. Gifts have a module of their own.
 
 * **Memberships:** up to 6 levels, each with 1 to 5 perks ([YouTube Help](https://support.google.com/youtube/answer/7544492), read 2026-12-22). Start with 2 or 3 levels and only perks the creator can keep up every month. Channels set as made for kids are excluded.
 * **Super Chat and Super Stickers** need live streams or Premieres. A viewer can in general spend up to $500 a day and $2,000 a week, depending on country ([YouTube Help](https://support.google.com/youtube/answer/9178363), read 2026-12-22).
 * **Super Thanks** works on videos and Shorts ([YouTube Help](https://support.google.com/youtube/answer/72857), read 2026-12-22).
-* **Gifts** (bought with Jewels) work in vertical and horizontal live streams ([YouTube Help](https://support.google.com/youtube/answer/15535963), read 2026-12-22).
+* **Gifts** (bought with Jewels) work in vertical and horizontal live streams ([YouTube Help](https://support.google.com/youtube/answer/15535963), read 2026-12-22). They need the Virtual Items module: Studio, Earn, Supers and gifts ([YouTube Help](https://support.google.com/youtube/answer/15534883), seen in a search index on 2026-12-22, not opened).
 * **Hype** is a discovery tool: see `algorithm-guide.md`.
 
 ## Shopping affiliate
@@ -153,7 +153,7 @@ Reviewers look at the channel as a whole. Check these before advice on growth or
 
 AI as a tool is allowed when the result shows the creator's own insight.
 
-**AI use label.** Select Yes under "AI use" when AI made or meaningfully altered content that seems realistic, and for AI-generated music. Not needed for scripts, ideas, thumbnails, captions, minor edits or a clone of the creator's own voice. The label alone does not limit reach or earnings; repeatedly hiding AI use can lead to removal or suspension from YPP ([YouTube Help](https://support.google.com/youtube/answer/14328491), read 2026-12-22).
+**AI use label.** Select Yes under "AI use" when AI made or meaningfully altered content that seems realistic, and for AI-generated music. Not needed for scripts, ideas, thumbnails, captions, minor edits or a clone of the creator's own voice. The label alone does not limit reach or earnings; repeatedly hiding AI use can lead to removal or suspension from YPP ([YouTube Help](https://support.google.com/youtube/answer/14328491), read 2026-12-22). Since May 2026 YouTube also adds the label itself when it detects significant photorealistic AI use. A creator can correct it in Studio, except for work made with YouTube's own AI tools or marked as fully AI in the file ([YouTube blog](https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/), 2026-05-27, read 2026-12-22).
 
 **Paid promotion label.** Select it for sponsorships, endorsements and other commercial relationships ([YouTube Help](https://support.google.com/youtube/answer/154235), read 2026-12-22). YouTube is rolling out systems that find undeclared promotion and may add the label themselves ([policy updates](https://support.google.com/youtube/answer/10008196), September 2026, read 2026-12-22).
 
