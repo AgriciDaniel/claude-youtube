@@ -100,6 +100,12 @@ class CountTextTests(Case):
         self.assertFalse(result["description"]["fits"])
         self.assertIsNone(result["description"]["chapters"])
 
+    def test_titles_are_named_by_number_and_not_repeated(self):
+        code, result, _ = run("count_text.py", "--titles", self.file("t.txt", "\na private line\n\nanother one\n"))
+        self.assertEqual(code, 0)
+        self.assertEqual([title["title"] for title in result["titles"]], [1, 2])
+        self.assertNotIn("private", json.dumps(result))
+
     def test_signs_that_youtube_refuses(self):
         titles = self.file("t.txt", "How <b> to\nTwo > one\nPlain")
         _, result, _ = run("count_text.py", "--titles", titles, "--description", self.file("d.txt", "a -> b"))

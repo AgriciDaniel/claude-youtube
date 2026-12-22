@@ -92,8 +92,8 @@ def main():
 
     result = {}
     if "titles" in texts:
-        result["titles"] = [{"text": line.strip(), **count_upload(line.strip(), TITLE)}
-                            for line in texts["titles"].splitlines() if line.strip()]
+        result["titles"] = [{"title": number, **count_upload(title, TITLE)} for number, title in enumerate(
+            (line.strip() for line in texts["titles"].splitlines() if line.strip()), 1)]
     if "tags" in texts:
         result["tags"] = count_tags(texts["tags"])
     if "description" in texts:
