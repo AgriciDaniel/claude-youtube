@@ -31,6 +31,7 @@ Thumbs.db
 # YouTube API credentials (never commit)
 *oauth_token*.json
 *client_secret*.json
+youtube-credentials.json
 credentials.json
 token.json
 

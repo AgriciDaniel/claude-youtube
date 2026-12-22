@@ -15,12 +15,17 @@ function Uninstall-ClaudeYouTube {
         throw "USERPROFILE is not set. On macOS and Linux use uninstall.sh."
     }
     $claudeDir = Join-Path $env:USERPROFILE ".claude"
+    if ($env:CLAUDE_CONFIG_DIR -and $env:CLAUDE_CONFIG_DIR.TrimEnd("\", "/") -ne $claudeDir) {
+        Write-Host "Note: CLAUDE_CONFIG_DIR is $($env:CLAUDE_CONFIG_DIR), but this script works in $claudeDir."
+        Write-Host "Claude Code does not look there while that variable is set. The plugin has no such limit."
+    }
     $skillDir = Join-Path (Join-Path $claudeDir "skills") "youtube"
     $agentFile = Join-Path (Join-Path $claudeDir "agents") "youtube-reader.md"
     $list = Join-Path $skillDir ".installed-files"
 
     function Test-Link($Item) {
-        return [bool]($Item.Attributes -band [IO.FileAttributes]::ReparsePoint)
+        # Not by the reparse mark alone: OneDrive sets that on real files too.
+        return $Item.LinkType -in @("SymbolicLink", "Junction")
     }
 
     # Moves a path to the backup folder. Of a link, only the link is removed.

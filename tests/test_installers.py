@@ -313,6 +313,12 @@ class InstallerTests:
         self.assertTrue((self.claude / "youtube-venv" / "pyvenv.cfg").exists())
         self.assertIn("https://myaccount.google.com/linkedapps", output)
 
+    def test_another_config_folder_is_named(self):
+        for script in ("install", "uninstall"):
+            output = self.run_script(script, CLAUDE_CONFIG_DIR=str(self.root / "elsewhere"))
+            self.assertIn("The plugin has no such limit", output)
+            self.assertNotIn("no such limit", self.run_script(script, CLAUDE_CONFIG_DIR=str(self.claude)))
+
     def test_uninstall_when_not_installed(self):
         self.assertIn("not installed", self.run_script("uninstall"))
         self.assertEqual(snapshot(self.home), {})

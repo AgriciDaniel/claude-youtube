@@ -24,6 +24,10 @@ function Install-ClaudeYouTube {
         throw "USERPROFILE is not set. On macOS and Linux use install.sh."
     }
     $claudeDir = Join-Path $env:USERPROFILE ".claude"
+    if ($env:CLAUDE_CONFIG_DIR -and $env:CLAUDE_CONFIG_DIR.TrimEnd("\", "/") -ne $claudeDir) {
+        Write-Host "Note: CLAUDE_CONFIG_DIR is $($env:CLAUDE_CONFIG_DIR), but this script works in $claudeDir."
+        Write-Host "Claude Code does not look there while that variable is set. The plugin has no such limit."
+    }
     $skillsDir = Join-Path $claudeDir "skills"
     $agentsDir = Join-Path $claudeDir "agents"
 
@@ -32,7 +36,8 @@ function Install-ClaudeYouTube {
         $path = Join-Path (Join-Path $claudeDir $Folder) $Name
         $item = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
         if (-not $item) { return }
-        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        # Not by the reparse mark alone: OneDrive sets that on real files too.
+        if ($item.LinkType -in @("SymbolicLink", "Junction")) {
             $target = "$($item.Target)"
             # Remove-Item on a folder link can reach into the target in 5.1.
             if ($item.Attributes -band [IO.FileAttributes]::Directory) {

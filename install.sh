@@ -114,12 +114,21 @@ put_in_place() {
     UNDO+=(new "$CLAUDE_DIR/$1" "$STAGE/$1")
 }
 
+# The scripts know only ~/.claude. Say so to a user who moved the folder.
+warn_about_config_dir() {
+    if [ -n "${CLAUDE_CONFIG_DIR:-}" ] && [ "${CLAUDE_CONFIG_DIR%/}" != "$HOME/.claude" ]; then
+        printf 'Note: CLAUDE_CONFIG_DIR is %s, but this script works in %s.\n' "$CLAUDE_CONFIG_DIR" "$HOME/.claude" >&2
+        printf 'Claude Code does not look there while that variable is set. The plugin has no such limit.\n' >&2
+    fi
+}
+
 main() {
     local repo="${CLAUDE_YOUTUBE_REPO:-$HOME_REPO}" ref="${CLAUDE_YOUTUBE_REF:-}"
     local source commit file
 
     [ -n "${HOME:-}" ] || fail "HOME is not set, so there is no place to install to."
     CLAUDE_DIR="$HOME/.claude"
+    warn_about_config_dir
     REMOVED_LINK=no
     command -v git >/dev/null 2>&1 || fail "git is needed and was not found."
     command -v sha256sum >/dev/null 2>&1 || command -v shasum >/dev/null 2>&1 \

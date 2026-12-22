@@ -117,12 +117,21 @@ name_saved_data() {
     fi
 }
 
+# The scripts know only ~/.claude. Say so to a user who moved the folder.
+warn_about_config_dir() {
+    if [ -n "${CLAUDE_CONFIG_DIR:-}" ] && [ "${CLAUDE_CONFIG_DIR%/}" != "$HOME/.claude" ]; then
+        printf 'Note: CLAUDE_CONFIG_DIR is %s, but this script works in %s.\n' "$CLAUDE_CONFIG_DIR" "$HOME/.claude" >&2
+        printf 'Claude Code does not look there while that variable is set. The plugin has no such limit.\n' >&2
+    fi
+}
+
 main() {
     if [ -z "${HOME:-}" ]; then
         printf 'Error: HOME is not set, so there is no place to look in.\n' >&2
         exit 1
     fi
     CLAUDE_DIR="$HOME/.claude"
+    warn_about_config_dir
     SKILL_DIR="$CLAUDE_DIR/skills/youtube"
     LIST="$SKILL_DIR/$LIST_NAME"
 
