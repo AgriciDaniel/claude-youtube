@@ -38,6 +38,31 @@ def get_api_key():
     return None
 
 
+def describe_api_error(exc, error="YouTube API request failed"):
+    """Turn an exception into a dict that is safe to print.
+
+    The text of a Google client error contains the request URL, and with it the
+    API key. Only the HTTP status and the reason codes are returned, or the name
+    of the exception when there was no HTTP response.
+    """
+    status = getattr(getattr(exc, "resp", None), "status", None)
+    reasons = []
+    try:
+        body = json.loads(exc.content)["error"]
+        for item in body.get("errors", []) + body.get("details", []):
+            reason = item.get("reason")
+            if reason and reason not in reasons:
+                reasons.append(reason)
+    except Exception:
+        pass  # no readable error body
+
+    return {
+        "error": error,
+        "status": status,
+        "reason": ", ".join(reasons) or type(exc).__name__,
+    }
+
+
 def get_data_api_service(api_key=None):
     """Build and return YouTube Data API v3 service object."""
     try:
@@ -65,7 +90,7 @@ def get_data_api_service(api_key=None):
         service = build("youtube", "v3", developerKey=api_key)
         return service, None
     except Exception as e:
-        return None, {"error": f"Failed to build YouTube service: {e}"}
+        return None, describe_api_error(e, "Failed to build YouTube service")
 
 
 def get_oauth_service(scopes=None):
@@ -129,7 +154,7 @@ def get_oauth_service(scopes=None):
         service = build("youtubeAnalytics", "v2", credentials=creds)
         return service, None
     except Exception as e:
-        return None, {"error": f"Failed to build Analytics service: {e}"}
+        return None, describe_api_error(e, "Failed to build Analytics service")
 
 
 def check_auth(auth_type):

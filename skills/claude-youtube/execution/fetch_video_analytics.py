@@ -20,7 +20,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from utils.youtube_auth import get_oauth_service
+from utils.youtube_auth import describe_api_error, get_oauth_service
 
 DEFAULT_METRICS = [
     "views",
@@ -56,7 +56,7 @@ def fetch_video_metrics(service, channel_id, video_ids, start_date, end_date, me
             maxResults=200,
         ).execute()
     except Exception as e:
-        return {"error": str(e)}
+        return describe_api_error(e)
 
     rows = response.get("rows", [])
     headers = [h["name"] for h in response.get("columnHeaders", [])]
@@ -84,7 +84,7 @@ def fetch_traffic_sources(service, channel_id, video_ids, start_date, end_date):
             maxResults=200,
         ).execute()
     except Exception as e:
-        return {"error": str(e)}
+        return describe_api_error(e)
 
     rows = response.get("rows", [])
     headers = [h["name"] for h in response.get("columnHeaders", [])]
@@ -108,7 +108,7 @@ def fetch_daily_metrics(service, channel_id, video_ids, start_date, end_date):
             maxResults=200,
         ).execute()
     except Exception as e:
-        return {"error": str(e)}
+        return describe_api_error(e)
 
     rows = response.get("rows", [])
     headers = [h["name"] for h in response.get("columnHeaders", [])]
@@ -170,7 +170,7 @@ def main():
                   file=sys.stderr)
             sys.exit(1)
     except Exception as e:
-        print(json.dumps({"error": f"Failed to get channel ID: {e}"}),
+        print(json.dumps(describe_api_error(e, "Failed to get channel ID")),
               file=sys.stderr)
         sys.exit(1)
 

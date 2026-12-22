@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.quota_tracker import check_quota, consume_quota
-from utils.youtube_auth import get_data_api_service
+from utils.youtube_auth import describe_api_error, get_data_api_service
 
 TMP_DIR = Path.home() / ".claude" / ".tmp"
 
@@ -217,25 +217,29 @@ def main():
         print(json.dumps(error), file=sys.stderr)
         sys.exit(1)
 
-    # Resolve channel ID
-    channel_id = resolve_channel_id(service, parsed)
-    if not channel_id:
-        print(json.dumps({"error": f"Could not resolve channel: {args.channel}"}),
-              file=sys.stderr)
-        sys.exit(1)
+    try:
+        # Resolve channel ID
+        channel_id = resolve_channel_id(service, parsed)
+        if not channel_id:
+            print(json.dumps({"error": f"Could not resolve channel: {args.channel}"}),
+                  file=sys.stderr)
+            sys.exit(1)
 
-    # Fetch data
-    channel_info = fetch_channel_info(service, channel_id)
-    if not channel_info:
-        print(json.dumps({"error": f"Channel not found: {channel_id}"}),
-              file=sys.stderr)
-        sys.exit(1)
+        # Fetch data
+        channel_info = fetch_channel_info(service, channel_id)
+        if not channel_info:
+            print(json.dumps({"error": f"Channel not found: {channel_id}"}),
+                  file=sys.stderr)
+            sys.exit(1)
 
-    videos = []
-    if channel_info.get("uploads_playlist"):
-        videos = fetch_recent_videos(
-            service, channel_info["uploads_playlist"], args.videos
-        )
+        videos = []
+        if channel_info.get("uploads_playlist"):
+            videos = fetch_recent_videos(
+                service, channel_info["uploads_playlist"], args.videos
+            )
+    except Exception as e:
+        print(json.dumps(describe_api_error(e)), file=sys.stderr)
+        sys.exit(1)
 
     result = {
         "channel": channel_info,
