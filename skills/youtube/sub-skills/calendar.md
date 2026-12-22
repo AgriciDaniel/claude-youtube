@@ -1,190 +1,70 @@
-# Content Calendar Generator
+# Content calendar
 
-This sub-skill produces a fully structured monthly content calendar with per-video metadata, evergreen/trending balance checks, Shorts extraction opportunities, and seasonal awareness, translating a channel's content pillars and cadence into a ready-to-execute publishing schedule.
+A month of uploads on real dates that fits the creator's hours, with a title, a brief and work deadlines for each video.
 
-## Inputs Required
+## Inputs
 
-| Input | Required | Description |
-|-------|----------|-------------|
-| Content pillars | Yes | Pillar names, types (Hub/Hero/Help), and posting frequency from the strategy sub-skill |
-| Upload cadence | Yes | Videos per week (long-form and Shorts) |
-| Month/timeframe | Yes | Target month or date range for the calendar |
-| Seasonal events/launches | No | Holidays, product launches, industry events, personal milestones relevant to content |
-| Channel niche | No | For seasonal CPM and trending context (default: inferred from pillars) |
-| Creator timezone | No | For publish time optimization (default: US Eastern) |
+| Input | Needed | Why |
+|---|---|---|
+| Month or dates | Yes; otherwise the next full month | |
+| Pillars or topics, from `strategy` or the user's own list | Yes; with a subject only, propose two or three and mark them as proposals | |
+| Uploads per week, or hours per week and per video | Yes, one of them | The calendar must be possible |
+| Days off, launches, events, videos already finished | Helps | |
+| Studio report "When your viewers are on YouTube", and time zone | Helps | The only basis for a publish time |
+| Country of the audience | Helps | For holidays |
+| Monthly CPM of last year from Studio | Helps | The only basis for a season in ad prices |
 
-## Reference Files
+If neither rhythm nor hours are known, plan one long video a week, and say that it is an assumption.
 
-- `references/algorithm-guide.md`
-- `references/seo-playbook.md`
+## Read
 
-## DataForSEO Research (When Available)
+- [algorithm-guide](../references/algorithm-guide.md): Upload rhythm and publish time; Hype for a channel that qualifies.
+- [repurposing-guide](../references/repurposing-guide.md): Content mix, Series, shows and playlists.
+- [seo-playbook](../references/seo-playbook.md): Titles.
+- [analytics-guide](../references/analytics-guide.md): the season paragraph in "RPM and CPM", only if income matters this month.
+- [shorts-playbook](../references/shorts-playbook.md): From a Short to a long video, Cutting Shorts from long videos, if Shorts are planned.
+- The one template for this type of channel, as SKILL.md lists them.
 
-Use live trend and volume data to optimise calendar timing:
+## Steps
 
-1. **Seasonal trends**: Run `kw_data_google_trends_explore` with the channel's core keywords to identify seasonal peaks and valleys for the target month. Schedule high-demand topics during their peak periods.
-2. **Volume prioritisation**: Use `kw_data_google_ads_search_volume` on all planned video keywords to prioritise higher-volume topics earlier in the month for maximum impact.
-3. **Rising topic detection**: Run `kw_data_google_trends_explore` with broader niche keywords to spot rising trends that should be added to this month's calendar.
+1. **Print the real month.** Run `date`, then this with the year and month, once for each month in the range:
 
-**Fallback:** If DataForSEO is unavailable, use WebSearch for seasonal trends and rely on reference file seasonality data.
-
-**Efficiency:** Typical calendar planning costs ~$0.008 (3-5 API calls).
-
-## Parallel Agents
-
-Not required. This skill runs as a single sequential workflow.
-
-## Execution Steps
-
-1. **Load references**: Read `references/algorithm-guide.md` and `references/seo-playbook.md` for publishing timing data and SEO integration.
-2. **Map the month**: If DataForSEO is available, use Google Trends data to identify seasonal peaks for the channel's keyword clusters. Identify the number of publishing weeks, any holidays or seasonal events (both provided and standard), and CPM-relevant periods (Q4 premium, January slump, etc.).
-3. **Distribute pillars across weeks**: Assign video slots to each week based on the pillar frequencies and upload cadence. Ensure no single pillar dominates any week.
-4. **Generate per-video entries**: For each slot, produce the working title variants, metadata, and production notes.
-5. **Assign publish dates and times**: Default to Tuesday/Wednesday/Thursday at 14:00-16:00 local time unless the algorithm guide suggests niche-specific alternatives.
-6. **Run balance checks**: Verify evergreen/trending ratio, pillar distribution, and format mix.
-7. **Generate Shorts plan**: For each long-form video, identify 2-3 Short clip extraction opportunities.
-8. **Add seasonal notes**: Flag CPM windows, holiday content lead times, and any seasonal adjustments.
-
-## Output Template
-
-```
-## Calendar Overview: [Month Year]
-
-### Month Context
-- **Publishing weeks**: [X] (Week of [date] through Week of [date])
-- **Total planned videos**: [X long-form] + [X Shorts] = [X total]
-- **Seasonal factors**: [Q4 CPM premium / January slump / holiday lead time / none]
-- **Key dates this month**: [Holidays, events, launches — both provided and standard]
-
----
-
-## Monthly Grid
-
-| Week | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
-|------|-----|-----|-----|-----|-----|-----|-----|
-| Week 1 ([dates]) | — | [Video slot or —] | [Video slot or —] | [Video slot or —] | — | — | — |
-| Week 2 ([dates]) | — | [Video slot or —] | [Video slot or —] | [Video slot or —] | — | — | — |
-| Week 3 ([dates]) | — | [Video slot or —] | [Video slot or —] | [Video slot or —] | — | — | — |
-| Week 4 ([dates]) | — | [Video slot or —] | [Video slot or —] | [Video slot or —] | — | — | — |
-| Week 5 ([dates]) | — | [Video slot or —] | [Video slot or —] | [Video slot or —] | — | — | — |
-
-**Legend**: LF = Long-form | SH = Short | LV = Live
-
----
-
-## Per-Video Entries
-
-### Video 1 — Week 1, [Day] [Date]
-
-| Field | Detail |
-|-------|--------|
-| **Pillar** | [Pillar name] ([Hub/Hero/Help]) |
-| **Format** | [Long-form / Short / Live] |
-| **Traffic strategy** | [Search / Browse / Trending] |
-| **Target keyword** | [Primary keyword for SEO] |
-| **Hook type recommendation** | [Shock / Problem-Agitation / Story / Curiosity / Social Proof] |
-| **Estimated production time** | [X hours: research + script + film + edit] |
-| **Publish time** | [Day, Date at HH:MM timezone] |
-
-**Working title variants**:
-1. [Search-optimized title variant]
-2. [Browse/curiosity-driven title variant]
-3. [Hybrid title variant]
-
-**Thumbnail concept note**: [One-sentence visual concept — focal point, emotion, text overlay idea]
-
-**Content brief**: [2-3 sentences describing what this video covers and the viewer takeaway]
-
----
-
-### Video 2 — Week 1, [Day] [Date]
-[Same structure as above]
-
----
-
-### Video 3 — Week 2, [Day] [Date]
-[Same structure — continue for ALL videos in the month]
-
----
-
-[Continue for every video slot in the month...]
-
----
-
-## Evergreen / Trending Balance Check
-
-| Video | Type | Classification |
-|-------|------|---------------|
-| [Video 1 title] | [Pillar] | [Evergreen / Trending / Hybrid] |
-| [Video 2 title] | [Pillar] | [Evergreen / Trending / Hybrid] |
-| ... | ... | ... |
-
-**Balance summary**:
-- Evergreen: [X%] of total videos
-- Trending: [X%] of total videos
-- Hybrid: [X%] of total videos
-
-**Assessment**: [PASS if trending is 30% or less / WARNING if trending exceeds 30% — with specific swap recommendation if WARNING]
-
----
-
-## Shorts Supplement Plan
-
-### From Video 1: "[Long-form title]"
-1. **Short 1**: [Clip concept — which segment, hook, 30-60 second scope]
-2. **Short 2**: [Clip concept]
-3. **Short 3**: [Clip concept] (optional)
-
-### From Video 2: "[Long-form title]"
-1. **Short 1**: [Clip concept]
-2. **Short 2**: [Clip concept]
-
-[Continue for each long-form video...]
-
-**Shorts publishing cadence**: [When to publish relative to the long-form video — e.g., "1 Short on publish day, 1 Short two days later"]
-
----
-
-## Seasonal & Timing Notes
-
-### CPM Awareness
-- **Current month CPM context**: [Is this a premium CPM period (Oct-Dec), average (Feb-Sep), or slump (January)?]
-- **Implication**: [Adjust content — e.g., "Prioritize monetizable topics this month" or "Use January for experimental/growth content"]
-
-### Holiday & Event Lead Times
-| Event | Date | Lead Time Needed | Content Action |
-|-------|------|-----------------|----------------|
-| [Holiday/event] | [Date] | [X days/weeks before] | [Publish by date X to capture traffic] |
-
-### January Slump Mitigation (if applicable)
-- [Strategy for maintaining momentum during low-CPM period]
-- [Content types that perform well in January despite lower ad rates]
-
-### Q4 Premium Window (if applicable)
-- [Strategy for maximizing revenue during Oct-Dec CPM spike]
-- [Content topics with highest RPM potential this month]
-
----
-
-## Production Timeline
-
-| Week | Pre-Production | Production | Post-Production | Publish |
-|------|---------------|------------|-----------------|---------|
-| Week 1 | [What to research/script] | [What to film] | [What to edit] | [What goes live] |
-| Week 2 | [What to research/script] | [What to film] | [What to edit] | [What goes live] |
-| Week 3 | [What to research/script] | [What to film] | [What to edit] | [What goes live] |
-| Week 4 | [What to research/script] | [What to film] | [What to edit] | [What goes live] |
+```bash
+python3 -I -c 'import calendar, sys; print(calendar.TextCalendar(0).formatmonth(*map(int, sys.argv[1:3])))' 2027 2
 ```
 
-## Quality Criteria
+2. **Add fixed dates.** The user's own first. Look up holidays and events that move from year to year with the current year, and give the source; do not date them from memory. If the creator is in the Partner Program and the range touches 31 January 2027, enter the task from "What changes on 1 February 2027" in [monetization-guide](../references/monetization-guide.md).
+3. **Check the hours.** Uploads times hours per video, plus Shorts, against the hours available. If it does not fit, plan fewer uploads and say so. The first upload comes no earlier than the work for it can be done.
+4. **Place the videos.** Dated topics first, each early enough that viewers can still use it. Then the lasting ones, pillars spread out. Keep one finished lasting video as a reserve, or plan the week in which it is made.
+5. **Fill in each video.** Ideas come from the user's list, their data or `ideate`. Check their existing titles, if known, for repeats.
+6. **Set times** only from the creator's report. Without it, write "same time each week, your choice": publish time is not known to change the long-term result, so do not present a weekday as better.
+7. **Plan Shorts** from a long video only where it holds a moment that stands alone. With the long video not yet filmed, name the planned moment and mark it as "after the cut". Set the Related video on each.
+8. **Work back from each date** to script, filming, editing, thumbnail and upload.
 
-- Every video slot must have all fields filled — no blank entries or TBD placeholders
-- Working title variants must include exactly 3 per video: search-optimized, browse-driven, and hybrid
-- Publish times must default to Tuesday/Wednesday/Thursday 14:00-16:00 unless a niche-specific exception is justified
-- The evergreen/trending balance must be calculated and flagged if trending content exceeds 30% of total videos
-- Each long-form video must have 2-3 Short clip extraction ideas — no fewer than 2
-- Seasonal notes must address CPM context for the target month specifically
-- Holiday lead times must be calculated backwards from the event date (not just listed)
-- The production timeline must be realistic for the stated resource level
-- No two consecutive videos should be from the same pillar unless cadence requires it
-- The monthly grid must accurately reflect the actual calendar dates for the target month
+## Output
+
+1. **Month at a glance:** dates, number of long videos and Shorts, hours needed and available, fixed dates, assumptions.
+2. **Grid:** one row a week, Monday to Sunday, with the day of the month in every cell and the video number where one goes out. Days outside the month stay empty.
+3. **Videos,** one block for each:
+   - number, weekday and date, time or "your choice", format, pillar;
+   - working title, and one alternative built on another idea;
+   - where viewers meet it: search, Home, suggested or Shorts feed;
+   - what the viewer gets, in two sentences, and what only this creator adds;
+   - thumbnail idea in one sentence, first line or picture;
+   - lasting or timely; for a timely one the last day on which it still makes sense;
+   - hours.
+4. **Balance:** counts by pillar and by lasting and timely. If a late week would make several videos useless, swap one.
+5. **Shorts:** which long video, which moment, day, Related video.
+6. **Season:** events with the day the video must be out. Ad prices only from the creator's own figures of last year; otherwise one line that says they are not known for this channel.
+7. **Work plan:** by week: write, film, edit, publish, with deadlines and the reserve.
+8. **After the month:** what to look at, on which day, and what would change the next month.
+
+## Check before you deliver
+
+- [ ] Every weekday and date in the grid, the blocks and the work plan matches the printed month.
+- [ ] The number of videos in the grid equals the number of blocks and the total.
+- [ ] The hours needed are within the hours available, or the gap is named.
+- [ ] Every event has a source, and its video comes out before it.
+- [ ] No publish time without the creator's report, and no weekday called best.
+- [ ] No claim about ad prices in this month without the creator's figures.
+- [ ] Listed as not checked: demand, existing videos not seen, events that may move.

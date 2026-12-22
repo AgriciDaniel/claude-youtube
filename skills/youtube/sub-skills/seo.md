@@ -29,7 +29,7 @@ With a topic only, go on: use the public search below, and say that demand was n
 4. **Write three titles** on different ideas: one that states exactly what the searcher gets, one that raises a question for people who were not searching, one between the two. Natural words, main point early.
 5. **Write the description** in the playbook's order and suggest chapters named after the questions they answer. Times only if they are known.
 6. **Name the words to say aloud** in the video, if it is not filmed yet.
-7. Count titles and description with the command in [metadata](metadata.md), step 7.
+7. Count titles and description with `count_text.py`, as in [metadata](metadata.md), step 7.
 
 ## Output
 
@@ -52,7 +52,7 @@ With a topic only, go on: use the public search below, and say that demand was n
 
 - [ ] Every term has its source, and no volume, difficulty or trend appears without a file or report behind it.
 - [ ] The video really answers the main term, and title and description both use it in a natural sentence.
-- [ ] Titles up to 100 characters and description up to 5,000, counted by the command.
+- [ ] Titles up to 100 characters and description up to 5,000, counted by `count_text.py`.
 - [ ] The three titles differ in idea, not only in word order.
 - [ ] No markup for a video that exists only on YouTube.
 - [ ] Listed as not checked: demand, what the user's own Studio reports would add, and results that could not be read.

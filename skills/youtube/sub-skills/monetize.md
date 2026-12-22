@@ -1,170 +1,76 @@
-# Monetize Sub-Skill
+# Monetisation plan
 
-This sub-skill produces a comprehensive monetisation strategy by auditing all seven YouTube revenue streams against the creator's current channel size, niche, and audience — then building a 90-day activation roadmap with specific revenue targets. It bridges YouTube-native monetisation (AdSense, memberships, Super Chat) with external revenue (brand deals, digital products, funnels) to maximise total creator income.
+Where the channel stands under the Partner Program rules on its dates, which income is open now and later, and what to do in the next 90 days.
 
-## Inputs Required
+## Inputs
 
-- **Channel size** (number): current subscriber count
-- **Niche** (string): content category
-- **Current revenue streams** (list): which monetisation methods are currently active
-- **Monthly views** (number): approximate total monthly views across all content
-- **Audience demographics** (optional): age range, geography, gender split, interests
-- **Existing products or services** (optional): anything the creator already sells
+| Input | Needed | Why |
+|---|---|---|
+| Subscribers, public uploads in the last 90 days, country, age 18 or over | Yes | Tiers and fan funding depend on them |
+| In the Partner Program: no, early tier or ads tier; terms accepted | Yes | Decides which rules apply |
+| Earn tab: qualified watch hours and qualified Shorts views | Yes | Other reports count more, and no script reads these |
+| Gain per month in hours and Shorts views, last three months; hours of the same weeks a year ago | Yes, for a date | Hours older than the window drop out |
+| Estimated revenue and engaged views per month, long videos and Shorts apart | Yes, for an income figure | |
+| Streams in use, products, past brand deals, hours available | Helps | |
+| Made for kids, faceless or AI-made, footage by others | Helps | Can close a stream or the whole programme |
 
-## Reference Files to Load
+Ask for all of it in one message. With only a subscriber count, still give the rules by date, what is open without the programme, and the Earn tab numbers to look up; do not guess the tier.
 
-- `references/monetization-guide.md`
-- `references/analytics-guide.md`
+## Read
 
-## Parallel Agents
+- [monetization-guide](../references/monetization-guide.md): all of it.
+- [analytics-guide](../references/analytics-guide.md): RPM and CPM.
+- [algorithm-guide](../references/algorithm-guide.md): Hype, for a partner within its limits.
 
-Not required. Execute sequentially.
+## Steps
 
-## Step-by-Step Execution
+1. **Start with the dates.** Run `date`. Days left until 31 January 2027, or days since. If it has passed, ask a partner whether the terms were accepted, and open the linked pages again before you rely on a rule.
+2. **A partner, at either tier: the first lines are about the terms.** Which modules, by which day, where in Studio, and what stops if it is missed. If they earn from Shorts, add the monthly minimum, the 90 days that count for the first month, and whether their numbers reach it. A partner in the early tier also needs step 3 for the ads tier.
+3. **Not a partner, or early tier: work out where they will stand on 1 February 2027,** as in "Work it out for this creator".
+   - Low case and high case, from the weakest and the strongest of the last three months.
+   - Take off the hours that leave the window. If the user does not know them, say that the result is too high by that amount.
+   - Shorts views count for 90 days only, so by a later date most of today's total is gone. Use the daily pace times 90.
+   - If the old threshold falls before 1 February: apply that day, with the open case the guide names. If not, plan for the new one.
+   - For the new one, compare the pace: the threshold divided by 12 is the monthly gain that holds it. A channel below that pace does not get there by waiting. Say so, and give the gap.
+   - The early tier needs its own check, with uploads and country. It does not change on that date.
+4. **Look for what blocks income** before any plan for it: originality, reused footage, AI personas, claims, made for kids.
+5. **Date every stream.** For each one: open now, open after a named step, or open at a tier, with the low and the high date from step 3. If a date cannot be worked out, name the condition instead.
+6. **Estimate income** only for streams with the creator's own figures: own RPM as the guide defines it, times expected engaged views, as a range from the lowest and the highest month. From February 2027, Shorts income is zero in the low case if the minimum is not safe. Without own figures the income "cannot be estimated"; if the user names an RPM or a conversion rate, use it and call it their assumption.
+7. **Put the streams in order** by what is open now, what viewers already ask for, and hours to keep it up. A small channel usually starts with its own offer or service, which needs no programme.
+8. **Prepare brand deals and disclosure** from the guide. The Creator Partnerships tab comes first for those who qualify. Price from the creator's side; every deal or gift brings the disclosure steps for the creator's and the audience's country.
 
-1. Load both reference files. Internalise YPP tier thresholds, RPM benchmarks by niche, revenue stream requirements, and brand deal rate calculations.
-2. Determine the creator's current YPP tier: none (below thresholds), expanded (500 subs + 3K watch hours or 3M Shorts views), or full (1K subs + 4K watch hours or 10M Shorts views). List which features are unlocked at their tier.
-3. Estimate current monthly ad revenue using the formula: monthly views multiplied by niche-specific RPM divided by 1000. Use the RPM benchmarks from the monetization guide for the stated niche.
-4. Perform a revenue gap analysis across all 7 streams: AdSense display ads, Shorts ad revenue share, Channel Memberships, Super Chat and Super Thanks, YouTube Shopping affiliate, Brand Deals, and External Funnels (courses, communities, digital products, consulting). For each stream, assess: current status (active/available/locked), revenue potential at the creator's current scale, and the gap between current and potential.
-5. Build a priority activation roadmap. Rank streams by: revenue potential at current scale, effort to activate, time to first dollar. Small channels should prioritise brand deals and external funnels over ad revenue. Large channels should optimise ad revenue while layering memberships and shopping.
-6. Calculate a brand deal rate card. Use CPM-equivalent pricing (cost per 1000 views on a sponsored video). Establish a negotiation floor (minimum acceptable rate) and ceiling (aspirational rate for high-demand niches). Include the FTC disclosure checklist.
-7. Design an external funnel architecture. Recommend the best product type for the niche (course, community, digital download, or consulting). Map the funnel: YouTube video to landing page to email capture to offer. Estimate conversion rates at each stage using industry benchmarks.
-8. Build the 90-day revenue action plan with specific milestones and revenue targets for Month 1, Month 2, and Month 3.
+## Output
 
-## Output Template
+1. **Do this by date:** the deadline and the Shorts minimum for a partner. For others, which threshold will apply to them and why, in two sentences.
+2. **Where you stand:**
 
-```markdown
-## Monetisation Strategy: [Niche] Channel
+| | Today | 31 January 2027, low to high | Needed until then | Needed from 1 February 2027 |
+|---|---|---|---|---|
+| Subscribers, qualified hours, qualified Shorts views | | | from the guide | from the guide |
 
-**Channel size**: [N] subscribers
-**Monthly views**: [N]
-**Current streams**: [List of active revenue sources]
+   After 1 February 2027, use today and the present rule only.
 
----
+3. **Income streams,** all of these: watch page ads, Shorts pay, Premium, memberships, Supers and Gifts, Shopping affiliate, brand deals, own offers.
 
-### 1. Current State
+| Stream | Opens for this channel | In use | Income a month, low to high | First step |
+|---|---|---|---|---|
+| name | now, or the date or condition | yes or no | range with its basis, or "cannot be estimated" | one task |
 
-| Metric | Value |
-|--------|-------|
-| YPP Tier | [None / Expanded / Full] |
-| Active streams | [List] |
-| Available (not activated) | [List] |
-| Locked (requirements not met) | [List + what is needed] |
-| Estimated monthly ad revenue | $[N] ([N] views x $[RPM] RPM) |
+   No sum if some rows have no figure: say which rows a sum would cover.
 
----
+4. **Order to start:** up to three, each with the reason for this channel, and what to leave for later.
+5. **Brand deals:** the tab in Studio, what to put in it, typical engaged views and how they were counted, a floor worked out from the creator's own costs, extras that raise the price. No market rate without a source from the user.
+6. **Disclosure:** the few steps for the video, the description and the YouTube setting, for the country named, and that this is not legal advice. Law and our own advice are kept apart.
+7. **Own offer:** one product or service that answers what viewers ask, where the link goes (Shorts descriptions and comments do not carry one), what to measure. Conversion only from own data or as a named assumption.
+8. **90 day plan:** by month with dates, across 1 February 2027 if it falls inside. Tasks and figures to look at, no income targets.
+9. **Assumptions and what was not checked.**
 
-### 2. Revenue Gap Analysis
+## Check before you deliver
 
-| Stream | Status | Current $/mo | Potential $/mo | Gap | Priority |
-|--------|--------|-------------|----------------|-----|----------|
-| AdSense (long-form) | [Active/Available/Locked] | $[N] | $[N] | $[N] | [High/Med/Low] |
-| Shorts ad share | ... | ... | ... | ... | ... |
-| Memberships | ... | ... | ... | ... | ... |
-| Super Chat / Thanks | ... | ... | ... | ... | ... |
-| Shopping affiliate | ... | ... | ... | ... | ... |
-| Brand deals | ... | ... | ... | ... | ... |
-| External funnels | ... | ... | ... | ... | ... |
-| **Total** | | **$[N]** | **$[N]** | **$[N]** | |
-
----
-
-### 3. Priority Activation Roadmap
-
-**Activate first** (highest ROI at current scale):
-1. **[Stream]** — [Why now, what to do, expected revenue timeline]
-
-**Activate second**:
-2. **[Stream]** — [Why, what, when]
-
-**Activate third**:
-3. **[Stream]** — [Why, what, when]
-
-**Hold for later** (requires more scale):
-- [Stream] — unlock at [N] subscribers / [N] monthly views
-
----
-
-### 4. Brand Deal Rate Card
-
-| Metric | Value |
-|--------|-------|
-| Average views per video | [N] |
-| CPM rate (niche benchmark) | $[N] |
-| **Negotiation floor** | $[N] per integration |
-| **Target rate** | $[N] per integration |
-| **Ceiling** (premium placement) | $[N] per integration |
-
-**Rate justification**: [Why this rate is appropriate for the channel's niche, engagement, and audience]
-
-**FTC Disclosure Checklist**:
-- [ ] "Paid promotion" toggle enabled in YouTube Studio
-- [ ] Verbal disclosure within first 30 seconds of video
-- [ ] "#ad" or "Sponsored by [Brand]" in title or first line of description
-- [ ] Disclosure visible before "Show More" fold
-- [ ] Separate disclosure for each sponsored element (if multiple brands)
-
----
-
-### 5. External Funnel Design
-
-**Recommended product**: [Course / Community / Digital download / Consulting]
-**Why this product**: [Fit with niche and audience needs]
-
-**Funnel architecture**:
-```
-YouTube Video (awareness)
-  -> Link in description / pinned comment
-    -> Landing Page (interest)
-      -> Email Capture (lead)
-        -> Email Sequence (nurture, 3-5 emails)
-          -> Offer Page (conversion)
-```
-
-**Estimated conversion rates**:
-| Stage | Rate | Monthly volume |
-|-------|------|----------------|
-| Video viewers to landing page | [1-3%] | [N] |
-| Landing page to email | [20-40%] | [N] |
-| Email to purchase | [2-5%] | [N] |
-| **Estimated monthly product revenue** | | **$[N]** |
-
-**Price point recommendation**: $[N] — [Rationale]
-
----
-
-### 6. 90-Day Revenue Action Plan
-
-**Month 1: Foundation**
-- [ ] [Action item 1] — target: $[N]
-- [ ] [Action item 2]
-- [ ] [Action item 3]
-- **Month 1 revenue target**: $[N]
-
-**Month 2: Activation**
-- [ ] [Action item 1] — target: $[N]
-- [ ] [Action item 2]
-- [ ] [Action item 3]
-- **Month 2 revenue target**: $[N]
-
-**Month 3: Optimisation**
-- [ ] [Action item 1] — target: $[N]
-- [ ] [Action item 2]
-- [ ] [Action item 3]
-- **Month 3 revenue target**: $[N]
-
-**Total 90-day revenue target**: $[N] (up from $[current] — [X%] increase)
-```
-
-## Quality Criteria
-
-- YPP tier classification is accurate based on the stated subscriber count and watch hours
-- RPM estimates use realistic niche-specific benchmarks, not inflated averages
-- All 7 revenue streams are analysed, even those that are locked (with unlock requirements stated)
-- Revenue potential estimates are conservative and based on channel's actual scale
-- Brand deal rates use CPM-equivalent calculation, not arbitrary numbers
-- FTC disclosure checklist is complete and current
-- External funnel conversion rates use industry benchmarks, not optimistic projections
-- 90-day plan has specific, measurable targets — not vague goals
-- Priority order accounts for channel size: small channels prioritise brand deals and products over ad revenue
-- Revenue gap table clearly shows the difference between current and potential income
+- [ ] The first lines give a partner the terms deadline, and the Shorts minimum if they earn from Shorts.
+- [ ] The threshold matches the day on which this channel would reach it, not today's rule by habit.
+- [ ] Hours and Shorts views come from the Earn tab, or the text says that they do not.
+- [ ] Every stream says when it opens for this channel.
+- [ ] Every income figure is a range with its assumption, worked out from engaged views, never from public views.
+- [ ] The open questions in the guide are passed on as open.
+- [ ] Listed as not checked: the Earn tab itself, eligibility by country, tax, and law outside the countries in the guide.

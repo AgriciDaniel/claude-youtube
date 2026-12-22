@@ -1,153 +1,68 @@
-# Analyze Sub-Skill
+# Read the numbers
 
-This sub-skill interprets raw YouTube channel analytics data — whether from screenshots, CSV exports, or verbally described metrics — and transforms it into a structured diagnosis of channel health with a prioritised action plan. It maps data points to known algorithm signals, identifies funnel leaks, classifies retention patterns, and produces maximum 5 high-impact actions the creator can execute immediately.
+A direct answer to the creator's question, the biggest cause with the figures that show it, and at most five next steps.
 
-## Inputs Required
+## Inputs
 
-- **Channel analytics data** (any format): YouTube Studio screenshots, CSV/spreadsheet data, or described metrics (views, CTR, watch time, retention %, traffic sources, subscriber changes, revenue)
-- **Time period** (optional): date range for the data (defaults to last 28 days)
-- **Channel niche** (optional): for benchmarking against niche averages
-- **Specific concerns** (optional): areas the creator wants focused attention on
+| Input | Needed | Why |
+|---|---|---|
+| Studio numbers: screenshots, an export, typed figures, or a sign-in for the script | Yes | |
+| The dates of the period, and of the one it is compared with | Yes, if it is about a rise or a fall | Decides whether a counting change lies in between |
+| Engaged views beside views | Helps most | Views alone cannot be compared across the counting dates |
+| The same numbers by traffic source, video and format | Helps | Shows where a change comes from |
+| The question behind it, and what changed on the channel then | Helps | |
 
-## Reference Files to Load
+If the user is signed in, use the script and ask only for what it lacks. If there is one screenshot and nothing else, read it, answer what it can answer, and name the one report that would settle the question.
 
-- `references/analytics-guide.md`
-- `references/algorithm-guide.md`
+## Read
 
-## DataForSEO Research (When Available)
+- [analytics-guide](../references/analytics-guide.md): everything up to Channel health.
+- [algorithm-guide](../references/algorithm-guide.md): Judge a video fairly, When views fall.
+- With a retention graph: [retention-scripting-guide](../references/retention-scripting-guide.md), Retention graph patterns.
+- With click rates: [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md), Reading click rate.
+- With income: [monetization-guide](../references/monetization-guide.md), Estimate ad income, and What changes on 1 February 2027 for a partner.
 
-Enhance analytics interpretation with external data:
+## Steps
 
-1. **YouTube SERP check**: For the channel's key videos, run `serp_youtube_organic_live_advanced` with their target keywords to check if they appear in search results. A video with low views but no SERP presence = SEO problem; a video in top 5 SERP but low views = keyword demand problem.
-2. **Video deep-dive**: Use `serp_youtube_video_info_live_advanced` on specific videos the user wants analysed to get full metadata, engagement metrics, and tags.
-3. **Keyword validation**: If the user provides video topics, run `dataforseo_labs_google_keyword_overview` to check if those keywords have real search demand. Low-demand keywords explain low search traffic.
+1. **Check the dates first.** Do the two periods lie on different sides of 27 August or 16 November 2026, or does one contain such a day? Write the answer down, by date, before any other reading. If the dates are unknown, ask; if nobody answers, treat every view comparison as unsafe.
+2. **Get the numbers.**
+   - Signed in: `fetch_channel_data.py` gives the video IDs, then `fetch_video_analytics.py` with those IDs, `--daily --traffic-sources`. The range always ends three days ago, so for an earlier period take enough `--days` to reach back over both periods and split the daily rows by date.
+   - Reports by video and by source are sums over the whole range. For the period before, run a second, longer range and subtract. This works for views, minutes and subscribers, not for averages.
+   - The script counts only the videos you name, up to 200. Call the sum "these videos", not "the channel", if there are more. Run long videos and Shorts apart.
+   - Impressions, click rate, revenue and the retention graph come from the user.
+3. **Compare like with like.** The same number of days and the same weekdays, the same format, videos of similar length and age. A period with a big hit in it is no normal one: show the result with and without it. For seasonal topics, the same weeks of last year are the better comparison.
+4. **Use engaged views** for the trend, for rates and for money. If the user has only views, say what follows and what does not:
+   - Shorts were already counted from the first moment, so only the November date touches them.
+   - A rise across a date may be the new count, in part or in full. Whether the audience grew cannot be concluded.
+   - A fall is not explained by the change, because both changes only add views. The real fall may be larger than it looks.
+   - Likes or subscribers per view fall by themselves when more views are counted.
+5. **Find where the change sits.** Split the difference by traffic source, by video and by format: before, after, difference, and share of the total difference. The biggest share is the place to explain. Then follow it down: fewer impressions, lower click rate, shorter watching, fewer uploads, one video that faded.
+6. **Name the cause, and how sure it is.** The figures show where; the reason is often an inference. Say "shown" or "likely", and what would disprove it.
+7. **Choose the steps.** At most five, fewer if fewer are justified, ordered by the size of the problem they address. Run `date` for the days to look again, and leave time for enough data: a week or more after a new title or thumbnail, several uploads for a change in scripts.
 
-**Fallback:** If DataForSEO is unavailable, rely on user-provided analytics data and WebSearch for contextual benchmarks.
+## Output
 
-**Efficiency:** Typical analysis costs ~$0.008 (2-4 API calls).
+1. **Answer:** two to four sentences on the user's question, with the main figures and how sure it is.
+2. **Period and counting:** both periods with dates, the counting change between them or "none", and which measure is used.
+3. **Biggest cause:** a table with before, after, difference and share of the total difference, and one paragraph.
+4. **Funnel:** impressions, click rate, engaged views, average view duration, average percentage viewed, each with the channel's own normal beside it. Name one weak step. A missing row says "not provided".
+5. **Traffic sources:** share now and before, and what moved. Over the guide's single source limit, name it as a risk, not as a fault.
+6. **Videos above and below normal:** each with its distance from the median of its format, and the likely reason. One video is a hint, not a pattern.
+7. **Retention:** only with a graph. Pattern name, time, what happened there, one change.
+8. **Income:** only with revenue figures. Own RPM worked out as the guide says, long videos and Shorts apart. No niche average.
+9. **Next steps:**
 
-## Parallel Agents
+| # | Do this | Because (figure) | Watch | Value now | Look again on |
+|---|---|---|---|---|---|
 
-Not required. Execute sequentially.
+Leave out sections 4 to 8 for which nothing was supplied, and list them in one line at the end with the Studio report that holds them.
 
-## Step-by-Step Execution
+## Check before you deliver
 
-1. Load both reference files. Internalise metric benchmarks, algorithm signals, retention pattern classifications, and traffic source implications.
-2. Extract all available metrics from the provided data. Normalise into a consistent format regardless of input type (screenshot, CSV, or verbal).
-3. Build the funnel diagnosis: Impressions to CTR to Views to Watch Time. Calculate each conversion step and identify where the biggest drop-off occurs. Cross-reference CTR and watch time benchmarks from the analytics guide.
-4. Classify retention graph patterns. If retention data is available, match each video's curve to known types: cliff (hook failure within first 30 seconds), valley (pacing issue at a specific point), bump (rewatch segment), suspension bridge (strong open and close, dip in middle), sawtooth (repeated engagement spikes), steady decline (normal healthy pattern). Provide specific timestamps where issues occur if visible.
-5. Analyse traffic source distribution. Calculate percentage from each source (Browse, Search, Suggested, External, Shorts feed, etc.). Flag over-reliance on any single source (above 60%). Map traffic source health to algorithm signals — is the algorithm actively recommending this channel? If DataForSEO is available, cross-reference with `serp_youtube_organic_live_advanced` to check whether the channel's videos appear in YouTube search results for their target keywords — this explains search traffic share.
-6. Identify content performance outliers. Find the best and worst performing videos by views, CTR, and watch time. Extract patterns: what topic, format, length, thumbnail style, title structure, and upload timing correlate with high or low performance.
-7. If revenue data is available, perform RPM analysis. Compare channel RPM to niche benchmarks. Identify which video types or topics earn disproportionately higher RPM and why.
-8. Synthesise findings into a priority action list of maximum 5 items, ranked by impact-to-effort ratio.
-
-## Output Template
-
-```markdown
-## Channel Analytics Report
-
-**Period**: [Date range]
-**Data sources**: [Screenshots / CSV / Described metrics]
-
----
-
-### 1. Funnel Diagnosis
-
-| Stage | Value | Benchmark | Status |
-|-------|-------|-----------|--------|
-| Impressions | [N] | — | [Trend: up/down/flat] |
-| CTR | [X%] | [Niche avg: Y%] | [Above/Below/At benchmark] |
-| Views | [N] | — | [Trend] |
-| Avg Watch Time | [M:SS] | — | [Trend] |
-| Avg % Viewed | [X%] | [Niche avg: Y%] | [Above/Below] |
-
-**Primary funnel leak**: [Stage where biggest drop-off occurs]
-**Diagnosis**: [Why this leak is happening — specific, evidence-based]
-
----
-
-### 2. Retention Patterns
-
-| Video | Pattern Type | Key Moment | Interpretation |
-|-------|-------------|------------|----------------|
-| "[Title]" | [Cliff/Valley/Bump/etc.] | [Timestamp] | [What happened and why] |
-| ... | ... | ... | ... |
-
-**Recurring pattern**: [If multiple videos share the same retention issue, call it out]
-**Fix**: [Specific action to address the dominant retention pattern]
-
----
-
-### 3. Traffic Source Health
-
-| Source | Share | Trend | Health Signal |
-|--------|-------|-------|---------------|
-| Browse Features | [X%] | [Up/Down/Flat] | [Algorithm actively recommending / Not recommending] |
-| YouTube Search | [X%] | ... | ... |
-| Suggested Videos | [X%] | ... | ... |
-| External | [X%] | ... | ... |
-| Shorts Feed | [X%] | ... | ... |
-| Other | [X%] | ... | ... |
-
-**Over-reliance warning**: [Flag if any source exceeds 60%]
-**Algorithm health**: [Overall assessment — is YouTube pushing this channel?]
-
----
-
-### 4. Content Performance Outliers
-
-**Top performers**:
-| Video | Views | CTR | Watch Time | Why It Worked |
-|-------|-------|-----|------------|---------------|
-| "[Title]" | [N] | [X%] | [M:SS] | [Specific factors] |
-| ... | ... | ... | ... | ... |
-
-**Underperformers**:
-| Video | Views | CTR | Watch Time | Why It Underperformed |
-|-------|-------|-----|------------|----------------------|
-| "[Title]" | [N] | [X%] | [M:SS] | [Specific factors] |
-| ... | ... | ... | ... | ... |
-
-**Patterns**: [Common traits of winners vs losers — topic, format, length, thumbnail, timing]
-
----
-
-### 5. Revenue Analysis
-> *(included only if revenue data is provided)*
-
-| Metric | Value | Niche Benchmark |
-|--------|-------|-----------------|
-| Channel RPM | $[X.XX] | $[Y.YY] |
-| Monthly Revenue | $[N] | — |
-| Top Earning Video | "[Title]" — $[N] | — |
-
-**High-RPM content types**: [Which formats/topics earn disproportionately more]
-**Revenue opportunity**: [Untapped revenue potential based on current traffic]
-
----
-
-### 6. Priority Action List
-
-| # | Action | Why | How to Measure | Timeline |
-|---|--------|-----|----------------|----------|
-| 1 | [Highest impact action] | [Evidence from data] | [Specific metric to track] | [This week / This month] |
-| 2 | ... | ... | ... | ... |
-| 3 | ... | ... | ... | ... |
-| 4 | ... | ... | ... | ... |
-| 5 | ... | ... | ... | ... |
-
-**Impact-to-effort ranking**: Actions are ordered by expected improvement per hour of effort.
-```
-
-## Quality Criteria
-
-- Every diagnosis must be tied to specific data points, never generic advice
-- Funnel diagnosis identifies exactly one primary leak with evidence
-- Retention patterns use the correct classification names from the analytics guide
-- Traffic source percentages must sum to approximately 100%
-- Over-reliance warnings trigger at 60%+ from a single source
-- Content outlier analysis explains WHY, not just WHAT
-- Action list is capped at 5 items — no padding with low-impact actions
-- Each action includes a measurable outcome and timeline
-- Revenue analysis uses realistic niche RPM benchmarks from the monetization guide
-- If data is incomplete, explicitly state what is missing and how it limits the analysis
+- [ ] The two counting dates were compared with both periods, and the result is in the text by date.
+- [ ] No statement about growth or loss across those dates rests on views alone.
+- [ ] The differences by source or video add up to the total, or the text says what is missing.
+- [ ] The first lines answer the question that was asked.
+- [ ] No more than five steps, each with a figure, its value now and a real date.
+- [ ] No outside average and no fixed limit is used as a pass mark.
+- [ ] Listed as not checked: reports not seen, videos not included, and causes that are only likely.

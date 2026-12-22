@@ -1,196 +1,68 @@
-# Channel Positioning + Content Pillars
+# Channel strategy
 
-This sub-skill builds a complete 90-day channel strategy — positioning statement, content pillar framework, niche viability analysis, upload cadence recommendation, and milestone plan — giving creators a clear, actionable roadmap grounded in data from the reference files and matched to their channel type template.
+Who the channel is for, what it makes, at which pace, and what to do and look at in the first 90 days.
 
-## Inputs Required
+## Inputs
 
-| Input | Required | Description |
-|-------|----------|-------------|
-| Creator background | Yes | Skills, expertise, personality, on-camera comfort level |
-| Target audience | Yes | Who they want to reach (demographics, interests, problems) |
-| Niche | Yes | Content category or micro-niche |
-| Current channel state | Yes | Subscriber count, video count, monthly views, upload frequency, time creating |
-| Competitive landscape | No | Known competitors, gaps spotted, differentiation ideas |
-| Resource level | No | Solo creator, small team (2-3), or full team (4+). Default: solo |
-| Primary goal | No | Growth, monetisation, authority, community. Default: growth |
+| Input | Needed | Why |
+|---|---|---|
+| Subject, and what the creator knows, has done or has access to | Yes | The position rests on it |
+| Viewer: one kind of person with one problem or interest | Yes; propose three if missing | |
+| State of the channel: size, videos, what worked; or "not started" | Yes | |
+| Hours per week, team, equipment, being on camera or not | Yes, before a rhythm is set | A pace that nobody can keep is no plan |
+| Goal: reach, income, authority or community | Helps | Without it assume reach |
+| Partner Program status and Earn tab numbers | Helps | For the date in the plan |
+| Known rivals, products, a keyword file | Helps | |
 
-## Reference Files
+If hours are unknown, assume one person with six to eight hours a week, say so in the first lines, and show how the plan shrinks with fewer.
 
-- `references/algorithm-guide.md`
-- `references/analytics-guide.md`
-- Also load the relevant channel type template from `templates/` based on niche detection
+## Read
 
-## DataForSEO Research (When Available)
+- [repurposing-guide](../references/repurposing-guide.md): Positioning, Content mix, Series, shows and playlists.
+- [algorithm-guide](../references/algorithm-guide.md): How YouTube says it works, What counts on each surface, Upload rhythm and publish time, Channel sizes.
+- [seo-playbook](../references/seo-playbook.md): Finding topics and search terms.
+- [monetization-guide](../references/monetization-guide.md): What changes on 1 February 2027, Work it out for this creator, What blocks monetisation, Income outside YouTube.
+- For a channel that exists: [analytics-guide](../references/analytics-guide.md), Channel health.
+- The one template for this type of channel, as SKILL.md lists them.
 
-Ground strategy recommendations in live market data:
+## Steps
 
-1. **Niche viability check**: Run `kw_data_google_ads_search_volume` with 10-15 niche keywords to assess real search demand. High volume + informational intent = strong YouTube niche signal.
-2. **Competition depth**: Use `serp_youtube_organic_live_advanced` for 3-5 core niche keywords to see how saturated the YouTube landscape is. Check: are top results from mega-channels or is there diversity?
-3. **Trend direction**: Use `kw_data_google_trends_explore` with core niche keywords (last 12 months) to confirm the niche is growing, stable, or declining.
-4. **Keyword landscape**: Run `dataforseo_labs_google_keyword_ideas` with niche seeds to discover content pillar opportunities and long-tail keyword clusters.
-5. **CPM/CPC validation**: Use CPC data from `kw_data_google_ads_search_volume` as a proxy for advertiser demand (higher CPC = higher YouTube RPM for that topic).
+1. **See what is there.** For an existing channel, `fetch_channel_data.py --videos 50` shows which topics and forms lie above its own median. Build on those before inventing new ones. A new channel has no such evidence: say that the plan is a set of tests.
+2. **Look at the field.** Two or three searches with `search_competitor_videos.py --days 365 --max-results 25` on the words a viewer would type. Note who appears, how old the videos are, whether small channels get views, and what is missing. The result has no subscriber counts; `fetch_channel_data.py` gives them for a channel. Without a key, use a web search and say that it is not YouTube's own ranking.
+3. **Write the position** in one sentence: who, what they get, why from this creator. Test it: would a rival's name fit as well? Then it is not finished.
+4. **Choose two to four pillars,** each labelled Help, Hub or Hero. A small team starts with two. Each needs a job, a form, a place where viewers meet it, and three working titles that could be filmed with the means at hand.
+5. **Set the rhythm** from the hours: take a quarter off the hours per week for everything else (our working rule), and divide the rest by the honest hours per video. Then read the rhythm section for what is and is not known. The study there shows a link, not a cause; do not use it to push the pace up.
+6. **Check income and rules.** Work out the Partner Program date as the guide does. The 90 days may cross 1 February 2027: say which threshold will apply when this channel gets there. If the pace does not lead there, say so. Warn now if the format is one that can be refused.
+7. **Plan 90 days** with dates (run `date`). Each stage says what is done and what is looked at, and which result would change the plan.
 
-**Fallback:** If DataForSEO is unavailable, rely on reference file benchmarks and WebSearch for trend signals.
+## Output
 
-**Efficiency:** Typical strategy workflow costs ~$0.03 (8-12 API calls).
+1. **Position:** the sentence, then viewer, reason to believe this creator, what rivals leave out, where to start narrow, and the sign that it is time to widen (regular viewers watch the first tests of a neighbouring topic).
+2. **Pillars:** for each the label, the job, the form, videos a month, where viewers meet it, three titles. Then the balance in one line, with a warning if one kind is missing for a reason that will hurt.
+3. **Is the subject viable:**
 
-## Parallel Agents
+| Question | Finding | Evidence |
+|---|---|---|
+| Do people look for it? | | reports, keyword file, or "not measured" |
+| Who is there already, and do small channels get views? | | searches with their date |
+| How long do videos stay useful? | | judgement, say so |
+| What can it earn, and when? | | which streams open at which step; no figures without the creator's own |
+| What could block it? | | policy, footage, claims, access |
 
-Not required. This skill runs as a single sequential workflow.
+   A verdict in one sentence, with the biggest risk and the biggest chance.
 
-## Execution Steps
+4. **Rhythm:** long videos and Shorts per week, the sum of hours behind it, what is cut first in a bad week, and a week plan by day.
+5. **Days 1 to 30, 31 to 60, 61 to 90:** dates; what is published and set up; what to look at in Studio; what to decide with it. No promised numbers of subscribers or views. If the user wants a target, take one from their own last 90 days and call it a target.
+6. **Partner Program:** where the channel stands, which rule and date apply, low and high case, or "cannot be estimated" with the numbers needed.
+7. **Template:** which one, and the two or three points taken from it.
+8. **Assumptions and what was not checked.**
 
-1. **Load references**: Read `references/algorithm-guide.md` and `references/analytics-guide.md` in full.
-2. **Detect channel type**: Based on the niche and creator background, identify the matching channel template from `templates/`. Load it for archetype-specific guidance.
-3. **Craft positioning statement**: Distill the creator's unique angle into one sentence. Apply the micro-niche-then-expand framework: start specific, plan expansion milestones.
-4. **Build content pillars**: Design 3-5 pillars using the Hub/Hero/Help framework. Each pillar gets a name, purpose, cadence, and example ideas.
-5. **Assess niche viability**: If DataForSEO data is available, use real search volume, CPC, and trend data to ground viability estimates. Otherwise, estimate CPM range, competition density, content lifespan (evergreen vs trend), and months to monetisation.
-6. **Set upload cadence**: Based on channel size tier, resource level, and the 5M-channel cadence study data referenced in the algorithm guide. Provide the specific reasoning.
-7. **Define milestones**: Create concrete, measurable targets for 30, 60, and 90 days. Tie each to specific actions.
+## Check before you deliver
 
-## Output Template
-
-```
-## Positioning Statement
-
-> [One sentence: "[Creator] helps [target viewer] achieve [outcome] through [unique angle/format] that [differentiator from competitors]."]
-
-### Positioning Breakdown
-- **Unique angle**: [What makes this creator's perspective different]
-- **Target viewer**: [Specific person, not a demographic — e.g., "first-time homebuyers overwhelmed by conflicting advice"]
-- **Differentiation**: [What competitors do NOT offer that this channel will]
-- **Micro-niche start**: [The narrow starting point]
-- **Expansion path**: [How the niche broadens at 10K, 50K, 100K subscribers]
-
----
-
-## Content Pillar Framework (Hub / Hero / Help)
-
-### Pillar 1: [Pillar Name] — [Hub/Hero/Help]
-- **Purpose**: [What this pillar does for the channel — audience building, authority, search traffic, etc.]
-- **Format**: [Video format — tutorial, commentary, review, list, etc.]
-- **Posting frequency**: [X per week/month]
-- **Target traffic source**: [Search/Browse/Suggested]
-- **Example videos**:
-  1. [Working title + one-line concept]
-  2. [Working title + one-line concept]
-  3. [Working title + one-line concept]
-
-### Pillar 2: [Pillar Name] — [Hub/Hero/Help]
-- **Purpose**: [What this pillar does]
-- **Format**: [Video format]
-- **Posting frequency**: [X per week/month]
-- **Target traffic source**: [Search/Browse/Suggested]
-- **Example videos**:
-  1. [Working title + one-line concept]
-  2. [Working title + one-line concept]
-  3. [Working title + one-line concept]
-
-### Pillar 3: [Pillar Name] — [Hub/Hero/Help]
-[Same structure]
-
-### Pillar 4: [Pillar Name] — [Hub/Hero/Help] (if applicable)
-[Same structure]
-
-### Pillar 5: [Pillar Name] — [Hub/Hero/Help] (if applicable)
-[Same structure]
-
-### Pillar Balance Check
-| Pillar | Type | Monthly Videos | % of Output |
-|--------|------|---------------|-------------|
-| [Name] | [Hub/Hero/Help] | [X] | [X%] |
-| [Name] | [Hub/Hero/Help] | [X] | [X%] |
-| [Name] | [Hub/Hero/Help] | [X] | [X%] |
-| **Total** | — | **[X]** | **100%** |
-
-**Balance assessment**: [Is the Hub/Hero/Help ratio appropriate for this channel's size and goals? Recommended: ~70% Hub, 15% Help, 15% Hero for growth-stage channels]
-
----
-
-## Niche Viability Analysis
-
-| Factor | Assessment | Detail |
-|--------|-----------|--------|
-| **Estimated CPM range** | $[X] — $[Y] | [Source: niche benchmarks from reference files] |
-| **Competition density** | [Low/Medium/High/Saturated] | [How many established channels, barrier to entry] |
-| **Content lifespan** | [Evergreen-heavy / Mixed / Trend-dependent] | [What % of content will drive views 6+ months later] |
-| **Audience demand** | [Growing/Stable/Declining] | [Search trend direction, audience size signals] |
-| **Monetisation timeline** | [X-Y months to YPP] | [Based on current state + proposed cadence] |
-| **Sponsorship potential** | [Low/Medium/High] | [Brand interest level in this niche] |
-| **Diversification options** | [List 2-3] | [Courses, products, affiliates, memberships, etc.] |
-
-**Viability verdict**: [Strong/Moderate/Challenging] — [one-sentence summary with the single biggest risk and biggest opportunity]
-
----
-
-## Upload Cadence Recommendation
-
-**Recommended cadence**: [X long-form videos per week] + [Y Shorts per week]
-
-### Justification
-- **Channel size tier** ([tier]): [What the data says about optimal frequency for this tier]
-- **Resource level** ([solo/small team/full team]): [Sustainable output at this resource level]
-- **5M-channel cadence study finding**: [Specific data point from algorithm guide supporting this cadence]
-- **Quality threshold**: [Minimum quality bar — it's better to post less at higher quality than more at lower]
-
-### Weekly Production Schedule
-| Day | Activity | Output |
-|-----|----------|--------|
-| [Day] | [Activity] | [Deliverable] |
-| [Day] | [Activity] | [Deliverable] |
-| [Day] | [Activity] | [Deliverable] |
-| [Day] | [Activity] | [Deliverable] |
-| [Day] | [Activity] | [Deliverable] |
-
----
-
-## 30/60/90 Day Milestones
-
-### Day 30 Milestones
-| Milestone | Target | Action Required |
-|-----------|--------|----------------|
-| Videos published | [X] | [Stick to cadence] |
-| Subscribers | [+X from current] | [Specific growth action] |
-| Avg views per video | [X] | [SEO + promotion strategy] |
-| Avg CTR | [X%] | [Thumbnail/title optimization] |
-| Channel identity | [Established] | [Consistent branding, banner, about page] |
-
-### Day 60 Milestones
-| Milestone | Target | Action Required |
-|-----------|--------|----------------|
-| Total videos | [X] | [Cumulative] |
-| Subscribers | [+X from current] | [Growth compounds if content is consistent] |
-| Top-performing video views | [X] | [Identify what works, double down] |
-| Avg AVD | [X%] | [Script and pacing improvements] |
-| Community signals | [X comments/video avg] | [Engagement strategy] |
-
-### Day 90 Milestones
-| Milestone | Target | Action Required |
-|-----------|--------|----------------|
-| Total videos | [X] | [Cumulative] |
-| Subscribers | [+X from current] | [Growth target] |
-| Monthly views | [X] | [Total monthly channel views] |
-| Monetisation status | [YPP eligible / on track] | [Revenue readiness] |
-| Content system | [Documented] | [Repeatable production workflow] |
-
----
-
-## Channel Type Template Reference
-
-**Detected channel type**: [Type name]
-**Template file**: `templates/[filename]`
-**Key template guidance applied**: [2-3 bullet points on how the template influenced this strategy]
-```
-
-## Quality Criteria
-
-- The positioning statement must be exactly one sentence and include all four elements: creator, viewer, outcome, differentiator
-- Content pillars must follow the Hub/Hero/Help framework with each pillar explicitly labeled
-- Each pillar must include exactly 3 example video ideas with working titles
-- The pillar balance check must flag imbalances (e.g., all Hub, no Help)
-- Niche viability must include a CPM range estimate grounded in reference file data
-- Upload cadence must cite the 5M-channel cadence study or equivalent data from the algorithm guide
-- All 30/60/90 milestones must be numeric and measurable — no vague goals like "grow audience"
-- Milestones must be realistic for the stated channel size and resource level
-- The micro-niche expansion path must include specific subscriber thresholds for broadening
-- The strategy must reference the detected channel type template with specific guidance pulled from it
+- [ ] The position fits this creator and no other, and rests on something they really have.
+- [ ] Every title could be made with the stated means.
+- [ ] The hours behind the rhythm fit into three quarters of the hours per week.
+- [ ] Every milestone is something to do or to look at, with a date; none promises growth.
+- [ ] The Partner Program part uses the rule that applies on the day the channel would get there.
+- [ ] No cost per thousand, income or demand figure without a source.
+- [ ] Listed as not checked: demand, rivals not looked at, and what only Studio shows.

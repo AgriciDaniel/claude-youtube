@@ -1,158 +1,72 @@
-# Channel Health Audit
+# Channel audit
 
-This sub-skill performs a comprehensive channel health audit by spawning four parallel analysis agents — Technical SEO, Performance, Content Strategy, and Monetisation — each loading dedicated reference material, then synthesizing their findings into a scored report card with prioritized fixes and a concrete 30-day action plan.
+A graded look at the creator's own channel: what holds it back, three fixes in order, and a plan for 30 days.
 
-## Inputs Required
+For a channel that belongs to somebody else, use `competitor`. For one question about numbers ("why did views drop"), use `analyze`.
 
-| Input | Required | Description |
-|-------|----------|-------------|
-| Channel URL/handle | Yes | YouTube channel URL or @handle |
-| Channel niche | Yes | Primary content category (e.g., tech reviews, cooking, fitness) |
-| Channel size tier | Yes | Nano (<1K), Micro (1K-10K), Small (10K-100K), Mid (100K-500K), Large (500K-1M), Mega (1M+) |
-| Primary goal | Yes | Growth, monetisation, authority, community, or hybrid |
+## Inputs
 
-## Reference Files
+| Input | Needed | Why |
+|---|---|---|
+| Channel address or handle, or a pasted list of videos with date, length and views | Yes | |
+| Main goal: reach, income, authority or community | Helps | Decides the order of the fixes. Without it assume reach |
+| Studio, last 90 days: engaged views, impressions, click rate, average percentage viewed, traffic sources, long videos and Shorts apart | Yes, for a grade on performance | Nothing public shows them |
+| Partner Program status, Earn tab numbers, country, income streams in use | Yes, for a grade on monetisation | |
+| Screenshot of the channel page | Helps | The only way to judge thumbnails and the page |
 
-- `references/seo-playbook.md` (Agent A)
-- `references/analytics-guide.md` (Agent B)
-- `references/algorithm-guide.md` (Agent C)
-- `references/monetization-guide.md` (Agent D)
+Ask once for the Studio and Earn tab numbers. If they do not come, go on: two parts stay without a grade, and the report says which screens would fill them.
 
-## DataForSEO Research (When Available)
+## Read
 
-DataForSEO significantly enhances audit depth with live YouTube and keyword data:
+- [algorithm-guide](../references/algorithm-guide.md): Judge a video fairly, Upload rhythm and publish time.
+- [seo-playbook](../references/seo-playbook.md): Titles, Descriptions, Chapters.
+- [analytics-guide](../references/analytics-guide.md): Compare periods across the changes, Read the funnel, Traffic sources, Channel health.
+- [monetization-guide](../references/monetization-guide.md): What changes on 1 February 2027, Work it out for this creator, What blocks monetisation.
+- [repurposing-guide](../references/repurposing-guide.md): Series, shows and playlists, and Content mix.
+- With a screenshot or a creator on camera: [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md), Design checklist and Faces.
+- The one template for this type of channel, as SKILL.md lists them.
 
-1. **YouTube SERP positioning**: For each of the channel's recent video topics, run `serp_youtube_organic_live_advanced` to check if the channel's videos actually appear in YouTube search results. This reveals SEO effectiveness.
-2. **Video intelligence**: Use `serp_youtube_video_info_live_advanced` on the channel's recent videos to get full metadata including tags, category classification, and engagement ratios — richer than the YouTube Data API alone.
-3. **Keyword coverage audit**: Extract keywords from the channel's video titles, batch into `kw_data_google_ads_search_volume` to see if the channel targets high-demand keywords or wastes effort on zero-volume terms.
-4. **Keyword difficulty**: Run `dataforseo_labs_bulk_keyword_difficulty` on the channel's target keywords to assess if they're targeting achievable keywords for their authority level.
-5. **Competitor benchmarking**: Use `serp_youtube_organic_live_advanced` on the channel's core keywords to see who else ranks — identify if competitors are dominating the same keyword space.
+## Steps
 
-**Fallback:** If DataForSEO is unavailable, use `execution/fetch_channel_data.py` and WebSearch for competitive context.
+1. **Fetch the channel** with `fetch_channel_data.py --videos 50`. If the oldest video returned is younger than 90 days and `more_available` is true, ask for more. Save the output to a file. Its limits: descriptions are cut at 200 characters, tags and playlists are missing, and thumbnails are only addresses. Hidden subscribers are "not available"; ask for the size.
+2. **Fetch private numbers** if the creator is signed in: `fetch_video_analytics.py` with those video IDs, `--days 90 --traffic-sources`, long videos and Shorts in separate runs. It covers only the videos you name, and has no impressions, click rate or revenue. Take those from the user.
+3. **Find the channel's own normal.** Run `channel_numbers.py` on the saved file. It gives the median for each format and how far each video lies from it. Compare videos of similar age. Views of videos from before and after the counting dates are not like for like; engaged views are.
+4. **Work through the four parts** below. Do this in one session. Only when more than about 30 titles and descriptions must be read closely, give that reading to one reading agent, with the brief in [competitor](competitor.md) and this goal: "Sort the titles by topic and promise. Count those that do not say what the viewer gets, and list their ids."
+5. **Grade** each part that has data, by the table under it.
+6. **Choose three fixes.** Rank them by how many of the channel's views or how much income the problem touches, then by effort. A missing Partner Program step with a deadline comes first.
 
-**Efficiency:** Typical audit costs ~$0.04 (8-15 API calls). Use batch endpoints for keywords.
+| Part | Look at | Needs for a grade |
+|---|---|---|
+| Search and packaging | Do titles say what the viewer gets, early? Do the first lines of the description help? Which topics lie above the channel's median, and which below? | The video list. Full descriptions, chapters and thumbnails only if the user shows them |
+| Performance | Where viewers are lost: impressions, click rate, opening, middle. Largest traffic source. Share of the top 3 videos | Studio numbers or the analytics script. Public views alone give an order of videos, not a grade |
+| Content | Is it clear who the channel is for? Do topics lead to each other? Formats that work here, series, balance of lasting and timely topics. Upload rhythm only as something the creator can or cannot keep up | The video list |
+| Monetisation | Tier now and on 1 February 2027, terms accepted, streams open but unused, risks in "What blocks monetisation" | Status and Earn tab numbers |
 
-## Parallel Agent Architecture
+| Grade | Meaning (our judgement, not a YouTube score) |
+|---|---|
+| A | Nothing found that should change now |
+| B | Works; fixes on some videos |
+| C | One problem returns on most videos, or an open source of views or income is unused |
+| D | A problem stops this part from working, for example income blocked by a policy |
 
-This skill MUST use 4 parallel agents. Launch all four simultaneously using the Agent tool. Do NOT run them sequentially.
+A reason names videos and figures from this channel: "4 of the 5 weakest videos name no result in the title". It never compares with a fixed percentage. The overall grade is the middle one of the graded parts, the weaker of the two middle ones if they are even in number, and says "from 3 of 4 parts". With only one graded part there is no overall grade.
 
-### Agent A: Technical SEO Audit
-- **Loads**: `references/seo-playbook.md`
-- **Scope**: Last 20 videos
-- **Analyzes**: Title keyword placement and length, description structure (first 150 chars, links, hashtags), tag coverage and relevance, chapter/timestamp presence and keyword density, hashtag usage (count, relevance, branded vs generic), thumbnail text presence (inferred from titles), metadata completeness score per video
-- **Outputs**: SEO score (A-F), list of specific deficiencies, top 5 quick metadata fixes
+## Output
 
-### Agent B: Performance Analysis
-- **Loads**: `references/analytics-guide.md`
-- **Scope**: Channel-level and per-video metrics
-- **Analyzes**: CTR vs niche benchmarks (reference file provides benchmarks by category), average view duration vs 40% video length threshold, impressions-to-views funnel efficiency, traffic source distribution (Search/Browse/Suggested/External percentages), subscriber conversion rate, views-per-hour velocity in first 48h (if inferrable)
-- **Outputs**: Performance score (A-F), funnel bottleneck identification, benchmark comparison table
+1. **Deadline:** only if one applies. For a channel in the Partner Program, the terms and the Shorts minimum from the guide, with their dates. For a channel on its way to the ads tier, the threshold that applies when it gets there.
+2. **Summary:** three sentences. The strongest asset, the biggest brake, the change to make first.
+3. **Score card:** part, grade or "no grade", the reason with its figures, what data it rests on. Then the overall grade.
+4. **Top 3 fixes:** for each the problem with its evidence, the exact steps on named videos, and the figure that shows whether it worked, with its value today. No forecast of growth.
+5. **30 day plan:** a table by week with dates, up to three tasks each, that fits the hours the creator has. Week 4 looks at the figures again.
+6. **The four parts in detail:** findings with video titles and numbers, also what works and should stay. For a creator on camera, one line on likeness detection with what it asks for.
+7. **Not checked:** each missing part, and the Studio screen that would answer it.
 
-### Agent C: Content Strategy Review
-- **Loads**: `references/algorithm-guide.md`
-- **Scope**: Last 30-60 days of uploads
-- **Analyzes**: Upload cadence (actual vs recommended for tier), niche consistency vs topic drift, series vs standalone ratio, playlist structure and completeness, evergreen vs trending content balance, content format mix (long-form, Shorts, live)
-- **Outputs**: Strategy score (A-F), cadence recommendation, content mix adjustment
+## Check before you deliver
 
-### Agent D: Monetisation Assessment
-- **Loads**: `references/monetization-guide.md`
-- **Scope**: Channel monetisation posture
-- **Analyzes**: YPP eligibility status and tier (standard vs expanded), revenue stream count and diversification, RPM estimate vs niche benchmarks, sponsorship readiness (media kit signals, contact info, audience size), affiliate and product integration gaps, membership/Super Chat utilization
-- **Outputs**: Monetisation score (A-F), revenue gap analysis, top 2 untapped streams
-
-## Execution Steps
-
-1. **Collect channel data**: Run `execution/fetch_channel_data.py` with the provided channel URL/handle. Additionally, if DataForSEO is available, use `serp_youtube_video_info_live_advanced` on key videos for deeper metadata (tags, engagement, category). Capture channel metadata, recent video list, and available public metrics.
-2. **Detect channel type**: From the collected data and stated niche, determine the channel archetype. Load the matching template from `templates/` for context-aware benchmarking.
-3. **Launch 4 parallel agents**: Each agent receives the collected channel data plus its specific reference file. All four run simultaneously.
-4. **Synthesize results**: Once all agents return, merge their findings into the unified output format below. Resolve any conflicting recommendations by prioritizing impact on the stated primary goal.
-5. **Score calibration**: Cross-reference all scores against benchmarks in the reference files. No score may be assigned without a specific benchmark justification.
-6. **Generate action plan**: Rank all recommended fixes by estimated impact (high/medium/low) crossed with effort (quick win/moderate/heavy lift). The 30-day plan prioritizes high-impact quick wins first.
-
-## Output Template
-
-```
-## Executive Summary
-
-[Three sentences maximum. Sentence 1: Channel's current position and strongest asset. Sentence 2: The single biggest bottleneck limiting growth. Sentence 3: The highest-leverage change available right now.]
-
-## Score Card
-
-| Dimension | Score | Rationale |
-|-----------|-------|-----------|
-| Technical SEO | [A-F] | [One-line justification referencing specific benchmark] |
-| Performance | [A-F] | [One-line justification referencing specific benchmark] |
-| Content Strategy | [A-F] | [One-line justification referencing specific benchmark] |
-| Monetisation | [A-F] | [One-line justification referencing specific benchmark] |
-| **Overall** | **[A-F]** | **[Weighted average explanation]** |
-
-## Top 3 Critical Fixes
-
-### 1. [Fix Title] — Impact: [High/Critical]
-- **Problem**: [Specific issue with data point]
-- **Benchmark gap**: [Current metric] vs [benchmark from reference file]
-- **Action**: [Exact steps to implement]
-- **Expected result**: [Projected improvement with timeframe]
-
-### 2. [Fix Title] — Impact: [High/Critical]
-[Same structure]
-
-### 3. [Fix Title] — Impact: [High/Critical]
-[Same structure]
-
-## 30-Day Action Plan
-
-### Week 1: Quick Wins
-- [ ] [Specific action with measurable outcome]
-- [ ] [Specific action with measurable outcome]
-- [ ] [Specific action with measurable outcome]
-
-### Week 2: Foundation Fixes
-- [ ] [Specific action with measurable outcome]
-- [ ] [Specific action with measurable outcome]
-
-### Week 3: Optimization
-- [ ] [Specific action with measurable outcome]
-- [ ] [Specific action with measurable outcome]
-
-### Week 4: Measurement & Adjustment
-- [ ] [Specific action with measurable outcome]
-- [ ] [Review metrics and adjust]
-
-## 90-Day Growth Projection
-
-| Metric | Current (Est.) | 30-Day Target | 60-Day Target | 90-Day Target |
-|--------|---------------|---------------|---------------|---------------|
-| Monthly views | [X] | [Y] | [Z] | [W] |
-| Subscribers | [X] | [Y] | [Z] | [W] |
-| Avg CTR | [X%] | [Y%] | [Z%] | [W%] |
-| Avg AVD | [X%] | [Y%] | [Z%] | [W%] |
-| Est. Monthly Revenue | [X] | [Y] | [Z] | [W] |
-
-*Projections assume consistent implementation of the action plan and [X uploads/week] cadence.*
-
-## Detailed Agent Reports
-
-### Technical SEO Report
-[Full Agent A output]
-
-### Performance Report
-[Full Agent B output]
-
-### Content Strategy Report
-[Full Agent C output]
-
-### Monetisation Report
-[Full Agent D output]
-```
-
-## Quality Criteria
-
-- Every letter grade MUST cite a specific benchmark from the loaded reference file
-- The executive summary must be exactly 3 sentences — no more, no less
-- All 30-day actions must be specific and measurable (no vague advice like "improve thumbnails")
-- Growth projections must be conservative and grounded in the channel's current trajectory plus benchmark improvement rates from reference files
-- The top 3 fixes must be ranked strictly by impact, not by ease of implementation
-- No recommendations may contradict each other across agent reports — resolve conflicts in synthesis
-- Channel size tier must influence all benchmarks (do not compare a 5K channel against 500K benchmarks)
-- If data is unavailable or estimated, mark it explicitly with [estimated] or [data unavailable]
+- [ ] Every grade has a reason from this channel's data, and no part without data has one.
+- [ ] Shorts and long videos are never compared with each other.
+- [ ] No fixed limit for click rate or watch time, and no lower grade for upload rhythm alone.
+- [ ] Every hidden or missing count reads "not available", not 0.
+- [ ] Each fix names videos and a figure to watch; no table of future views, subscribers or income.
+- [ ] The number of videos read and their dates are stated.
+- [ ] Listed as not checked: thumbnails nobody saw, full descriptions, playlists, and every Studio number the user did not give.

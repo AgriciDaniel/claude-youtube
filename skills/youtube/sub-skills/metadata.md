@@ -33,21 +33,7 @@ If the user gave only a topic, ask in one message for the content, the AI and pa
 4. Set chapters only at times taken from the transcript, the script's timing or the user. A planned time is marked in the note as "check after the final cut".
 5. Add a few tags and three to five hashtags as the playbook advises.
 6. Go through the settings. Fill in what the inputs show. What only the creator can know stays "you decide", with the question.
-7. Save the titles (one per line) and the description as UTF-8 files in a temporary folder, or in the files the user named, and count:
-
-```bash
-python3 -I -c '
-import re, sys
-titles, desc = [open(p, encoding="utf-8").read().strip() for p in sys.argv[1:3]]
-for t in titles.splitlines(): print(len(t), "of 100:", t)
-print(len(desc), "of 5000: description;", len(re.findall(r"(?<!\S)#\w+", desc)), "hashtags")
-marks = re.findall(r"(?m)^((?:\d+:)?\d+:\d\d)\b", desc)
-s = [sum(int(n) * 60**i for i, n in enumerate(reversed(m.split(":")))) for m in marks]
-print(len(s), "chapters, first at second", s[:1], "shortest", min([b - a for a, b in zip(s, s[1:])], default="none"))
-' "titles.txt" "description.txt"
-```
-
-A shortest chapter below 10, or a negative number, means that the times are wrong or out of order. The last chapter is checked by hand against the length of the video. How YouTube counts emoji was not checked, so leave some room if a text is close to its limit and has them.
+7. Save the titles (one per line) and the description as UTF-8 files in a temporary folder, or in the files the user named, and count them with `count_text.py --titles FILE --description FILE`. Mend what does not fit and every chapter problem it names. Check the last chapter by hand against the length of the video. How YouTube counts emoji was not checked, so leave some room if a text is close to its limit and has them.
 
 ## Output
 
@@ -79,9 +65,9 @@ Plain text blocks to copy, each complete as it stands. No placeholder such as "l
 
 ## Check before you deliver
 
-- [ ] The count ran on the final texts: titles up to 100 characters, description up to 5,000.
+- [ ] `count_text.py` ran on the final texts, and everything fits.
 - [ ] Every claim, name and number in the texts is in the video, script or user's notes.
-- [ ] Chapters are absent, or start at 00:00 with at least three times in rising order.
+- [ ] Chapters are absent, or `count_text.py` found no problem in them.
 - [ ] No placeholder in any block to copy.
 - [ ] AI use, paid promotion and audience are answered or listed as open.
 - [ ] A paid mention is disclosed in the first lines of the description.
