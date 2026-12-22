@@ -29,7 +29,7 @@ If the user names no platforms, write the whole set below except the podcast, an
 4. **Write each piece** for its place, in the language of the video or the one the user asks for. Start each from a different point, so that somebody who follows two channels does not read the same text twice.
 5. **Link back** where links work: article, email, LinkedIn, X and the YouTube post, to the exact moment if the piece is about that moment. Shorts use the Related video setting only. For places the guide does not cover, say that links and limits are not confirmed.
 6. **Look at the YouTube description.** Timestamps belong there; offer them if the video has none. The article needs no markup for them, and no video result in Google is promised for it.
-7. **Count.** Save the X posts to one file, with a line `---` between them, and the LinkedIn post to another. Run `count_text.py --x FILE --linkedin FILE`. Its X count is on the safe side: some signs that count 1 are counted as 2.
+7. **Count.** Save the X posts to one file, with a line `---` between them, and the LinkedIn post to another. Run `count_text.py --x FILE --linkedin FILE`. When in doubt it counts too much for X, never too little: some signs that count 1 are counted as 2.
 
 ## Output
 

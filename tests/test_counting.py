@@ -84,6 +84,22 @@ class CountTextTests(Case):
         self.assertFalse(result["description"]["fits"])
         self.assertIsNone(result["description"]["chapters"])
 
+    def test_signs_that_youtube_refuses(self):
+        titles = self.file("t.txt", "How <b> to\nTwo > one\nPlain")
+        _, result, _ = run("count_text.py", "--titles", titles, "--description", self.file("d.txt", "a -> b"))
+        self.assertEqual([title["fits"] for title in result["titles"]], [False, False, True])
+        self.assertEqual(result["titles"][0]["refused_signs"], ["<", ">"])
+        self.assertFalse(result["description"]["fits"])
+
+    def test_tags_are_counted_together(self):
+        cases = {"bread": (1, 5, True), "bread, rye bread": (2, 5 + 1 + 11, True), "a,,b\n c ,": (3, 5, True),
+                 ",".join(["a" * 99] * 5): (5, 499, True), ",".join(["a" * 99] * 5) + ",bc": (6, 502, False)}
+        for text, expected in cases.items():
+            with self.subTest(text=text[:20]):
+                _, result, _ = run("count_text.py", "--tags", self.file("tags.txt", text))
+                tags = result["tags"]
+                self.assertEqual((tags["count"], tags["characters"], tags["fits"]), expected)
+
     def test_chapters(self):
         cases = {"00:00 A\n01:00 B\n1:02:03 C": [],
                  "00:05 A\n01:00 B\n02:00 C": ["the first chapter does not start at 00:00"],
@@ -100,6 +116,14 @@ class CountTextTests(Case):
         _, result, _ = run("count_text.py", "--x", posts)
         self.assertEqual([p["weighted_characters"] for p in result["x"]], [27, 282])
         self.assertEqual([p["fits"] for p in result["x"]], [True, False])
+
+    def test_x_never_counts_too_little(self):
+        cases = {"a" * 258 + " youtu.be": 282, "https://youtu.be/abc" + "\u6f22" * 200: 423,
+                 "See https://example.com.": 28, "Version 1.0 of file.py": 22, "a@example.com": 13}
+        for text, length in cases.items():
+            with self.subTest(text=text[-20:]):
+                _, result, _ = run("count_text.py", "--x", self.file("x.txt", text))
+                self.assertEqual(result["x"][0]["weighted_characters"], length)
 
     def test_wrong_input_is_explained(self):
         for args in ([], ["--titles", self.folder / "missing.txt"]):

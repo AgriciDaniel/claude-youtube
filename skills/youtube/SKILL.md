@@ -88,7 +88,7 @@ The command files name scripts by the first word of these rows. Each prints one 
 | `python3 -I "${CLAUDE_SKILL_DIR}/execution/fetch_transcript.py" VIDEO --lang en` | subtitles with times, the creator's own first | yt-dlp |
 | `python3 -I "${CLAUDE_SKILL_DIR}/execution/fetch_video_analytics.py" VIDEO... --days 28` | private numbers of the user's own videos | sign-in |
 | `python3 -I "${CLAUDE_SKILL_DIR}/execution/channel_numbers.py" FILE...` | median views and outliers from saved channel files | nothing |
-| `python3 -I "${CLAUDE_SKILL_DIR}/execution/count_text.py" --titles FILE --description FILE` | lengths, chapters; also `--x` and `--linkedin` | nothing |
+| `python3 -I "${CLAUDE_SKILL_DIR}/execution/count_text.py" --titles FILE --description FILE` | lengths, chapters, refused signs; also `--tags`, `--x` and `--linkedin` | nothing |
 | `python3 -I "${CLAUDE_SKILL_DIR}/execution/utils/quota_tracker.py" --check` | what is left of today's free YouTube quota | nothing |
 | `python3 -I "${CLAUDE_SKILL_DIR}/execution/utils/youtube_auth.py" --check api_key` | whether a key or sign-in (`oauth`) is set up | nothing |
 

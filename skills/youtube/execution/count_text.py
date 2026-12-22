@@ -1,5 +1,5 @@
 """
-Count titles, a description with its chapters, X posts and a LinkedIn post against their limits.
+Count titles, tags, a description with its chapters, X posts and a LinkedIn post against their limits.
 
 Makes no request. Sources of the limits are in references/seo-playbook.md and
 references/repurposing-guide.md. How YouTube counts emoji was not checked.
@@ -13,7 +13,12 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.common import Parser, emit, start
 
-TITLE, DESCRIPTION, HASHTAGS, X_POST, LINKEDIN = 100, 5000, 60, 280, 3000
+TITLE, DESCRIPTION, TAGS, HASHTAGS, X_POST, LINKEDIN = 100, 5000, 500, 60, 280, 3000
+REFUSED = "<>"  # YouTube refuses a title or a description that holds one of these
+# An address ends before a sign that is not ASCII, and before the full stop of its sentence.
+ADDRESS = re.compile(r"https?://[!-~]*[\w/=&#%+~-]", re.ASCII)
+BARE_ADDRESS = re.compile(r"(?<![\w@./-])(?:[a-z0-9-]+\.)+(?:ai|app|be|ca|co|com|de|dev|es|eu|fr|gg|io|it|ly|me|net|org|tv|uk|us)"
+                          r"\b(?:/[!-~]*)?", re.ASCII | re.IGNORECASE)
 MARK = re.compile(r"(?m)^((?:\d+:)?\d+:\d\d)\b")
 
 
@@ -21,9 +26,25 @@ def count(text, limit):
     return {"characters": len(text), "limit": limit, "fits": len(text) <= limit}
 
 
+def count_upload(text, limit):
+    """Count a title or a description, which YouTube also refuses for some signs."""
+    signs = [sign for sign in REFUSED if sign in text]
+    counted = count(text, limit)
+    return {**counted, "fits": counted["fits"] and not signs, "refused_signs": signs}
+
+
+def count_tags(text):
+    """All tags together: one more for each gap, two more for a tag that has a space in it."""
+    tags = [" ".join(tag.split()) for tag in re.split(r"[,\n]", text) if tag.strip()]
+    length = sum(len(tag) + (2 if " " in tag else 0) for tag in tags) + max(len(tags) - 1, 0)
+    return {"count": len(tags), "characters": length, "limit": TAGS, "fits": length <= TAGS}
+
+
 def x_length(text):
-    """Any address counts 23. On the safe side: some signs that count 1 are counted as 2."""
-    text = re.sub(r"https?://\S+", "x" * 23, text)
+    """Any address counts 23. When in doubt this counts too much: some signs that count 1 are
+    counted as 2, and an address without https:// is never counted shorter than 23."""
+    text = ADDRESS.sub("x" * 23, text)
+    text = BARE_ADDRESS.sub(lambda found: "x" * max(23, len(found[0])), text)
     return sum(2 if ord(sign) > 0x10FF else 1 for sign in text)
 
 
@@ -51,6 +72,7 @@ def main():
     start()
     parser = Parser("Count texts against the limits of YouTube, X and LinkedIn.")
     parser.add_argument("--titles", metavar="FILE", help="titles, one per line")
+    parser.add_argument("--tags", metavar="FILE", help="tags, separated by commas or lines")
     parser.add_argument("--description", metavar="FILE", help="the description with its chapters")
     parser.add_argument("--x", metavar="FILE", help="X posts, separated by a line with only ---")
     parser.add_argument("--linkedin", metavar="FILE", help="one LinkedIn post")
@@ -70,12 +92,14 @@ def main():
 
     result = {}
     if "titles" in texts:
-        result["titles"] = [{"text": line.strip(), **count(line.strip(), TITLE)}
+        result["titles"] = [{"text": line.strip(), **count_upload(line.strip(), TITLE)}
                             for line in texts["titles"].splitlines() if line.strip()]
+    if "tags" in texts:
+        result["tags"] = count_tags(texts["tags"])
     if "description" in texts:
         text = texts["description"]
         tags = len(re.findall(r"(?<!\S)#\w+", text))
-        result["description"] = {**count(text, DESCRIPTION), "hashtags": tags,
+        result["description"] = {**count_upload(text, DESCRIPTION), "hashtags": tags,
                                  "hashtags_fit": tags <= HASHTAGS, "chapters": chapters(text)}
     if "x" in texts:
         lengths = [x_length(post.strip()) for post in re.split(r"(?m)^---\s*$", texts["x"])]

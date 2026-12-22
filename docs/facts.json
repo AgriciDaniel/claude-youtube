@@ -408,6 +408,14 @@
     "source": "primary"
   },
   {
+    "claim": "Tags together up to 500 characters, gaps and quotes counted; titles and descriptions cannot hold < or >",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://developers.google.com/youtube/v3/docs/videos",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
     "claim": "90% of the best-performing videos have custom thumbnails; advice by target viewer",
     "file": "skills/youtube/references/thumbnail-ctr-guide.md",
     "url": "https://support.google.com/youtube/answer/12340300",
