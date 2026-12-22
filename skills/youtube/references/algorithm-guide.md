@@ -1,179 +1,129 @@
-# YouTube Algorithm Reference Guide
+# How YouTube recommends videos
 
-## Table of Contents
+Read this when you audit a channel, explain why views rose or fell, set an upload rhythm, or plan the first week of a video.
 
-- [Three-System Architecture](#three-system-architecture)
-- [Signal Hierarchy & Satisfaction Metrics](#signal-hierarchy--satisfaction-metrics)
-- [CTR Benchmarks](#ctr-benchmarks)
-- [Average View Duration (AVD)](#average-view-duration-avd)
-- [Context-Adaptive Weighting](#context-adaptive-weighting)
-- [Engagement Signals](#engagement-signals)
-- [Upload Cadence & Growth](#upload-cadence--growth)
-- [New Channel Promotion](#new-channel-promotion)
-- [Algorithm Timeline 2024-2025](#algorithm-timeline-2024-2025)
-- [Key Constraints & Gotchas](#key-constraints--gotchas)
+What to do first: compare each video with the channel's own videos of similar length, find the surface where viewers were lost, and change one thing there. YouTube publishes no pass mark for retention, click rate or replies, so do not grade a channel against one.
 
----
+## Contents
 
-## Three-System Architecture
+- [How YouTube says it works](#how-youtube-says-it-works)
+- [What counts on each surface](#what-counts-on-each-surface)
+- [Judge a video fairly](#judge-a-video-fairly)
+- [When views fall](#when-views-fall)
+- [Upload rhythm and publish time](#upload-rhythm-and-publish-time)
+- [Channel sizes](#channel-sizes)
+- [Hype](#hype)
+- [Ask YouTube](#ask-youtube)
+- [What changed in 2026](#what-changed-in-2026)
+- [What we removed](#what-we-removed)
 
-YouTube operates three distinct recommendation systems, each with its own signal hierarchy:
+## How YouTube says it works
 
-| System | Primary Surface | Core Signals |
-|--------|----------------|--------------|
-| **Browse** | Home feed, Subscriptions | Personalization, satisfaction, freshness |
-| **Search** | Search results | Query relevance, metadata, engagement |
-| **Shorts** | Shorts feed | Completion rate, loops, freshness |
+YouTube does not push a video to an audience. It finds videos for each viewer when they open YouTube. It describes two groups of signals ([recommendation system](https://support.google.com/youtube/answer/16533387), read 2026-12-22):
 
-- Each system ranks and serves content independently
-- A video can perform well in one system and poorly in another
-- `[2025]` Beaupre (January 2025): YouTube is a "per-viewer prediction engine", satisfaction-weighted
+| Group | What it covers | What a creator can do |
+|---|---|---|
+| Viewer personalisation | Watch history, searches, subscriptions, languages, topics, what similar viewers enjoyed | Know which topics and formats the audience already watches: Audience tab in Studio |
+| Content performance | Whether people choose the video when it is offered, how long they stay, whether they enjoyed it | Honest title and thumbnail, a strong opening, a video that keeps its promise |
 
----
+- Likes, dislikes, "Not interested" and survey answers all feed the system. YouTube calls likes and dislikes "some of the hundreds of signals" and gives no ranking of them ([performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22).
+- One weak video does not mark the channel: YouTube relies more on signals from each video and its viewers. Views fall when viewers stop watching most of the videos offered to them (same FAQ).
+- Whether a video earns money does not affect its reach, and neither does the channel's country setting (same FAQ).
+- Videos made with AI can be recommended as broadly as others ([how recommendations work](https://support.google.com/youtube/answer/16089387), read 2026-12-22). Pay rules for such videos are stricter: see `monetization-guide.md`.
 
-## Signal Hierarchy & Satisfaction Metrics
+Useful habit: replace "the algorithm" with "my audience" in every question. "Does my audience like this?" can be answered from Studio.
 
-### 4-Layer Testing Cascade
+## What counts on each surface
 
-Videos are tested through progressively wider audiences:
+Source for this table: [performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22. The last column is our advice.
 
-1. **Core audience** -- Subscribers and frequent viewers
-2. **Expanded** -- Similar interest profiles
-3. **Broader** -- Wider demographic/topic match
-4. **High authority** -- Trending/viral distribution
+| Surface | What YouTube says it uses | Work on |
+|---|---|---|
+| Home | How well the video satisfied similar viewers; the viewer's watch and search history; how often it was already shown | Title and thumbnail for people who do not know the channel |
+| Suggested (Up Next) | What the viewer is likely to watch next, often related to the current video | Series, clear follow-ups, the same topic cluster |
+| Search | Match of title, description and content with the search; which videos get the most engagement for it | `seo-playbook.md` |
+| Shorts feed | Its own signals | `shorts-playbook.md` |
 
-- Advancement to next layer depends on performance relative to predictions at each stage
+A video can do well on one surface and poorly on another. Read each traffic source on its own before you judge the whole video.
 
-### Satisfaction Signals (Ranked)
+## Judge a video fairly
 
-| Signal | Weight Notes |
-|--------|-------------|
-| **Shares** | Strongest per-action signal |
-| **Repeat viewing** | Indicates high satisfaction |
-| **Session continuation** | Viewer stays on platform |
-| **Saves** | Bookmarking intent |
-| **Surveys** | Direct satisfaction measurement |
-| **Likes** | Standard positive signal |
-| **Comments** | Weighted for time investment |
+1. Group the channel's videos by length and format. Never compare Shorts with long videos.
+2. Use the typical retention line in Studio (see `retention-scripting-guide.md`).
+3. Look at both average percentage viewed and average view duration. YouTube says relative watch time matters more for short videos and absolute watch time more for longer ones ([performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22). A long video with a modest percentage can still hold people for many minutes.
+4. Read click rate by traffic source, together with retention (see `thumbnail-ctr-guide.md`).
+5. Then name the weak step:
 
-- **Quality Click Ratio**: Clicks that convert to satisfied viewing (not just any click)
+| Pattern | Likely cause | First action |
+|---|---|---|
+| Many impressions, low click rate for this channel | Packaging or topic does not appeal | New title and thumbnail idea, then a test |
+| Good click rate, early drop | The opening does not keep the promise | Rework the opening, or make the packaging more accurate |
+| Good click rate and retention, few impressions | Small topic, or strong rival videos | Widen the angle, make a follow-up on a bigger topic |
+| Good on search, weak on Home | It answers a query but has little pull beyond it | Keep it for search; add a video with a wider hook |
 
----
+The table is craft experience, not a YouTube rule.
 
-## CTR Benchmarks
+## When views fall
 
-### CTR by Traffic Source `[2025]`
+Check in this order:
 
-Source: Focus Digital (single-agency report), December 2025
+1. Does the period cross a counting change? See [What changed in 2026](#what-changed-in-2026) and `analytics-guide.md`.
+2. Which traffic source fell, and on which videos?
+3. Causes YouTube names: the audience watches other channels more, spends less time on YouTube, a viral video's viewers did not come back, fewer uploads, a topic in decline ([performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22). Holidays and seasons move traffic too ([search and discovery tips](https://support.google.com/youtube/answer/11914225), read 2026-12-22).
+4. If an old video takes off, plan a follow-up for the same viewers while interest is high.
 
-| Traffic Source | Average CTR |
-|---------------|-------------|
-| Search | 12.5% |
-| Suggested | 9.5% |
-| Browse | 3.5% |
-| External | 2.8% |
+Changing a title or thumbnail does not reset a video. It can help because viewers react differently. Leave alone what already works.
 
-### CTR Performance Tiers
+## Upload rhythm and publish time
 
-| CTR Range | Assessment |
-|-----------|------------|
-| Below 3% | Fix needed |
-| 4-6% | Average |
-| 7-10% | Good |
-| 10%+ | Exceptional |
+Recommend the rhythm the creator can hold for three months without a drop in quality. One good video a week is a sensible starting point (our advice). Do not mark a channel down for rhythm alone.
 
----
+- YouTube: "growth in views across uploads is not correlated with time between uploads", and it found no link between the length of a break and a change in views ([performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22).
+- Secondary source: a [vidIQ study](https://vidiq.com/research/youtube-upload-frequency-study/) of 2026-07-08 (read 2026-12-22), 10.2 million channels with at least 1,000 subscribers, long videos and Shorts counted together. The median monthly view growth was 0.53% for channels with less than one upload a month, 1.32% for 4 to 7, and 2.18% for 12 or more, which is 4.1 times the lowest group. The study says itself that this is correlation, not causation: bigger and healthier channels can afford to publish more.
+- A viewer gets at most 3 upload and live notifications from one channel in 24 hours. With more uploads in a day, choose which ones notify ([YouTube Help](https://support.google.com/youtube/answer/7457584), read 2026-12-22).
+- Publish time is not known to affect long-term performance. It can help early views, and it matters for Premieres and live streams. Use the "When your viewers are on YouTube" report ([performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22).
 
-## Average View Duration (AVD)
+## Channel sizes
 
-Source: Retention Rabbit, 150M+ minutes analyzed
+These are this skill's own labels, used in every file.
 
-- **Average AVD**: 23.7%
-- **Only 16.8%** of videos surpass 50% AVD
-- **Below 40% AVD** = deprioritized by the algorithm
+| Label | Subscribers | Usual focus (our advice) |
+|---|---|---|
+| New | under 1,000 | Find one topic and format that strangers click and finish |
+| Growing | 1,000 to 10,000 | Repeat what worked, build series |
+| Established | 10,000 to 100,000 | Test packaging, refresh the back catalogue |
+| Authority | above 100,000 | Widen topics without losing regular viewers |
 
----
+## Hype
 
-## Context-Adaptive Weighting
+Viewers can hype a new video. Points put it on a leaderboard for their country.
 
-Watch time is weighted differently depending on device and content type:
+- Who: channels in the YouTube Partner Program with 500 to 500,000 subscribers, in the countries on YouTube's list. Below 500 subscribers it is not available, so leave it out of the plan.
+- What: long videos in the first 7 days after publishing. Not Shorts, not made for kids, not age-restricted, not videos with copyright claims.
+- How much: each viewer has 3 free hypes a week. Small channels get more points for each one: 7,500 at 500 subscribers, 50 at 500,000.
 
-| Context | Watch Time Weight |
-|---------|------------------|
-| TV / CTV | Higher |
-| Mobile | Lower (relative to TV) |
-| Podcasts | Higher |
-| Music | Lower (relative to podcasts) |
+Sources: [eligibility and countries](https://support.google.com/youtube/answer/15509925), [how to hype](https://support.google.com/youtube/answer/15333273), read 2026-12-22. The first page has two lists, one for creators and a longer one for viewers. Check the creator's country there.
 
----
+Action for eligible channels: ask for a hype once in the video and once in a post during the first 7 days, and say that it is free.
 
-## Engagement Signals
+## Ask YouTube
 
-- **50+ comments replied** within 2 hours = **15-20% higher reach**
-- Comment replies in the first 2 hours are critical for the testing cascade
+Viewers can ask a question and get an answer made of text, long videos, Shorts and clips that start at the relevant moment. YouTube calls it "an additional path for viewers to discover your content". It works in English in a list of countries that includes the United States, Canada and Australia. Clips are chosen for relevance, engagement and quality ([YouTube Help](https://support.google.com/youtube/answer/16943763), read 2026-12-22).
 
----
+YouTube gives no optimisation tips for it. Our inference: answer one clear question per section, say the question and the answer aloud, and label the chapter in the words a viewer would use.
 
-## Upload Cadence & Growth
+## What changed in 2026
 
-Source: vidIQ, 5.08M channels analyzed
+| Date | Change | Where |
+|---|---|---|
+| August | The Inspiration tab starts to go away; Ask Studio takes over | `seo-playbook.md` |
+| 27 August | Public views count from the first moment of playback in all formats ([API revision history](https://developers.google.com/youtube/analytics/revision_history), read 2026-12-22) | `analytics-guide.md` |
+| 1 October | Less reach announced for channels that mainly repost other people's Shorts | `shorts-playbook.md` |
+| 16 November | Public views include people watching together on a TV ([policy updates](https://support.google.com/youtube/answer/10008196), read 2026-12-22) | `analytics-guide.md` |
+| December | Dynamic thumbnails reach the first channels | `thumbnail-ctr-guide.md` |
 
-| Cadence | Growth Impact |
-|---------|---------------|
-| 12+/month | 8x faster view growth, 3x subscriber growth |
-| Consistency > frequency | Regular schedule beats sporadic bursts |
+A jump or drop on one of the two counting dates may be a change in counting, not in audience. For news after December 2026, search with the current year and prefer YouTube's own pages.
 
-- **Max 3 notifications per 24 hours** -- uploads beyond this won't trigger subscriber notifications
+## What we removed
 
----
-
-## New Channel Promotion
-
-- Channels **under 500 subscribers** receive active algorithmic promotion
-- **Hype feature**: 3 votes per week per user, weighted more heavily for smaller channels
-- Beta results: **5M hypes across 50K channels**
-
----
-
-## Algorithm Timeline 2024-2025
-
-| Date | Change |
-|------|--------|
-| Mid-2024 | Thumbnail A/B testing rollout |
-| Oct 2024 | `[2025]` Shorts extended to 3 minutes |
-| Jan 2025 | `[2025]` LLMs integrated into recommendations, satisfaction-weighted |
-| Mar 2025 | `[2025]` Shorts view counting change (any playback = view, loops = additional views). Engaged Views metric introduced |
-| Aug 2025 | `[2025]` Undocumented ~30% viewership drops reported; desktop-to-mobile shift observed |
-| Oct 2025 | `[2025]` Pichai confirms Shorts earn more per watch hour than in-stream ads in US |
-| Late 2025 | `[2025]` Home feed long-form reduced up to 80% (per MrBeast retention director). Shorts consuming feed real estate |
-| Sep 2025 | `[2025]` Shorts freshness prioritization; Shorts older than ~28-30 days deprioritized |
-
----
-
-## Core Mindset: Algorithm = Audience
-
-Source: MrBeast methodology (validated at 100M+ views/video scale)
-
-Whenever you hear "algorithm," replace it with "audience." The algorithm is simply
-a measurement of human behavior. If people click and watch your content, YouTube
-will promote it. There is no secret hack -- only understanding what your specific
-audience wants and delivering it better than anyone else.
-
-**Practical implication:** Stop optimizing for "the algorithm" and start studying
-human psychology. Why do people click? Why do they leave? Why do they share?
-Every decision (thumbnail, title, script, pacing) should answer these questions.
-
----
-
-## Key Constraints & Gotchas
-
-- **Browse CTR is naturally low** (3.5%) -- do not compare it against Search CTR (12.5%); they are different systems
-- **AVD below 40% triggers deprioritization** -- retention is non-negotiable
-- **Notification cap of 3/24h** means uploading more than 3 times daily wastes notification slots
-- **Consistency beats frequency** -- irregular 12/month is worse than regular 4/month
-- **Shorts older than ~28-30 days lose freshness boost** `[2025]` -- plan for front-loaded Shorts performance
-- **Long-form Home feed visibility dropped up to 80%** `[2025]` -- diversify traffic sources beyond Browse
-- **August 2025 viewership drops** were undocumented -- monitor analytics for unexplained dips
-- **Quality Click Ratio** matters more than raw CTR -- clickbait that doesn't convert hurts ranking
-- **TV/CTV watch time is weighted higher** -- optimize for lean-back viewing if targeting living room audiences
-- **Comment replies are time-sensitive** -- the 2-hour window is critical for the 15-20% reach boost
+Earlier versions listed fixed retention cutoffs, a ranking of likes, shares and saves, staged audience tests, and extra reach for fast replies or very small channels. We found no YouTube source for them. Do not bring them back from memory.

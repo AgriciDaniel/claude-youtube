@@ -1,198 +1,136 @@
-# Retention & Scripting Guide
+# Scripts and retention
 
-## Table of Contents
+Read this when you write or review a hook or a script, plan pacing and calls to action, or read a retention graph.
 
-- [Hook Framework](#hook-framework)
-- [Hook Benchmarks](#hook-benchmarks)
-- [Pattern Interrupts](#pattern-interrupts)
-- [Energy Patterns](#energy-patterns)
-- [Optimal Video Length by Format](#optimal-video-length-by-format)
-- [Retention Graph Diagnosis](#retention-graph-diagnosis)
-- [Algorithmic Promotion Thresholds](#algorithmic-promotion-thresholds)
-- [CTA Placement & Conversion](#cta-placement--conversion)
-- [Key Constraints & Gotchas](#key-constraints--gotchas)
+What to do first: write the promise the title and thumbnail make, then the ending that pays it off, then the opening. Fill in the middle last.
 
----
+The techniques here are craft. They are common practice among editors and scriptwriters, and no percentage gain is promised for any of them. The channel's own retention graphs decide what works.
 
-## Hook Framework
+## Contents
 
-### Viewer Loss Data
+- [The first 30 seconds](#the-first-30-seconds)
+- [Hook types](#hook-types)
+- [Structure](#structure)
+- [Pattern interrupts](#pattern-interrupts)
+- [Energy patterns](#energy-patterns)
+- [Length](#length)
+- [Calls to action](#calls-to-action)
+- [Make it the creator's own](#make-it-the-creators-own)
+- [Retention graph patterns](#retention-graph-patterns)
+- [Improve from video to video](#improve-from-video-to-video)
 
-- **55%** of viewers lost in the first 60 seconds
-- **20%** lost in the first 10 seconds
-- Videos with a **value proposition in the first 15 seconds** = 18% higher retention at the 1-minute mark
+## The first 30 seconds
 
-### Hook Structure (First 30 Seconds)
+Studio reports the share of viewers still watching after 30 seconds as the "intro" ([key moments](https://support.google.com/youtube/answer/9314415), read 2026-12-22). YouTube lists videos that keep 50% or more at that point among the "above typical intros" ([content tab tips](https://support.google.com/youtube/answer/12942217), read 2026-12-22). Use the channel's own intros as the main comparison.
 
-| Timestamp | Purpose | Action |
-|-----------|---------|--------|
-| 0:00-0:05 | Attention grab | Visual/verbal pattern break, bold claim, or unexpected moment |
-| 0:05-0:15 | Clarify promise | State exactly what the viewer will get |
-| 0:15-0:30 | Stakes/context | Why this matters, what they'll miss |
+| Part | Job | Test |
+|---|---|---|
+| Grab | Show or say the most interesting true thing first | Would it work with no introduction? |
+| Promise | Confirm what the title offered, in concrete words | Can the viewer repeat what they will get? |
+| Stakes | Say why it matters, or what could go wrong | Is there a reason to stay past this point? |
 
----
+- Aim for all three within about 30 seconds (working rule). Many videos need less.
+- Start in the scene. Leave out greetings, channel introductions, logos and "in this video I will".
+- Show proof early: the result, the failed attempt, the number on the screen.
+- If the opening loses people, YouTube suggests two repairs: change the first 30 seconds, or make the title and thumbnail match the video better (key moments page above).
 
-## Hook Benchmarks
+## Hook types
 
-| Metric | Threshold | Assessment |
-|--------|-----------|------------|
-| Retention at 10-15s | Below 50% | Hook is failing |
-| Retention at 30s | 70%+ | Solid |
-| Retention at 30s | 80%+ | Exceptional |
+| Type | Shape | Fits |
+|---|---|---|
+| Result first | "This is the finished table. It cost less than the wood in the shop." | Tutorials, builds |
+| Open question | "Two of these three cameras failed. One is the expensive one." | Reviews, tests |
+| Contradiction | "The advice everyone gives here made my results worse." | Education, commentary |
+| Moment of tension | Begin seconds before something goes wrong | Vlogs, stories, challenges |
+| Direct problem | "Your bread is flat for one of three reasons." | Search-led how-to |
 
-- **Never open with** "Hey guys welcome back" -- causes instant, measurable drop-off
+Write three hooks that rest on different ideas, not three wordings of one. Keep them: YouTube has announced tests of up to three cuts of a video to compare openings. It said "coming soon" on 2026-09-23 ([YouTube blog](https://blog.youtube/news-and-events/new-tools-to-power-your-creation-journey-from-start-to-finish/), read 2026-12-22), and we found no notice that it is live.
 
----
+## Structure
 
-## Pattern Interrupts
+1. Hook: grab, promise, stakes.
+2. First useful result early, so that staying has already paid off.
+3. Sections in rising order of interest. Each one answers a question and raises the next.
+4. A second hook past the middle: a new problem, a twist, or the part people came for.
+5. Payoff: the reveal, result or decision. Do not announce that the video is ending before it.
+6. One next step, linked to what the viewer just learned.
 
-### Impact Data
+**Open loops.** Raise a question, delay the answer, then answer it. Keep one or two open at a time, and close every one. A loop that is never closed costs trust.
 
-- Pattern interrupt in **first 5 seconds** = **23% higher retention**
-- Strategic breaks at drop-off points = **15-22% re-engagement** (Wistia)
-- Adobe tutorials using pattern interrupts = **43% higher completion**
+**Transitions.** Prefer "but" and "so" to "and then". If two sections can change places without harm, the order carries no tension.
 
-### Recommended Frequency
+**Cutting.** Read the script aloud. Remove every sentence that neither moves the story, proves a point nor makes someone smile. Ask a critical friend where they would leave.
 
-| Format | Interrupt Frequency |
-|--------|-------------------|
-| Pre-recorded | Every 30 seconds |
-| Live | Every 2-3 minutes |
-| Shorts | Every 2-3 seconds |
+## Pattern interrupts
 
-### Interrupt Types
+A pattern interrupt is a change that wakes up attention: another angle, a cutaway, text on screen, a sound, silence, a new place, a question.
 
-- Camera angle change
-- Sound effects / music shift
-- Text pop-ups / lower thirds
-- Unexpected facts or stats
-- Format shifts (talking head to B-roll, screen share to whiteboard)
+- Put it where attention is likely to fall: after dense explanation, before a key point, at a change of section.
+- As a check, mark every stretch of about 30 seconds in which nothing changes on screen or in the argument (working rule). Decide for each one whether it is calm on purpose or just flat.
+- Tie the change to the content. Random zooms and sounds tire people.
+- Live streams and long conversations need fewer. Shorts need the visual to move with every beat of the idea.
 
----
+## Energy patterns
 
-## Energy Patterns
+| Pattern | How it runs | Fits |
+|---|---|---|
+| Gradual slowdown | Strong start, then calmer | Short, emotional pieces |
+| Calm and burst | Quiet explanation, then a lively moment, repeated | Education, podcasts |
+| Anchor | Returns to the main idea after each section | Essays, long explainers |
+| Strategic pause | Slows or goes silent before the key point | Stories, drama |
+| Progressive energy | Strong opening, steady middle, growing variety | Vlogs, entertainment |
 
-Source: AIR Media-Tech, 5 documented patterns
+## Length
 
-| Pattern | Description | Best For |
-|---------|-------------|----------|
-| **Gradual Slowdown** | High energy open, gradually decreasing | Short content, impact pieces |
-| **Calm-Burst Oscillation** | 15-25s calm, then energy burst every 2-3 min | Educational, tutorials |
-| **Anchor Pattern** | Return to core thesis every 2-3 min | Long-form essays, explainers |
-| **Strategic Pauses** | Deliberate silence/slowdown before key points | Storytelling, dramatic content |
-| **Progressive Energy** | High first 3 min, stabilize, mix variety after min 8 | Vlogs, entertainment |
+Use the length the idea needs. YouTube's advice is to make a video "the appropriate length depending on the content" and to learn from audience retention how long viewers will watch ([performance FAQ](https://support.google.com/youtube/answer/141805), read 2026-12-22). There is no ideal length by format.
 
----
+1. Look at the channel's videos in the same format and note where most viewers leave.
+2. Plan the script for that length, or show why this topic earns more.
+3. Estimate about 150 spoken words a minute (working rule), and time one page of the creator's own speech.
+4. Do not pad to reach the mark for mid-roll ads. `monetization-guide.md` has the ad rules.
 
-## Optimal Video Length by Format
+## Calls to action
 
-| Format | Optimal Length | Notes |
-|--------|---------------|-------|
-| Tutorials | 7-15 min | Step-by-step pacing |
-| Entertainment / Vlogs | 8-12 min | Energy management critical |
-| Educational | 15-25 min | Anchor pattern recommended |
-| Gaming (edited) | 10-20 min | Pattern interrupts essential |
-| Product reviews | 8-15 min | Front-load verdict for retention |
-| Podcasts | 30-90 min | Calm-Burst Oscillation works well |
-| Shorts | 15-30s | Peak completion rate range |
+- Fewer people are left at the end than at the start, so do not keep the only important request for the last seconds.
+- Ask after the video has given something useful, and give a reason: "Next week I test the cheap one. Subscribe if you want the result."
+- Say it and show it at the same time.
+- One request at a time. Decide what matters most for this video: next video, subscription, comment or link.
+- At the end, send viewers to one specific video that continues the topic (end screen rules: `seo-playbook.md`).
 
-### Length vs Performance
+## Make it the creator's own
 
-- **5-10 min** = peak retention at **31.5%**
-- **Shorts** account for **75% of views** on the platform
-- Videos **20+ min** capture **57% of total watch time**
-- **8-minute threshold** unlocks mid-roll ads = ~**50% revenue increase**
+Every script needs something only this creator can add: their experience, test, footage, data, opinion or example. Ask for it before writing. If there is none, say that the script is generic and suggest what to film or find.
 
----
+Script templates are a starting point. If several videos in a row have the same story with new nouns, change the format. YouTube's pay rules on repetitive content and on AI personas are in `monetization-guide.md`; read them before you write for a channel with an AI presenter.
 
-## Retention Graph Diagnosis
+Mark every number, quote and claim in the script that the creator must check.
 
-| Pattern | Visual Shape | Diagnosis | Fix |
-|---------|-------------|-----------|-----|
-| **Sharp cliff** | 20%+ lost in first 15s | Hook failure | Rebuild 0:00-0:15 |
-| **Steady decline** | Gradual downward slope | Normal/expected | Optimize pacing |
-| **Mid-video valley** | Dip at 40-60% mark | Pacing issue | Add pattern interrupt or reorder content |
-| **Spikes/bumps** | Upward blips | Rewatch moments | Create more of these intentionally |
-| **Suspension bridge** | High retention through open loops | Excellent scripting | **68% higher completion** |
-| **Sawtooth** | Zigzag from pattern interrupts | Active re-engagement | **43% higher completion** |
+## Retention graph patterns
 
----
+The names are editors' shorthand. YouTube's own terms are flat, gradual decline, spike and dip.
 
-## Algorithmic Promotion Thresholds
+| Name | What it looks like | What it can mean | What to do |
+|---|---|---|---|
+| Cliff | Steep fall in the opening | The promise is unclear, late or not the one in the title | Start later in the story; match title, thumbnail and first line |
+| Steady decline | Gentle slope to the end | Normal; the slope shows the pace | Compare with typical retention; tighten the steepest part |
+| Valley | A dip, then viewers return | People skip a part: a sponsor, a recap, a detour | Shorten it, move it or give it a reason |
+| Bump (spike) | A short rise | Rewatched or shared, or it was hard to follow | Watch the moment: make more of it, or explain it better |
+| Suspension bridge | Strong start and strong end, sag between them | The payoff works, the middle does not | Bring a strong moment forward, cut the middle, add a second hook |
+| Sawtooth | Repeated small falls and rises | Viewers jump between parts, common with lists and tutorials | Label chapters well, make each part start fast |
+| Flat | Almost level | Viewers watch this part from start to finish | Note what happens here and use it earlier next time |
 
-- Videos outperforming channel average retention by **15%+** receive **2.3x more algorithmic promotion**
-- A **10 percentage point retention improvement** = **25%+ impression increase**
-- **AI narration** = **70% lower retention** vs human-fronted content
+How to read it, step by step:
 
----
+1. Compare with the typical retention line: the 10 latest videos of similar length.
+2. Note the timestamp of each fall, and write down what is on screen and what is said in the 10 seconds before it (working rule).
+3. Split new, casual and regular viewers, or subscribers and others. A fall among new viewers only often means missing context.
+4. Name one cause and one change for the next video.
 
-## CTA Placement & Conversion
+Limits: Studio marks key moments only for videos of at least 60 seconds with at least 100 views, and data takes one or two days. Second-by-second detail exists from 25 November 2026; earlier dates show less. Source for the readings and limits: [key moments for audience retention](https://support.google.com/youtube/answer/9314415), read 2026-12-22.
 
-### Viewer Reach Data
+## Improve from video to video
 
-- Only **16%** of viewers reach the final 10% of a video
-- At **~1 min mark**: ~60% of viewers still watching
-- At **~4 min mark**: ~35% of viewers still watching
-
-### Best Practices
-
-| Strategy | Impact |
-|----------|--------|
-| Place CTA after first value delivery (1-3 min) | Catches majority of viewers |
-| Embedded CTAs (visual + verbal) | **380% conversion increase** over verbal-only |
-| With CTA: 1 sub per 33 views | **2.5x better** than without CTA (1 per 83 views) |
-| "Join the family" vs "subscribe" | **150% growth boost** |
-
-### Dual CTA Strategy
-
-- **First CTA** at ~1 min = reaches ~60% of viewers
-- **Second CTA** at ~4 min = reaches ~35% of viewers
-- Never save the only CTA for the end (only 16% see it)
-
----
-
-## MrBeast Principles (Validated at Scale)
-
-Source: MrBeast interviews (100M+ views per video average)
-
-### The 100-Video Rule
-Your first videos will be terrible. Commit to making 100 videos and improving one
-specific thing each time -- script, editing, camera presence, pacing. Micro-improvements
-compound exponentially. Do not expect results before video ~50.
-
-### Deliver on the Promise Immediately
-The title and thumbnail set a promise. In the first 5-10 seconds, **instantly assure
-the viewer you are delivering on that promise**. No vlog intros, no "hey guys",
-no talking about your day. Deliver what they clicked for, then promise even more
-to exceed expectations.
-
-### Ruthless Pacing & Final Payoff
-- Remove every dull moment. Have critical friends roast your video to find dead spots.
-- Use different camera angles and fast cuts to maintain visual stimulation.
-- Ensure a **strong payoff at the end** (reveal, winner, result) so viewers have a
-  compelling reason to stay until the last second -- this directly boosts AVD.
-- The algorithm replaces "algorithm" with "audience" -- if people click and watch, YouTube promotes it.
-
-### Auto-Play Era (2025+)
-Videos now auto-play on the YouTube homepage. The first 5 seconds serve as an
-extension of your thumbnail -- you must visually convince people to stay while
-the video is already playing. This makes the 0:00-0:05 hook more critical than ever.
-
-### Outlier Analysis Method
-Don't rely on guesswork. Look for outlier videos from smaller channels that
-suddenly get 10x-1000x their normal views. Analyse what made that specific video
-work. Study A/B thumbnail tests from successful creators in your niche.
-
----
-
-## Key Constraints & Gotchas
-
-- **55% of viewers leave in the first 60 seconds** -- the hook is the single highest-leverage optimization
-- **"Hey guys welcome back"** is a measurable retention killer -- avoid channel-first openings entirely
-- **AI narration drops retention by 70%** -- always prefer human-fronted content unless the channel is explicitly AI-themed
-- **Only 16% reach the final 10%** of a video -- any CTA placed only at the end is seen by a fraction of viewers
-- **8-minute mark unlocks mid-roll ads** but do not pad content to reach it -- retention loss from padding costs more than mid-roll revenue gains
-- **Pattern interrupt frequency differs by format** -- every 30s for pre-recorded is aggressive but data-supported; live content needs longer intervals (2-3 min)
-- **15%+ above channel average retention** is the threshold for algorithmic boost -- optimize your best-performing content types, not underperformers
-- **Shorts optimal length is 15-30s** for completion rate, even though 3-minute Shorts are now allowed `[2025]`
-- **The suspension bridge pattern (open loops)** delivers the highest completion rate improvement (68%) -- prioritize open-loop scripting over other techniques
+- Change one thing per video: the opening, the pace, the camera work or the ending. Then look at the same place in the graph.
+- Keep a list of openings and moments that held people, with links.
+- Look for videos that did far better than their own channel's usual level, also on small channels. Describe the idea and the structure, then build something of your own.
+- Expect many videos before the craft feels steady. Judge the direction over several uploads, not one.

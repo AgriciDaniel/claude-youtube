@@ -1,154 +1,127 @@
-# YouTube Shorts Playbook
+# Shorts
 
-## Table of Contents
+Read this when you plan, write, package or review a Short, cut Shorts from a long video, or want Shorts viewers to reach long videos.
 
-1. [Algorithm: Explore & Exploit](#algorithm-explore--exploit)
-2. [Signal Hierarchy](#signal-hierarchy)
-3. [Format & Specs](#format--specs)
-4. [SEO & Discovery](#seo--discovery)
-5. [Impact on Long-Form](#impact-on-long-form)
-6. [Monetisation](#monetisation)
-7. [View Counting (March 2025)](#view-counting-march-2025)
-8. [Repurposing to/from Shorts](#repurposing-tofrom-shorts)
-9. [Key Analytics](#key-analytics)
-10. [Key Constraints & Gotchas](#key-constraints--gotchas)
+What to do first: choose one idea that is complete in itself, open on its strongest moment, and set the Related video in Studio before you publish.
 
----
+## Contents
 
-## Algorithm: Explore & Exploit
+- [Format](#format)
+- [How the Shorts feed ranks](#how-the-shorts-feed-ranks)
+- [Write the Short](#write-the-short)
+- [Title, hashtags and thumbnail](#title-hashtags-and-thumbnail)
+- [From a Short to a long video](#from-a-short-to-a-long-video)
+- [Music](#music)
+- [Original work and reposts](#original-work-and-reposts)
+- [Cutting Shorts from long videos](#cutting-shorts-from-long-videos)
+- [Reading the numbers](#reading-the-numbers)
+- [Before you publish](#before-you-publish)
 
-- **Explore phase**: seed audience test with small cohort
-- **Exploit phase**: triggered if early engagement is strong (past first 5 seconds)
-- Scales progressively once in exploit phase
-- A Short can take off as late as **day 4** after upload
-- CTR plays almost **no role** -- swipe-away rate is the primary surface signal
+## Format
 
-## Signal Hierarchy
+- Up to three minutes, square or vertical. On standard channels, uploads from 15 October 2024 that fit this are Shorts automatically ([three-minute Shorts](https://support.google.com/youtube/answer/15424877), read 2026-12-22).
+- To keep a clip of three minutes or less out of Shorts, upload it wider than square, such as 16:9 (same page).
+- Film or crop for 9:16, and keep text and faces away from the edges and the lower part, where buttons and the title sit.
 
-| Priority | Signal | Benchmark |
-|----------|--------|-----------|
-| 1 | Completion / retention | **70%+ = aggressive promotion** |
-| 2 | Loop / replay rate | Heavily weighted by algorithm |
-| 3 | Comments and shares | More weight than likes |
-| 4 | Viewed vs Swiped Away | **75%+ good; below 50% = broken hook** |
-| 5 | Satisfaction signals | Surveys, long-press interest |
+**Length.** Use the shortest length that completes the idea. We give no best number of seconds, because we found no source for one. Compare the channel's own Shorts: if viewers leave before the payoff, cut the way to it.
 
-## Format & Specs
+## How the Shorts feed ranks
 
-| Parameter | Value |
-|-----------|-------|
-| Max length | 3 min (Oct 2024) |
-| Sweet spot | **15-60 seconds** |
-| Bimodal peaks | **13s or 60s** (35B views study) |
-| Aspect ratio | 9:16 |
-| Resolution | 1080x1920 |
-| Captions | Essential |
-| Visual change cadence | Every **3 seconds** |
-| Hook window | First **1-3 seconds** |
+YouTube says it has no preferred type of Short. It ranks by performance and by what each viewer likes ([Shorts discovery tips](https://support.google.com/youtube/answer/11914225?co=YOUTUBE._YTVideoType%3Dshorts), read 2026-12-22):
 
-### Length by Content Type
+- whether people choose to watch, ignore it or tap "Not interested"
+- how long and what share of it they watch
+- likes and answers to surveys
+- the viewer's past Shorts, channels, topics and sounds
 
-| Type | Ideal Length | Expected Completion |
-|------|-------------|---------------------|
-| Quick tips | 15-20s | 85-95% completion |
-| Tutorials | 25-40s | -- |
-| Loopable content | Any (favored by algorithm) | >100% avg viewed = loops |
+The same page says there is no minimum posting rhythm, and that Shorts do not harm the recommendations of the channel's long videos.
 
-- Content ID music blocks **1-3 min** Shorts worldwide
+Shorts also appear in search, on Home, in subscriptions and on the channel page ([getting started with Shorts](https://support.google.com/youtube/answer/10059070), read 2026-12-22). A Short that answers a searched question can therefore work outside the feed.
 
-## SEO & Discovery
+**Unconfirmed:** in late 2025 analysts of very large channels reported that Shorts older than about a month got fewer views. The analyst who found it calls it a theory, and YouTube has not confirmed it (secondary source: [Search Engine Journal](https://www.searchenginejournal.com/youtube-shorts-algorithm-may-now-favor-fresh-over-evergreen/562661/), 2025-12-05, read 2026-12-22). Check it on the channel before you plan around it.
 
-- **~40 characters** visible before title truncation
-- Optimal title: **4-6 words, 20-40 characters**
-- Use **3-5 hashtags**
-- First **125 characters** of description shown in previews
-- Thumbnails irrelevant in feed (Shorts auto-play)
-- Shorts appear in **YouTube Search AND Google mobile** results
+## Write the Short
 
-## Impact on Long-Form
+Craft, not YouTube rules:
 
-| Metric | Value |
-|--------|-------|
-| Audience overlap with long-form | ~10% |
-| "Related video" linking conversion | <1% |
-| Growth boost (channels using both) | **40-60% faster** |
+1. **First frame.** Movement, a result or a clear question. No logo, no greeting.
+2. **First sentence.** Say what the viewer will get or what is at stake.
+3. **Middle.** One idea. Each line adds something new, and the picture changes with it.
+4. **Payoff.** Deliver what the first line promised, as late as it can be without feeling slow.
+5. **End.** Stop right after the payoff. A line that leads back into the opening invites a replay, if it fits naturally.
 
-- MacDannyGun case study: **670K subs** through Shorts, resulting in **10x long-form views**
-- `[2025]` Tubefilter/Digital i (Feb 2025): **no cannibalization** in US market
-- Caveat: home feed reducing long-form real estate
+Add captions, because many people watch without sound. Put on-screen text in short lines that can be read at once.
 
-## Monetisation
+| Form | Works for |
+|---|---|
+| Problem, fix, result | Tips and tutorials |
+| Claim, test, verdict | Reviews, myths |
+| Setup, turn, reaction | Stories, comedy |
+| Before, one key step, after | Crafts, transformations |
 
-### Revenue Flow
+## Title, hashtags and thumbnail
 
-1. Revenue pooling across all Shorts
-2. Music licensing allocation deducted
-3. Distributed by engaged view share
-4. Creator keeps **45%**
+- The title limit is the same as for long videos. In the feed only the beginning may show, so put the point in the first few words. Rules for titles and hashtags: `seo-playbook.md`.
+- Viewers in the feed see the video, not a thumbnail. For search and the channel page you can upload one; sizes are in `thumbnail-ctr-guide.md`.
 
-### Music Track Impact on Revenue
+## From a Short to a long video
 
-| Tracks Used | Creator Revenue Share |
-|-------------|----------------------|
-| No music | 100% of pool allocation |
-| 1 track | 50% |
-| 2 tracks | 33% |
+Web addresses in Shorts comments and Shorts descriptions cannot be clicked. That includes a pinned comment. The Related video link can ([sharing links](https://support.google.com/youtube/answer/13748639), read 2026-12-22).
 
-### RPM Ranges
+1. In Studio, open the Short's details and set **Related video**. The link then shows in the Shorts player. It can lead to a video, another Short or live content on the same channel, public or unlisted, and needs advanced features ([upload page](https://support.google.com/youtube/answer/57407), read 2026-12-22).
+2. Choose the long video that continues this exact idea, not the newest upload.
+3. Give a reason in the Short: "The full test, with the one that broke, is linked here."
+4. A pinned comment may name the video and point to that link. Do not paste an address and call it a link.
+5. Compare the long video's traffic before and after. If few people cross over, the topics may be too far apart.
 
-| Niche | RPM per 1K Views |
-|-------|-------------------|
-| Finance | $0.05-$0.30 |
-| Comedy / Lifestyle | $0.01-$0.05 |
-| Typical range | $0.01-$0.07 (finance: up to $0.30) |
+Other links that can be clicked in Shorts: mentions, hashtags and Shopping affiliate links (sharing links page above). The channel page can carry profile links.
 
-- **1M views ~ $10-$70** (finance: up to $300)
-- `[2025]` vidIQ: **150% RPM increase** in 2025
-- `[2025]` Shorts = **22% of YouTube total ad revenue** (up from 15% in 2024)
+## Music
 
-## View Counting (March 2025)
+- Music does not lower the creator's own share of Shorts pay; `monetization-guide.md` explains how the pool works.
+- The real risk is length. A Short over one minute with an active copyright claim of any type is blocked worldwide until the claim is resolved. It brings no penalty for the channel, but no views either.
+- Most songs from the Shorts audio library can be used for up to 90 seconds, some only for 60 or 30. Tracks from the YouTube Audio Library in Studio do not get a Content ID claim.
 
-- `[2025]` **Any playback = 1 view** (changed March 2025)
-- Loops count as **additional views**
-- **Engaged Views** = separate metric (retained attention)
-- Total views inflated **~30%** compared to pre-March counts
+Source for the last two points: [three-minute Shorts](https://support.google.com/youtube/answer/15424877), read 2026-12-22.
 
-## Repurposing to/from Shorts
+## Original work and reposts
 
-- Extract self-contained **"aha" moments** from long-form
-- **"Hook-value bomb-CTA"** structure performs **74% better** than continuous clips
-- One **20-30 min** video = **10-20 Shorts**
-- AI clipping tools reduce production time **70-90%**
-- **No TikTok watermarks** (suppressed by algorithm)
-- Use Shorts to **test hooks**, then turn best performers into long-form
+YouTube announced on 1 October 2026 that recommendations will favour original Shorts more, and that channels which mainly repost other people's clips without significant changes will get less reach. A voice that only describes the picture, small technical edits or bulk templates do not count as added value. A channel that moves to original work will be evaluated again. The report found no start date (secondary source: [Search Engine Journal](https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/), 2026-10-01, read 2026-12-22).
 
-## Key Analytics
+Ask before you plan a Short from existing footage:
 
-| Metric | What It Tells You |
-|--------|-------------------|
-| Viewed vs Swiped Away | Replaces CTR for Shorts |
-| Average % Viewed | >100% = loops (viral quality) |
-| Shown in Feed | True algorithmic reach |
+1. Who made the clip, and may the creator use it?
+2. What does the creator add: commentary, analysis, a test, a story?
+3. Would the Short still be worth watching if viewers had seen the source?
 
-### The 60% Rule
+The announcement did not discuss clips cut from a creator's own long videos. Pay rules on reused content are separate: `monetization-guide.md`.
 
-- If **Viewed vs Swiped Away** is under **60%**, test a new opening immediately
+## Cutting Shorts from long videos
 
-### `[2025]` Freshness Prioritization (September 2025)
+- Look for moments that need no context: a surprising result, a clear answer, a mistake, a strong opinion. Spikes in the long video's retention graph are good candidates.
+- Rebuild the opening. The first seconds of the extract are rarely a hook.
+- Reframe for vertical, remove references such as "as I said earlier", and give it its own ending.
+- Export a clean file without another app's logo.
+- It works the other way too: a Short that holds people is a tested idea for a long video.
 
-- Algorithm deprioritizes Shorts older than **~28-30 days**
+## Reading the numbers
 
----
+Studio's Shorts tab shows "How viewers engaged", the percentage of times viewers stayed to watch past the initial seconds. The metric is now "Stayed to watch" (formerly Viewed vs swiped away) ([content tab](https://support.google.com/youtube/answer/12220281), read 2026-12-22). What a view and an engaged view mean, and how to compare periods, is in `analytics-guide.md`.
 
-## Key Constraints & Gotchas
+| If | Then |
+|---|---|
+| Few stay past the first seconds | New first frame and first sentence; the idea may be fine |
+| Many stay, but leave before the payoff | Cut the middle or bring the payoff forward |
+| Average percentage viewed is above 100% | People replay: find out whether they enjoyed it or missed something |
+| Strong in the feed, no new regular viewers | Make a series, or connect the topic to the long videos |
 
-- CTR is irrelevant for Shorts -- focus on **swipe-away rate** instead
-- Content ID music blocks kill 1-3 min Shorts globally
-- No TikTok watermarks -- algorithm suppresses them
-- March 2025 view counting change inflates totals ~30%; use **Engaged Views** for accuracy
-- September 2025 freshness decay: Shorts lose algorithmic push after ~28-30 days
-- Revenue is pooled, not per-video -- music tracks directly reduce your share
-- 10% audience overlap means Shorts and long-form serve mostly **different audiences**
-- Hook must land in 1-3 seconds; visual changes every 3 seconds minimum
-- Title truncation at ~40 chars -- front-load keywords
-- Completion rate is king: 70%+ triggers aggressive promotion
+Compare with the channel's own Shorts of similar length. YouTube publishes no pass mark. Wait until a Short has stopped gaining views quickly before you judge it.
+
+## Before you publish
+
+- [ ] One idea, with the strongest moment first
+- [ ] Captions checked, nothing important under the buttons
+- [ ] Related video set to the long video that continues the idea
+- [ ] Music: over one minute, no active claim
+- [ ] Source footage is the creator's own or clearly changed
+- [ ] AI use and paid promotion declared where needed (`monetization-guide.md`)
