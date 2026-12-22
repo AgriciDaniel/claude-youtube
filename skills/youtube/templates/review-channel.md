@@ -1,120 +1,69 @@
-# Review Channel Template
+# Review channel
 
-> Product reviews, comparisons, unboxings. Search-dominant. Shopping affiliate powerhouse. Tech RPM $15-25.
+> Craft and starting points, not measurements. For product tests, comparisons and buying advice.
 
----
+## What makes it work
+The viewer is about to spend money and wants a straight answer from someone with nothing to hide. Trust is the whole product. It comes from a test the viewer can follow, clear criteria that are the same for every product, and the willingness to say "do not buy this".
 
-## 1. Channel DNA
+A review answers three questions: who is it for, who should avoid it, and what to buy instead.
 
-Review channels are **purchase-decision engines**. Viewers arrive with buying intent, making
-this format the highest commercial-value content on YouTube. The algorithm surfaces reviews
-through Search (70%+ of traffic) and Google Shopping/web results (dual-surface). The
-algorithmic signature is high search impression share, strong click-to-watch-completion
-(viewers watch until they get their answer), and Shopping shelf eligibility. Tech niche
-CTR averages 7.5%. RPM is among the highest on the platform: Tech $15-25, Finance $20-40+.
-Every video is a long-tail affiliate asset.
+## Content mix
+Starting point. The parts are explained in [Content mix](../references/repurposing-guide.md#content-mix-hub-hero-help).
 
-## 2. Optimal Content Mix
+| Part | Share | What it is here |
+|---|---|---|
+| Help | about half | Single reviews, "is it worth it", things to know before buying |
+| Hub | about a third | One against another, best of a category, reviews after long use |
+| Hero | the rest | A large group test, an important launch, a test nobody else has done |
 
-| Type | Share | Purpose |
-|------|-------|---------|
-| **Help** | 55% | Single-product reviews, "Is [X] worth it?" decision videos |
-| **Hub** | 30% | "X vs Y" comparisons, "Best [Category] of [Year]" roundups, series |
-| **Hero** | 15% | Major launch-day reviews, "I tested every [product] so you don't have to" |
+Comparisons and long-term reviews tend to stay useful longer than launch videos.
 
-Evergreen ratio target: 70%+. Product reviews lose relevance as models refresh, but
-comparison and "best of" roundups compound. Update titles with year tags annually.
+## Upload rhythm
+Starting point: alone, one tested product a week or every two weeks. In a small team, two videos a week, with several products of one category tested together. Plan around launches in the category, but do not cut the test short to be first. The evidence on rhythm: [Upload rhythm and publish time](../references/algorithm-guide.md#upload-rhythm-and-publish-time).
 
-## 3. Upload Cadence
+## Titles
+1. [Product] Review After [Time] of Daily Use
+2. [Product A] vs [Product B]: Which One to Buy
+3. Best [Category] for [Use] in [Year]
+4. [Product]: [Number] Things to Know Before You Buy
+5. Is [Product] Worth [Price]?
+6. I Tested [Number] [Products]. Buy This One
+7. Who Should Not Buy [Product]
+8. [Cheap Product] Against [Expensive Product]: Where the Difference Shows
 
-| Setup | Cadence | Notes |
-|-------|---------|-------|
-| Solo creator | 2/week (8-10/month) | Align with product release cycles; batch B-roll |
-| Small team | 3/week (12+/month) | 12+/month = 8x faster view growth; cover more products |
+Give the exact product name early. Use a year only if the video is current for it: a new year in the title of an old test misleads buyers. Rules: [Titles](../references/seo-playbook.md#titles). To see whether anyone looks for the product: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume is not included in this skill; bring a file if you have one.
 
-Shorts: 2-4/week. Quick verdicts, "One thing I hate about [product]," unboxing reactions.
-Long-form + Shorts = 40-60% faster growth. Optimal length: 8-15 min. Hit 8+ min for
-mid-roll ads (~50% revenue increase). Longer comparisons (15-20 min) perform well when
-covering 3+ products.
+## Thumbnails
+* The product large and clean, or two products side by side with a visible difference.
+* Show the test: the scratch, the flat battery, the sample photo.
+* One verdict word or none. If the picture hints at a verdict, the video must reach it.
+* A face adds something when it carries the verdict. Otherwise let the product fill the frame.
 
-## 4. Title Pattern Library
+## Hooks
+* **Open question:** "Two of these three failed. One is the expensive one."
+* **Verdict first:** "I would buy it again, but not for the reason on the box."
 
-1. `[Product] Review -- [Time Period] Later (Honest Opinion)`
-2. `[Product A] vs [Product B] -- Which Should You Buy in [Year]?`
-3. `Best [Product Category] in [Year] -- Top [Number] Picks`
-4. `[Product] -- [Number] Things to Know Before You Buy`
-5. `Is the [Product] Worth $[Price]? (Honest Review)`
-6. `I Tested [Number] [Products] -- Here's the Best One`
-7. `[Product] -- The Truth After [Timeframe] of Daily Use`
-8. `Don't Buy [Product] Until You Watch This`
-9. `[Product] Unboxing + First Impressions -- Better Than [Competitor]?`
-10. `[Budget Product] vs [Premium Product] -- Is [Expensive One] Worth [X]x More?`
+Say early how you tested, for how long, and who paid for the product. Give the direction of the verdict at the start and use the rest to prove it. More: [Hook types](../references/retention-scripting-guide.md#hook-types).
 
-Include the product name, year, and price point when relevant. "vs" and "best" are
-high-search-volume keywords. Keep under 60 characters.
+## Income, in the order to try
+Check the tier first: [What changes on 1 February 2027](../references/monetization-guide.md#what-changes-on-1-february-2027).
 
-## 5. Thumbnail Formula
+1. **Affiliate links.** The viewer wants to buy anyway. Link the alternatives too, so that income does not depend on a good verdict. YouTube's own programme has separate rules: [Shopping affiliate](../references/monetization-guide.md#shopping-affiliate).
+2. **Ads.** Buying questions keep bringing viewers from search while the product is on sale.
+3. **Buying guides or a deals newsletter.** Your tests, sorted for the person who does not want to watch ten videos.
+4. **Brand deals.** Safest from companies whose products you do not review. Never sell the verdict.
+5. **Memberships.** Early results, and votes on what to test next.
 
-- **Layout**: Product + face reaction is the proven formula. Product on one side, your face on the other.
-- **Face**: Genuine reaction -- thoughtful, skeptical, impressed. Match the review verdict.
-- **Product**: Clean product shot, no cluttered background. Remove or simplify the backdrop.
-- **Text**: Rating (e.g., "9/10"), verdict word ("WORTH IT", "SKIP"), or price ("$299")
-- **Comparison thumbs**: Both products side-by-side with VS in the center, checkmark on winner
-- **Colors**: Clean, professional. White/dark backgrounds with the product's accent color.
-- Target CTR: 7.5% (Tech niche avg). Aim for 9%+ on comparison and launch-day content.
+Tell viewers about free products, loans, commissions and payments, in the video and not only below it: [Disclosure law](../references/monetization-guide.md#disclosure-law).
 
-## 6. Hook Style
+## What to look for at each stage
+* **New:** choose one narrow category and products you can buy, borrow or already own. Which reviews bring viewers from search?
+* **Growing:** viewers ask "is it better than the other one?". Build comparisons, with one fixed test.
+* **Established:** makers offer products. Write down your terms: no approval before publishing, and you may say no.
+* **Authority:** people search for the product with your channel's name. Publish the test method, and return to old verdicts.
 
-**Primary: Problem-Agitation** -- "Before you spend $[X] on this, there are [N] things
-nobody's telling you." Review viewers have money on the line. Open by validating their
-hesitation, then promise an honest answer. This builds trust immediately.
-
-**Secondary: Social Proof** -- "[X] million people bought this last quarter. I've been
-using it for [time] to find out if the hype is real." Contextualizes the review within
-market demand.
-
-First 30 seconds: state your verdict direction (positive/negative/mixed). Review viewers
-will scrub to the end if you bury the conclusion. Front-load the take, then spend the
-video justifying it.
-
-## 7. Monetisation Priority Stack
-
-1. **Shopping Affiliate** -- Amazon, brand programs, affiliate networks. Highest ROI for reviews.
-2. **AdSense** -- Premium RPM ($15-25 Tech). Mid-rolls on 8+ min videos. Evergreen search traffic.
-3. **Brand Deals** -- Companies pay for launch-day coverage and dedicated reviews
-4. **External Funnels** -- Buying guides, deal newsletters, comparison spreadsheets
-5. **Memberships** -- Early access to reviews, deal alerts, exclusive "what I actually use" lists
-6. **Super Chat/Thanks** -- Live "ask me anything about [product]" streams before purchase season
-7. **Shorts Ad Share** -- Quick verdicts drive traffic to full reviews more than direct revenue
-
-Affiliate tip: Pin affiliate links in comments AND description. Use timestamped links
-for multi-product roundups. Disclose affiliates transparently -- trust is your entire business.
-
-## 8. Growth Trajectory
-
-| Milestone | Timeline | Key Lever |
-|-----------|----------|-----------|
-| 500 subs / 3K watch hrs (YPP Expanded) | Months 2-5 | 25+ single-product reviews in one niche |
-| 1K subs / 4K watch hrs (Full YPP) | Months 4-8 | "Best of" roundups + comparison playlists (5-10 per playlist) |
-| 10K subs | Months 8-16 | Launch-day reviews + affiliate revenue funds better products to review |
-| 50K subs | Months 16-28 | Brands send products for free; reinvest into production quality |
-| 100K subs | Months 24-40 | Authority status; viewers search "[Product] + [Your Channel Name]" |
-
-Review channels have a reinvestment flywheel: affiliate income funds products, which fund content.
-
-## 9. Common Failure Modes
-
-**1. Only positive reviews -- audience loses trust.**
-Fix: Negative and mixed reviews build more credibility than positive ones. Your most
-valuable video is an honest "don't buy this" take. Include at least 2-3 genuine criticisms
-in every review. Trust is your moat; once lost, the channel is finished.
-
-**2. Reviewing products nobody is searching for.**
-Fix: Before filming, check search demand (YouTube search suggestions, Google Trends).
-Review products people are actively considering buying. Niche down to
-a specific product category rather than reviewing everything.
-
-**3. Missing the purchase window -- uploading reviews months after launch.**
-Fix: For new products, publish within 1-2 weeks of launch (search volume peaks here).
-For evergreen reviews, target "X months later" follow-ups when search resurges. Plan your
-content calendar around known product release dates in your niche.
+## Common failures
+* **Everything is good.** Fix: name at least one real weakness and one buyer it does not suit in every review.
+* **Reading the data sheet aloud.** Fix: test what the maker does not state, and show the result on screen.
+* **Reviewing what nobody is considering.** Fix: check search suggestions and shop questions before you buy the product.
+* **Too late for a launch, too early for a judgement.** Fix: publish first impressions under that name, then a review after real use.

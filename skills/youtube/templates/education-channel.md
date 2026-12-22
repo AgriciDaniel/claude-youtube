@@ -1,101 +1,64 @@
-# Education Channel Template
+# Education channel
 
-> How-to guides, explainers, mini-courses. The highest-retention format on YouTube (42.1% avg).
+> Craft and starting points, not measurements. For explainers, lessons and courses. If most videos are click by click instructions, use `tutorial-channel.md`.
 
----
+## What makes it work
+The viewer leaves able to understand or do something they could not before. One video, one question, one clear picture in the mind. Good lessons keep their value, so each one can be found for years and can lead to the next.
 
-## 1. Channel DNA
+Teaching order beats topic order. Start from what the viewer already believes, show where it breaks, then build the better model.
 
-Education channels win on **utility density** -- the algorithm rewards them because viewers
-watch longer (42.1% retention vs ~30% platform avg) and return via Search + Suggested.
-Google treats educational content as dual-surface: ranking in both web results (Key Moments)
-and YouTube search. This makes every upload a compound-interest asset. The algorithmic
-signature is high watch time per impression, strong returning-viewer ratio, and playlist
-completion rates that signal binge-worthy structure. CPM $5-12, RPM $8-15.
+## Content mix
+Starting point. The parts are explained in [Content mix](../references/repurposing-guide.md#content-mix-hub-hero-help).
 
-## 2. Optimal Content Mix
+| Part | Share | What it is here |
+|---|---|---|
+| Help | a little over half | One question answered well, common mistakes, concepts people look up |
+| Hub | about a third | A course or series in order, each video leading to the next |
+| Hero | now and then | A big idea or a widely held belief tested in public |
 
-| Type | Share | Purpose |
-|------|-------|---------|
-| **Help** | 60% | Searchable how-tos, FAQ answers, skill tutorials |
-| **Hub** | 30% | Weekly series, course playlists, deep-dive explainers |
-| **Hero** | 10% | Myth-busting, "everything you know is wrong" tentpoles |
+## Upload rhythm
+Starting point: alone, one video a week, researched and scripted in batches by topic. In a small team, two a week, with one person checking facts. Add a Short when a single concept stands alone. The evidence on rhythm: [Upload rhythm and publish time](../references/algorithm-guide.md#upload-rhythm-and-publish-time).
 
-Evergreen ratio target: 80%+. Trending/timely content is secondary.
+## Titles
+1. [Topic] Explained in [Number] Minutes
+2. Why [Common Belief] Is Wrong
+3. The Mistake Almost Everyone Makes With [Skill]
+4. [Concept], Without the Maths
+5. How [Everyday Thing] Actually Works
+6. [Topic]: What I Wish I Had Known First
+7. [Idea A] or [Idea B]? How to Tell the Difference
+8. Learn [Skill] From Zero: Lesson [Number], [Outcome]
 
-## 3. Upload Cadence
+Use the learner's words, not the textbook's, and put the topic early. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume is not included in this skill; bring a file if you have one.
 
-| Setup | Cadence | Notes |
-|-------|---------|-------|
-| Solo creator | 2/week (8-10/month) | Batch-film 4 videos in one session |
-| Small team | 3/week (12+/month) | 12+/month = 8x faster view growth (vidIQ data) |
+## Thumbnails
+* One object, one simple diagram or one before and after. Leave the full diagram for the video.
+* Show the surprising state: the bridge that bends, the wrong answer crossed out.
+* One to three words, if any. A series can share a layout as long as each lesson's picture differs.
 
-Supplement with 2-3 Shorts/week (key concept clips). Long-form + Shorts = 40-60% faster growth.
-Target 8-15 min per video to unlock mid-roll ads (~50% revenue increase).
+## Hooks
+* **Direct problem:** "You have been told to do this first. It is why the second step never works."
+* **Open question:** "Both of these weigh the same. Only one sinks."
 
-## 4. Title Pattern Library
+Show the result or the puzzle, say what the viewer will be able to do, and start. Leave the history of the subject for later. More: [The first 30 seconds](../references/retention-scripting-guide.md#the-first-30-seconds).
 
-1. `How to [Skill] in [Timeframe] (Even If You're a [Beginner Descriptor])`
-2. `[Topic] Explained in [Number] Minutes`
-3. `The [Number] Biggest Mistakes in [Skill] (and How to Fix Them)`
-4. `[Topic]: What I Wish I Knew [Timeframe] Ago`
-5. `Why [Common Belief] Is Wrong -- The Science of [Topic]`
-6. `Complete [Skill] Tutorial for Beginners ([Year] Edition)`
-7. `[Expert/Source] Says Do THIS to [Desired Outcome]`
-8. `I Studied [Topic] for [Time] -- Here's What Actually Works`
-9. `[Number] [Topic] Tips That Will Change How You [Activity]`
-10. `Stop [Common Mistake] -- Do THIS Instead ([Topic] Guide)`
+## Income, in the order to try
+Check the tier first: [What changes on 1 February 2027](../references/monetization-guide.md#what-changes-on-1-february-2027).
 
-Front-load the keyword. Keep titles under 55 characters when possible.
+1. **A course, workbook or tutoring.** Viewers already come to learn, and no programme is needed. Start with the lesson they ask for most.
+2. **Ads.** Lessons that stay useful keep bringing views long after the work is done.
+3. **Brand deals.** Tools and services that learners need. Keep the lesson free of the sponsor's conclusions.
+4. **Memberships.** Extra exercises, feedback and live questions, if you can answer them every month.
+5. **Affiliate links.** Books and tools you use in the lesson, disclosed: [Disclosure law](../references/monetization-guide.md#disclosure-law).
 
-## 5. Thumbnail Formula
+## What to look for at each stage
+* **New:** which questions bring viewers from search, and do they finish? Make several videos around the best one.
+* **Growing:** do viewers go on to a second lesson? If not, fix the order and the last minute of each video.
+* **Established:** old lessons still bring people. Update the ones with outdated facts and test their packaging.
+* **Authority:** widen to a neighbouring subject, one series at a time, and watch whether regular viewers follow.
 
-- **Text**: 1-3 bold words max (the "what"), high contrast against background
-- **Layout**: Before/After or Step-number visual (e.g., "Step 1 -> Result")
-- **Face**: Optional but effective -- curious/excited expression with prop or tool
-- **Colors**: High-saturation backgrounds (yellow, teal) with white or black text
-- **Avoid**: Cluttered diagrams. Save complexity for the video, sell simplicity in the thumb.
-- Target CTR: 4.5% (Education niche avg), aim for 6%+ with optimized thumbs.
-
-## 6. Hook Style
-
-**Primary: Problem-Agitation** -- "You've been doing [X] wrong, and it's costing you [Y]."
-Open by naming a specific pain point the viewer searched for, agitate with a relatable
-consequence, then promise the fix within the video. First 30 seconds must restate the
-title promise and preview the payoff. Education viewers are intent-driven; respect their
-time by front-loading value.
-
-**Secondary: Curiosity-Gap** -- for Hub/Hero content where the viewer didn't search directly.
-
-## 7. Monetisation Priority Stack
-
-1. **AdSense** -- High RPM ($8-15) + mid-rolls on 8+ min videos = primary revenue
-2. **External Funnels** -- Courses, ebooks, templates, Notion packs (highest margin)
-3. **Brand Deals** -- Education audiences are high-trust; sponsors pay premium CPMs
-4. **Memberships** -- Bonus lessons, early access, community Q&A
-5. **Shopping Affiliate** -- Tools, books, software relevant to your niche
-6. **Super Chat/Thanks** -- Moderate; works best during live Q&A sessions
-7. **Shorts Ad Share** -- Supplemental; Shorts drive awareness more than revenue
-
-## 8. Growth Trajectory
-
-| Milestone | Timeline | Key Lever |
-|-----------|----------|-----------|
-| 500 subs / 3K watch hrs (YPP Expanded) | Months 2-4 | 30+ searchable Help videos |
-| 1K subs / 4K watch hrs (Full YPP) | Months 4-7 | Playlist structure, 5-10 per playlist |
-| 10K subs | Months 8-14 | Series content + Shorts funnel |
-| 50K subs | Months 14-24 | Collab with adjacent educators, course launch |
-| 100K subs | Months 20-36 | Compounding evergreen library (40% watch time boost from playlists) |
-
-## 9. Common Failure Modes
-
-**1. Lecture mode -- talking AT the viewer instead of solving WITH them.**
-Fix: Open every video with a concrete problem. Use "you" not "we." Show the outcome first.
-
-**2. Ignoring chapters and Key Moments markup.**
-Fix: Add timestamps in the description (00:00 format). This enables Google Key Moments,
-doubles your search surface, and improves retention by letting viewers skip to relevance.
-
-**3. Over-investing in production, under-investing in volume.**
-Fix: Education viewers value clarity over cinematography. A clean screen recording with
-good audio beats a cinematic shoot with weak content. Hit 8+/month before upgrading gear.
+## Common failures
+* **Lecture mode.** Definitions first, use later. Fix: open with a concrete problem and define a term when it is needed.
+* **Too much in one video.** Fix: write the one sentence the viewer should be able to say afterwards, and cut what does not serve it.
+* **No way to navigate.** Fix: add [Chapters](../references/seo-playbook.md#chapters) named after questions, and a playlist that starts at the beginning.
+* **Polish before clarity.** Fix: spend the time on a better example. Clear sound and a readable screen are enough.

@@ -1,109 +1,67 @@
-# Entertainment Channel Template
+# Entertainment channel
 
-> Comedy, challenges, reactions, skits. Browse Features dominant. Maximum pattern-interrupt density.
+> Craft and starting points, not measurements. For comedy, challenges, reactions and sketches.
 
----
+## What makes it work
+Nobody was looking for this video, so the idea has to win on a page full of others. Most of the result is decided before filming: a premise that a stranger gets in one sentence, with a question only the ending answers. After that, every scene must raise the stakes, change the situation or get a laugh.
 
-## 1. Channel DNA
+A repeatable format makes the channel more than a set of single hits. The format stays; the situation and the outcome change.
 
-Entertainment channels live and die by **Click-Through Rate and early retention**.
-The algorithm surfaces them primarily through Browse Features (Home/Suggested), not Search.
-This means every video competes in a visual auction against every other genre on the viewer's
-home page. The algorithmic signature is high CTR (target 6%+, niche avg 6.0%), above-average
-first-30-second retention, and strong new-viewer conversion. RPM is low ($2-5) so volume
-and scale are the monetisation strategy. Virality potential is the highest of any format.
+## Content mix
+Starting point. The parts are explained in [Content mix](../references/repurposing-guide.md#content-mix-hub-hero-help).
 
-## 2. Optimal Content Mix
+| Part | Share | What it is here |
+|---|---|---|
+| Hero | about two fifths | Big premises, challenges, collaborations |
+| Hub | about two fifths | A returning format, characters, a running rivalry |
+| Trend | about a fifth | A current event or meme, played through your own format |
 
-| Type | Share | Purpose |
-|------|-------|---------|
-| **Hero** | 40% | Big swings -- challenges, collabs, trending topic riffs |
-| **Hub** | 30% | Recurring series, character bits, weekly formats |
-| **Help** | 10% | Behind-the-scenes, "how we made this" (audience bonding) |
-| **Trending** | 20% | React to current events, memes, viral moments within 48 hrs |
+Behind the scenes material fits posts and memberships better than a main upload.
 
-Evergreen ratio: ~30%. Trending/timely content mix is higher than any other format.
+## Upload rhythm
+Starting point: alone, one developed video a week, or every two weeks for a large premise. In a small team, one large and one smaller video a week. Shorts can come from the strongest moments. If quality drops, cut the number first. The evidence on rhythm: [Upload rhythm and publish time](../references/algorithm-guide.md#upload-rhythm-and-publish-time).
 
-## 3. Upload Cadence
+## Titles
+1. I [Did Unusual Thing] for [Time]
+2. Last to [Action] Wins [Prize]
+3. We Tried [Thing] So You Never Have To
+4. I Let [Person or Group] Decide [Part of My Life]
+5. [Impossible Sounding Challenge], One Attempt
+6. [Number] Strangers, One [Object]
+7. I Spent [Time] Making the Worst [Thing]
+8. Can [Unlikely Person] Beat [Expert] at [Skill]?
 
-| Setup | Cadence | Notes |
-|-------|---------|-------|
-| Solo creator | 3/week (12+/month) | 12+/month = 8x faster view growth; critical for entertainment |
-| Small team | 4-5/week (16-20/month) | Include 4-6 Shorts/week from long-form clips |
+Short and plain beats loud. Test the premise as a title before you film: if it needs explaining, change the premise. Rules: [Titles](../references/seo-playbook.md#titles).
 
-Shorts are essential here. Long-form + Shorts = 40-60% faster growth. Entertainment Shorts
-have the highest viral ceiling. Target 8-12 min for long-form to unlock mid-rolls (~50% revenue boost).
+## Thumbnails
+* Show the moment just before something happens. The viewer should want the next second.
+* One clear scene with an obvious scale or contrast: tiny against huge, calm against chaos.
+* A face helps when the reaction is the joke. It is a choice, not a rule: [Faces](../references/thumbnail-ctr-guide.md#faces).
+* Little or no text. The scene must really be in the video.
 
-## 4. Title Pattern Library
+## Hooks
+* **Moment of tension:** begin seconds before it goes wrong, then go back.
+* **Rules first:** "Four of us, one car, and whoever leaves it pays for dinner."
 
-1. `I [Extreme Action] for [Timeframe] and [Unexpected Result]`
-2. `[Number] People, [Number] [Objects] -- Last to [Action] Wins [Prize]`
-3. `We Tried [Trending Thing] and It [Shocking Outcome]`
-4. `[Person/Group] Reacts to [Viral/Extreme Content] for the First Time`
-5. `I Let [Person/Stranger/AI] Control My [Life Aspect] for [Time]`
-6. `[Impossible-Sounding Challenge] (It Actually Worked)`
-7. `I Spent [Time/Money] on [Absurd Thing] -- Was It Worth It?`
-8. `Why [Obvious Thing] Is Actually [Contradictory Claim]`
-9. `[Number] Things You Should NEVER Do at [Location/Situation]`
-10. `I Surprised [Person] with [Extreme Gift/Prank/Experience]`
+State the premise and the stakes at once, then let the first event happen early. Escalate with new problems, not with louder editing. More: [Pattern interrupts](../references/retention-scripting-guide.md#pattern-interrupts).
 
-Titles must provoke curiosity or disbelief. All-caps on ONE word max. Under 50 characters ideal.
+## Income, in the order to try
+Check the tier first: [What changes on 1 February 2027](../references/monetization-guide.md#what-changes-on-1-february-2027).
 
-## 5. Thumbnail Formula
+1. **Brand deals.** A broad audience suits sponsors who want to be seen, and the product can become part of the premise.
+2. **Ads.** They follow total viewing, so they grow with the format. Treat them as the base, not the plan.
+3. **Merchandise.** Only once viewers quote a line or a character back to you. Start with a small run.
+4. **Live streams with Supers.** Good when the audience can influence what happens.
+5. **Memberships.** Bloopers and early access, for viewers who already watch everything.
 
-- **Face**: Exaggerated emotion (shock, joy, fear) is non-negotiable. Full-face, close crop.
-- **Text**: 0-2 words max. The face IS the message.
-- **Colors**: Saturated, contrasting. Red/yellow urgency. Avoid muted tones.
-- **Composition**: Before/After split, or face + extreme situation juxtaposition
-- **Motion implication**: Thumbnails that suggest something is about to happen outperform static poses
-- Target CTR: 6.0% (niche avg). Aim for 8%+ on Hero content.
+## What to look for at each stage
+* **New:** which premise do strangers click and finish? Try several, then repeat the best with a new twist.
+* **Growing:** viewers name the format in comments. Give it a fixed shape and a recognisable opening scene.
+* **Established:** collaborate with channels that share the humour, not only the size.
+* **Authority:** the format ages. Develop the next one beside it before views tell you to.
 
-## 6. Hook Style
-
-**Primary: Shock/Contradiction** -- "This is the dumbest thing I've ever done." Open with the
-most extreme, unexpected, or visually arresting moment. Entertainment viewers make a
-stay-or-leave decision in 3-5 seconds. Cold-open with the climax teaser, then rewind.
-
-**Secondary: Story-Open** -- for series/Hub content. "So last Tuesday something happened
-that changed everything..." builds parasocial investment.
-
-Pattern interrupt density: aim for a visual or tonal shift every 30-60 seconds to sustain
-the attention of Browse-sourced viewers who had no prior search intent.
-
-## 7. Monetisation Priority Stack
-
-1. **Brand Deals** -- Scale compensates for low RPM; entertainment reach = brand awareness budgets
-2. **AdSense** -- Low RPM ($2-5) but high volume; mid-rolls on 8+ min videos essential
-3. **Shorts Ad Share** -- Entertainment Shorts get massive views; revenue adds up at scale
-4. **External Funnels** -- Merch, apparel, catchphrase products (audience identity purchases)
-5. **Super Chat/Thanks** -- Strong during live streams; entertainment audiences are emotionally engaged
-6. **Memberships** -- Behind-the-scenes, bloopers, early access to videos
-7. **Shopping Affiliate** -- Lowest priority; entertainment audiences have low purchase intent per video
-
-## 8. Growth Trajectory
-
-| Milestone | Timeline | Key Lever |
-|-----------|----------|-----------|
-| 500 subs / 3K watch hrs (YPP Expanded) | Months 1-3 | High-volume Shorts + 2 long-form/week |
-| 1K subs / 4K watch hrs (Full YPP) | Months 3-5 | One viral hit can shortcut this entirely |
-| 10K subs | Months 5-10 | Recurring series that trains return viewers |
-| 100K subs | Months 10-18 | Collab network + consistent Hero content |
-| 500K subs | Months 18-36 | Format evolution, multi-platform clips (TikTok, IG Reels) |
-
-Entertainment has the widest variance. One breakout video can compress any milestone by months.
-
-## 9. Common Failure Modes
-
-**1. CTR collapse from repetitive thumbnails.**
-Fix: A/B test thumbnails aggressively. Rotate face expressions, colors, and compositions.
-Never use the same visual template more than 3 videos in a row. The Home feed punishes
-pattern fatigue.
-
-**2. Chasing trends without a channel identity.**
-Fix: React to trends through YOUR format lens. The trend is the ingredient; your series
-format is the recipe. Viewers should recognize your video before reading the channel name.
-
-**3. Revenue disappointment from low RPM ($2-5) leading to burnout.**
-Fix: Entertainment RPM is structurally low. Plan for it. Diversify early into brand deals
-and merch. Treat AdSense as baseline, not the business model. At 100K+ subs, brand deals
-should be 50%+ of income.
+## Common failures
+* **Trends without identity.** Fix: ask what your format does to the trend. If the answer is nothing, skip it.
+* **Same picture every week.** Viewers think they have seen it. Fix: change scene, colour and composition, and test different ideas: [A/B tests](../references/thumbnail-ctr-guide.md#ab-tests).
+* **A strong start and an empty middle.** Fix: plan one reversal for the middle before filming.
+* **Shock as the only tool.** Staged distress and copy and paste formulas can stop income: [What blocks monetisation](../references/monetization-guide.md#what-blocks-monetisation). Fix: raise the stakes for yourself. Get consent from anyone you film, and drop stunts you cannot do safely.
