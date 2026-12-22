@@ -1,178 +1,67 @@
-# Retention-Engineered Script
+# Script
 
-This sub-skill generates a full video script engineered for maximum audience retention, using proven structural patterns — hook-promise-stakes openings, pattern interrupts, forward hooks, and strategic CTAs — all calibrated to the target video length and audience type.
+A full script to speak and film, planned so that viewers have a reason to stay, with cues for the editor and a list of what the creator must check or add.
 
-## Inputs Required
+## Inputs
 
-| Input | Required | Description |
-|-------|----------|-------------|
-| Topic | Yes | Video subject matter |
-| Target length | Yes | Desired video duration in minutes |
-| Channel type | Yes | Educational, entertainment, vlog, review, tutorial, commentary, etc. |
-| Audience persona | Yes | Who is watching (age range, knowledge level, why they clicked) |
-| Key points | Yes | Core information/arguments to cover (bullet list) |
-| Tone | No | Casual, professional, energetic, conversational (default: conversational) |
-| CTA goal | No | Subscribe, product, community, or custom (default: subscribe) |
+| Input | Needed | Why |
+|---|---|---|
+| Topic | Yes | |
+| What only this creator can add: experience, test, footage, data, opinion | Yes | Without it the script is generic, and generic series can lose pay |
+| Key points, or an outline | Helps | Otherwise propose them and mark them as proposed |
+| Target length in minutes | Helps | Otherwise choose by the topic and by where viewers leave in similar videos |
+| Channel type | Helps | Tone and structure |
+| Audience: who they are, what they know already, why they clicked | Helps | Sets where to begin and what to explain |
+| Title and thumbnail idea | Helps | The opening confirms them |
+| Tone (else conversational) | Helps | |
+| Goal of the call to action (else the next video) | Helps | One goal for each video |
 
-## Reference Files
+With a topic only, ask in one message for the creator's own part, the length and the audience. If nobody can answer, write the script, say in the first line that it is generic, and mark the two or three places where their own test, story or view belongs.
 
-- `references/retention-scripting-guide.md`
-- `references/algorithm-guide.md`
+## Read
 
-## Parallel Agents
+- [retention-scripting-guide](../references/retention-scripting-guide.md): all but the retention graph sections. Read those too if the user brings a graph.
+- [monetization-guide](../references/monetization-guide.md): "What blocks monetisation" for a series, a channel without a visible person, an AI presenter, or a topic in health, law, finance or politics; "Disclosure law" for a sponsored part.
 
-Not required. This skill runs as a single sequential workflow.
+## Steps
 
-## Execution Steps
+1. Write the promise of title and thumbnail, then the payoff. If the video cannot pay it off, change the promise now.
+2. Order the points by rising interest. Test each change of section: could it be linked with "but" or "so"? If two sections can change places, look for a better order.
+3. Set the budget: minutes times about 150 words (working rule), less the time for scenes without speech. Give each section its share.
+4. Write the opening as in the guide: grab, promise, stakes. Offer two other first lines at the end.
+5. Write the sections in spoken language. Each opens with its question, shows proof and leads to the next. Put a second hook past the middle.
+6. Place the change of picture, sound or place where attention is likely to fall, tied to the content. Mark long flat stretches.
+7. Place the call to action after something useful has been given, with a reason. End with one specific next video, and plan the picture for the end screen.
+8. Read it as if aloud, and cut every sentence that neither moves the story, proves a point nor makes someone smile.
 
-1. **Load references**: Read `references/retention-scripting-guide.md` and `references/algorithm-guide.md` fully before writing.
-2. **Calculate structure**: Based on target length, compute section durations. Hook: 0:00-0:30. Intro: 0:30-2:00. Mid-CTA: ~25% mark. Retention re-hook: ~60% mark. Outro: final 60 seconds. Remaining time divided among content blocks.
-3. **Map key points to chapters**: Assign the provided key points to content blocks. Order them by engagement potential — strongest points early and late, weaker points in the middle (surrounded by pattern interrupts).
-4. **Write the hook block**: Produce the 3-part hook (Grab, Promise, Stakes) targeting >70% retention at the 30-second mark.
-5. **Write the intro**: Bridge from hook to content. Establish context, stakes, and viewer outcome.
-6. **Write content blocks**: Each block opens with a pattern interrupt, delivers value, ends with a micro-summary and forward hook to the next section.
-7. **Insert pattern interrupts**: Place one every 60-90 seconds. Mark each with its type tag.
-8. **Place CTAs**: Soft mid-CTA at ~25%, hard CTA in outro.
-9. **Write outro**: Hard CTA, end screen cue, next video tease.
-10. **Annotate retention risks**: Scan the full script for drop-off danger zones. Mark each with a warning symbol and mitigation note.
-11. **Add pacing notes**: Insert editor directions throughout.
+**Truth.** Use facts from the user, or facts you opened, with the link and date in the list at the end. Do not invent a study, quote, customer, test or result, not even as an example. Where a real one belongs, write a line that starts with "ADD:" and says what is needed. If the video is about health, law, money or safety, say which statements an expert should check.
 
-## Output Template
+**Sponsored part.** Write the disclosure to be spoken before or as the part starts, and the text for the screen. Praise only what the creator has really tried.
 
-```
-## Script Metadata
+## Output
 
-- **Topic**: [topic]
-- **Target length**: [X] minutes ([Y] words at ~150 words/minute)
-- **Channel type**: [type]
-- **Audience**: [persona summary]
-- **Estimated word count**: [total words]
+1. **Overview:** topic, audience, promise, payoff, what only this creator adds, target length and word budget.
+2. **Script:** sections with start and end time. In each, the words to speak as plain paragraphs, and cues on their own lines: `[PICTURE]`, `[B-ROLL]`, `[TEXT ON SCREEN]`, `[SOUND]`, `[PACE]`.
+   - Opening
+   - First useful result
+   - Main sections, with a title each that can serve as a chapter
+   - Second hook, past the middle
+   - Payoff
+   - Next step and end screen
+3. **Other first lines:** two, on different ideas.
+4. **Risky places:** where viewers may leave, why, and what the script does about it. Name real ones only; two good ones beat a list.
+5. **Facts to check:** every number, quote and claim, with its source or "from the creator" or "not confirmed".
+6. **To add:** all lines marked "ADD:", in order.
+7. **For the editor:** pace, music, and moments that could become a thumbnail or a Short.
 
----
+Times are planned until the video is cut. Tell the user to set the chapters from the finished video.
 
-## HOOK (0:00 — 0:30) | Target: >70% retention at 0:30
+## Check before you deliver
 
-### Grab (0:00 — 0:05)
-[Opening line — the single most important sentence in the video]
-
-[PACING: Deliver fast. No intro graphics. Start mid-thought or mid-action.]
-
-### Promise (0:05 — 0:15)
-[What the viewer will get from watching. Specific, tangible outcome.]
-
-### Stakes (0:15 — 0:30)
-[Why it matters. What they lose by clicking away. Emotional or practical consequence.]
-
-⚠️ RETENTION RISK: [If applicable — e.g., "Generic promise language. Make the outcome hyper-specific."]
-
----
-
-## INTRO (0:30 — 2:00) | Context + Credibility
-
-[CAMERA CHANGE]
-
-[Context paragraph: Why this topic, why now, why from this creator.]
-
-[Viewer outcome restatement: "By the end of this video, you'll..."]
-
-[PACING: Moderate. Establish trust but don't linger. Viewers who survived the hook want content.]
-
----
-
-## CONTENT BLOCK 1: [Chapter Title] (2:00 — X:XX)
-
-[GRAPHIC: Chapter title card]
-[Pattern interrupt: opening line that resets attention]
-[Core content — spoken-word style: short sentences, direct address ("you"), rhetorical questions.]
-[B-ROLL CUE: Describe what should appear on screen]
-[Micro-summary: One sentence recap] → [Forward hook: "But that's only half the picture..."]
-⚠️ RETENTION RISK: [If applicable — e.g., "Dense info block. Break with visual at 4:30."]
-
----
-
-## CONTENT BLOCK 2: [Chapter Title] (X:XX — X:XX)
-
-[SOUND EFFECT: Transition sting]
-[Pattern interrupt] → [Content delivery] → [UNEXPECTED STAT]
-[Micro-summary] → [Forward hook]
-
----
-
-## MID-CTA (~25% mark, approximately X:XX)
-
-[CAMERA CHANGE] [Soft CTA — conversational, tied to content just delivered. 10-15 seconds max.]
-> "If you're finding this useful, hit subscribe — I break down [niche topic] like this every [cadence]."
-
----
-
-## CONTENT BLOCKS 3+: [Chapter Titles] (X:XX — X:XX)
-
-[Continue pattern: interrupt → content → B-ROLL → micro-summary → forward hook]
-
-## RETENTION RE-HOOK (~60% mark, approximately X:XX)
-
-[CAMERA CHANGE] [Why the remaining content is the most valuable part.]
-⚠️ RETENTION RISK: [60% mark is a common drop-off cliff. This re-hook must feel like a second hook.]
-
----
-
-## OUTRO (final 60 seconds, X:XX — end)
-
-### Hard CTA (15 seconds)
-[Direct call-to-action tied to the video's value delivery.]
-
-> "[Specific CTA: subscribe, comment a specific thing, check link in description]"
-
-### End Screen Cue (15 seconds)
-[GRAPHIC: End screen overlay]
-
-> "If you liked this, you'll want to watch [related video topic] — I'll put it right here."
-
-[Point to end screen card position]
-
-### Next Video Tease (15 seconds)
-[Brief, compelling preview of the suggested next video. Create a mini curiosity gap.]
-
-[PACING: Keep energy up through the final second. No "thanks for watching" wind-down.]
-
----
-
-## Pattern Interrupt Log
-
-| Timestamp | Type | Description |
-|-----------|------|-------------|
-| X:XX | [CAMERA CHANGE] | [Brief note] |
-| X:XX | [B-ROLL CUE] | [Brief note] |
-| X:XX | [GRAPHIC] | [Brief note] |
-| X:XX | [SOUND EFFECT] | [Brief note] |
-| X:XX | [UNEXPECTED STAT] | [Brief note] |
-
-**Total pattern interrupts**: [X] | **Average interval**: [X] seconds
-
-## Retention Risk Map
-
-| Timestamp | Risk Level | Issue | Mitigation |
-|-----------|------------|-------|------------|
-| X:XX | ⚠️ High | [Description] | [Solution] |
-| X:XX | ⚠️ Medium | [Description] | [Solution] |
-
-## Editor Notes
-
-- [Pacing guidance for specific sections]
-- [Music/sound design suggestions]
-- [Cut rhythm recommendations]
-- [Thumbnail moment candidates with timestamps]
-```
-
-## Quality Criteria
-
-- Word count must match target length at ~150 words per minute (within 10% tolerance)
-- The hook must contain all three elements: Grab (0-5s), Promise (5-15s), Stakes (15-30s)
-- Pattern interrupts must appear every 60-90 seconds — verify by checking the interrupt log timestamps
-- Every content block must end with both a micro-summary AND a forward hook
-- Mid-CTA must appear at approximately the 25% mark, not earlier
-- Retention re-hook must appear at approximately the 60% mark
-- All production cue tags must use the exact bracket format: [CAMERA CHANGE], [B-ROLL CUE], [GRAPHIC], [SOUND EFFECT], [UNEXPECTED STAT]
-- At least 3 retention risk points must be identified and marked with mitigations
-- The script must read as natural spoken language, not written prose — short sentences, contractions, direct address
-- The outro must never contain filler phrases like "thanks for watching" or "don't forget to" — maintain energy to the final second
+- [ ] The spoken words were counted without the cues (`wc -w` on a file with the spoken text) and fit the target within a tenth.
+- [ ] Section times join without gaps and end at the target length.
+- [ ] The opening keeps the promise of the title, and every question raised is answered.
+- [ ] At least one part could come only from this creator, or the script says that it is generic.
+- [ ] No invented source, quote or result; every open one is marked and listed.
+- [ ] No percentage or promise for how many viewers will stay.
+- [ ] Listed as not checked: facts without an opened source, and whether the creator can film what the cues ask for.

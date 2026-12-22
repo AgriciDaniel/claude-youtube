@@ -1,93 +1,58 @@
-# Shorts Sub-Skill
+# Shorts
 
-This sub-skill generates a complete YouTube Shorts production package — from concept through script to SEO metadata — optimised for the Shorts algorithm's unique signals (Viewed vs Swiped Away, loop rate, replay rate). It handles both standalone Shorts concepts and repurposing clips from existing long-form content, tailoring output to the creator's goal: channel growth, Shorts monetisation, or funneling viewers to long-form videos.
+One Short ready to film or cut: script with times, texts for the upload, and the way from the Short to a long video.
 
-## Inputs Required
+## Inputs
 
-- **Channel niche** (string): the creator's content category
-- **Content idea OR existing long-form video** (string): either a new concept, or a video URL/description to repurpose
-- **Shorts goal** (one of): `growth` | `monetisation` | `long-form funnel`
-- **Target audience** (optional): demographic or viewer persona
+| Input | Needed | Why |
+|---|---|---|
+| The idea, or the long video to cut from | Yes | |
+| Goal: reach new viewers, send them to a long video, or earn | Helps | Decides the ending; without it assume new viewers |
+| Who made the footage and the music | Yes, for a cut or a sound | Reposts and claims cost reach or block the Short |
+| Something only this creator has: a test, a mistake, an opinion | Helps most | Makes the Short theirs |
+| Studio numbers of earlier Shorts | Helps | The only fair comparison for length and opening |
 
-## Reference Files to Load
+For a cut from a long video that is online, `fetch_transcript.py` gives words and times (`--format segments`, and `--lang` with the language of the video). With a topic only, write one Short on the strongest single point and say what you assumed. Mark what the creator must film or confirm.
 
-- `references/shorts-playbook.md`
-- `references/algorithm-guide.md`
-- `references/monetization-guide.md`
+## Read
 
-## Parallel Agents
+- [shorts-playbook](../references/shorts-playbook.md): all of it.
+- [monetization-guide](../references/monetization-guide.md): "What changes on 1 February 2027" and "Shorts pay and music" only if the goal is to earn; the AI use and paid promotion labels in "What blocks monetisation" if either applies.
 
-Not required. Execute sequentially.
+## Steps
 
-## Step-by-Step Execution
+1. **Settle the Related video first.** Which long video continues exactly this idea? If there is one, that link is the bridge, and the script gives a reason to tap it. If there is none, say so and leave the bridge out. A link in a comment or in the description does not work on Shorts.
+2. **Check the source.** If the clip is by somebody else, ask what the creator adds, with the three questions in the playbook. If the answer is nothing, advise against it and offer an original version.
+3. **Pick the moment or the one idea.** For a cut, name the start and end time in the long video and why it needs no context. Offer up to three moments if the user has not chosen, and write out the best.
+4. **Write it** in the playbook's order: first frame, first sentence, middle, payoff, end. Choose the shortest length that completes the idea, and give the reason. Do not aim at a fixed number of seconds.
+5. **Time it.** Each row starts where the last one ends, and the last end is the total. Check the words: about 150 a minute is a normal pace (working rule), so 20 seconds carry about 50 words.
+6. **Check the music.** Which track, from which library, for how long. If the Short is over one minute, name the risk of a claim.
+7. **Write the upload texts.** Title with the point in the first words, a description of one or two sentences without web addresses, three to five hashtags.
 
-1. Load all three reference files and internalise Shorts algorithm signals, format constraints, and monetisation rules.
-2. Determine format: if the user provided an existing long-form video, identify the best repurpose-worthy moments (highest density of value or emotion in under 60 seconds). If a standalone idea, proceed to concept design.
-3. Design the hook (first 1-3 seconds). This is the single highest-impact element. The hook must create an open loop, pattern interrupt, or immediate curiosity gap. Refer to the shorts playbook for proven hook formulas.
-4. Write the full script/outline with visual change markers every 3 seconds minimum. Structure: Hook (1-3s) then Value bomb (remaining time) then Loop setup (final 1-2s that mirrors or callbacks to the opening frame for seamless replay).
-5. Select optimal length. Use the 13-second or 60-second sweet spots from the playbook. Choose 13s for punchy hooks/reveals and 60s for tutorials or storytelling. Avoid 30-45s dead zone unless content demands it.
-6. Write SEO metadata: title (4-6 words, 20-40 characters, front-load keyword), description (first 125 characters carry all weight), and 3-5 hashtags.
-7. Predict performance using the Viewed vs Swiped Away framework. Flag any Short predicted below 60% viewed rate and suggest fixes.
-8. Calculate monetisation context: Shorts ad revenue share RPM for the niche, and flag music licensing impact (using 1 track = 50% revenue share rule).
-9. If the goal is `long-form funnel`, design a bridge element: verbal CTA, pinned comment, or visual teaser that drives viewers to a specific long-form video.
+## Output
 
-## Output Template
+1. **Concept:** the idea in one sentence, standalone or cut from which video, the length with its reason, the goal.
+2. **Related video:** which video to set, where in Studio, and the line that sends viewers to it. Or: "none yet, because".
+3. **Script:**
 
-```markdown
-## YouTube Short: [Working Title]
+| Time | Picture | Words spoken | Text on screen |
+|---|---|---|---|
+| 0:00 to 0:02 | first frame: movement, result or question | first sentence | short, away from edges and buttons |
 
-### Concept Brief
-- **Format**: [Standalone / Repurposed from: "Video Title"]
-- **Length**: [Xs] — Rationale: [why this length]
-- **Goal**: [Growth / Monetisation / Long-Form Funnel]
-- **Hook Strategy**: [1-sentence description of the hook approach]
+4. **Total:** length in seconds, spoken words, and how the end meets the start if it loops.
+5. **Upload texts:** title with its count, description and hashtags as blocks to copy.
+6. **Thumbnail for search and the channel page:** one line, optional; viewers in the feed do not see it.
+7. **Music and rights:** track, source, limit, open points.
+8. **Weak points:** the one or two places where viewers may swipe away, why, and a second version of the first sentence. If the user gave numbers of earlier Shorts, say what to expect against those and why. No percentage without such numbers.
+9. **Pay:** only if the goal is to earn. Which rule applies to this channel, with its date. Income only from the creator's own figures; otherwise "cannot be estimated".
+10. **After publishing:** set the Related video, then look at "Stayed to watch" and at the long video's traffic, against the channel's own Shorts of similar length.
 
-### Script / Outline
+## Check before you deliver
 
-| Timestamp | Visual | Audio / Script | Notes |
-|-----------|--------|----------------|-------|
-| 0:00-0:01 | [HOOK visual — pattern interrupt] | "[Hook line]" | First frame must stop scroll |
-| 0:01-0:03 | [Visual change] | "[Setup]" | Open loop established |
-| 0:03-0:06 | [Visual change] | "[Value point 1]" | |
-| ... | ... | ... | Visual change min every 3s |
-| 0:XX-0:XX | [LOOP SETUP — mirrors opening] | "[Callback/loop line]" | Seamless replay trigger |
-
-**Total visual changes**: [N] (minimum 1 per 3 seconds)
-
-### SEO Metadata
-- **Title**: [4-6 words, 20-40 chars, keyword front-loaded]
-- **Description** (first 125 chars matter):
-  > [Description text]
-- **Hashtags**: #tag1 #tag2 #tag3 [#tag4] [#tag5]
-
-### Performance Prediction
-- **Predicted Viewed vs Swiped Away**: [X%] viewed
-- **Status**: [PASS: above 60% / WARNING: below 60% — fix recommended]
-- **Risk factors**: [list any weaknesses]
-- **Suggested fixes** (if below 60%): [specific changes]
-
-### Monetisation Context
-- **Niche Shorts RPM**: $[X.XX] estimated
-- **Music licensing**: [No music / Original sound / Licensed track — 50% revenue share applies]
-- **Estimated revenue per 1M views**: $[X]
-
-### Long-Form Funnel Bridge
-> *(included only when goal = long-form funnel)*
-- **Target long-form video**: "[Title]"
-- **Bridge method**: [Verbal CTA / Pinned comment / Visual teaser / Cliffhanger]
-- **CTA script**: "[Exact words to say/show]"
-- **Pinned comment text**: "[Comment text with link context]"
-```
-
-## Quality Criteria
-
-- Hook must be completable in 1-3 seconds and create genuine curiosity or pattern interrupt
-- Visual change markers appear at minimum every 3 seconds throughout the script
-- Loop setup in final 1-2 seconds must logically connect back to the opening
-- Title is 4-6 words, 20-40 characters, with primary keyword in first position
-- Description front-loads critical information in first 125 characters
-- Performance prediction is justified with specific reasoning, not arbitrary
-- Monetisation RPM estimate is realistic for the stated niche (cross-reference monetization guide)
-- If music is suggested, the 50% revenue share warning is always included
-- Long-form funnel bridge is only included when goal is `long-form funnel`
-- Total output is actionable: a creator could produce the Short using only this document
+- [ ] The times join without gap or overlap, add up to the stated length, and stay within three minutes.
+- [ ] The words fit the time when read aloud.
+- [ ] The first sentence works for somebody who has never seen the channel.
+- [ ] No web address in the description, and no comment described as a link.
+- [ ] Nothing says that music lowers the creator's share, or that a certain length is best.
+- [ ] Every result or claim comes from the user or is marked to be confirmed.
+- [ ] Listed as not checked: rights to footage and music, claims on the track, how the Short will perform.
