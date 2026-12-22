@@ -79,7 +79,7 @@ Other links that can be clicked in Shorts: mentions, hashtags and Shopping affil
 ## Music
 
 - Music does not lower the creator's own share of Shorts pay; `monetization-guide.md` explains how the pool works.
-- The real risk is length. A Short over one minute with an active copyright claim of any type is blocked worldwide until the claim is resolved. It brings no penalty for the channel, but no views either.
+- The real risk is length. A Short over one minute with an active copyright claim can be blocked worldwide until the claim is resolved. That is no penalty for the channel, but brings no views either. Since September 2026 YouTube's pages disagree on whether new ones are still blocked: [Shorts pay and music](monetization-guide.md#shorts-pay-and-music) has both versions. Staying under one minute, or without the claimed song, is safe either way.
 - Most songs from the Shorts audio library can be used for up to 90 seconds, some only for 60 or 30. Tracks from the YouTube Audio Library in Studio do not get a Content ID claim.
 
 Source for the last two points: [three-minute Shorts](https://support.google.com/youtube/answer/15424877), read 2026-12-22.

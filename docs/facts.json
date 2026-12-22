@@ -552,11 +552,11 @@
     "source": "primary"
   },
   {
-    "claim": "A Short over one minute with an active claim is blocked worldwide, no channel penalty; library songs up to 90 seconds",
+    "claim": "A Short over one minute with an active claim is blocked globally (US English page; other versions disagree, see monetization-guide), no channel penalty; library songs up to 90 seconds",
     "file": "skills/youtube/references/shorts-playbook.md",
     "url": "https://support.google.com/youtube/answer/15424877",
     "read": "2026-12-22",
-    "recheck": "2027-03-22",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -688,11 +688,11 @@
     "source": "primary"
   },
   {
-    "claim": "A Short over one minute with an active claim is blocked globally",
+    "claim": "A Short over one minute with an active claim is blocked globally (US English page)",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15424877",
     "read": "2026-12-22",
-    "recheck": "2027-03-22",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {
@@ -822,6 +822,30 @@
     "read": "2026-12-22",
     "recheck": "2027-06-22",
     "source": "primary"
+  },
+  {
+    "claim": "Other English version reported to say: from 24 September 2026 new claimed Shorts over one minute are not blocked automatically (search index, not opened)",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15424877?hl=en-GB",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "secondary"
+  },
+  {
+    "claim": "Both versions of the claimed Shorts rule found on 7 October 2026",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://deadmod.com/news/youtube-shorts-music-length-content-id/",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "secondary"
+  },
+  {
+    "claim": "YouTube is reported to have removed the 24 September 2026 announcement on claimed Shorts",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://www.markstudios.com/research/youtube-copyright-statistics",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "secondary"
   },
   {
     "claim": "Views count from the first moment of playback in all formats (notes dated 2026-08-27); co-views in views and watch time (2026-11-16); earnings and eligibility unaffected; data delay 48 to 72 hours; reach reports since 2026-01-15",

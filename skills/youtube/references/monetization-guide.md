@@ -79,7 +79,10 @@ Ask for subscribers, the Earn tab numbers, whether they are in YPP and at which 
 Each month YouTube does four things: it adds up the revenue from ads between Shorts, works out the Creator Pool, divides the pool by each creator's share of eligible engaged views in each country, and pays 45% of that allocation.
 
 * **Music shrinks the shared pool, not the creator's own part.** With 1 track, half of the revenue tied to that Short goes to the pool; with 2 tracks, a third. The creator's allocation stays whole: "using music in a Short won't affect a creator's allocation from the Creator Pool or their revenue share rate." Do not advise dropping music to earn more.
-* **The real music risk is a claim.** A Short over one minute with an active copyright claim of any type is blocked worldwide and earns nothing until the claim is resolved ([YouTube Help](https://support.google.com/youtube/answer/15424877), read 2026-12-22).
+* **The real music risk is a claim on a Short over one minute.** YouTube's own pages disagree on what happens:
+  * The US English page says that such a Short "will be blocked globally" and cannot earn until the claim is resolved ([YouTube Help](https://support.google.com/youtube/answer/15424877), read 2026-12-22).
+  * Other English versions ([British page](https://support.google.com/youtube/answer/15424877?hl=en-GB), seen in a search index on 2026-12-22, not opened) are reported to say that since 24 September 2026 new ones are no longer blocked automatically and may stay playable. Secondary sources: one found both texts on [7 October](https://deadmod.com/news/youtube-shorts-music-length-content-id/), another reports that YouTube [took the announcement back](https://www.markstudios.com/research/youtube-copyright-statistics) (both read 2026-12-22).
+  * So check the restriction of that Short in Studio, and plan as if it will be blocked: stay under one minute, or leave the claimed song out.
 * Views before the Shorts module was accepted do not earn. Nor do unedited clips of other people's work or views that break the advertiser-friendly rules.
 
 Source: [Shorts monetisation policies](https://support.google.com/youtube/answer/12504220), read 2026-12-22.

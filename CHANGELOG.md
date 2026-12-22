@@ -15,7 +15,7 @@ The first release with a version you can install as a plugin. Every reference fi
 ### Corrected
 
 * **Partner Program.** The guide now shows the rules before and after 1 February 2027 side by side: 8,000 hours or 20 million Shorts views for new creators, 10 million Shorts views in 90 days to earn from the Shorts pool, and new terms that partners must accept by 31 January 2027.
-* **Music in Shorts** does not lower your own share. It shrinks the shared pool. The real risk is a copyright claim on a Short over one minute, which blocks it.
+* **Music in Shorts** does not lower your own share. It shrinks the shared pool. The real risk is a copyright claim on a Short over one minute, which can block it.
 * **Links in Shorts comments and descriptions cannot be clicked.** The way to a long video is the Related video setting.
 * **Thumbnail tests** are decided by watch time, not by clicks, and take up to three options.
 * **Shopping affiliate** starts with the early tier at 500 subscribers, not at 10,000. Memberships have up to 6 levels.
