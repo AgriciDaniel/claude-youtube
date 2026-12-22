@@ -72,7 +72,8 @@ def missing_key():
         line = ('$env:YOUTUBE_API_KEY = "YOUR_KEY"' if system == "nt"
                 else 'export YOUTUBE_API_KEY="YOUR_KEY"')
         error["next_step"] = (
-            "Create an API key in the Google Cloud console with YouTube Data API v3 enabled. In "
+            "Create an API key in the Google Cloud console with YouTube Data API v3 enabled. Under "
+            "the key's API restrictions, allow only YouTube Data API v3. In "
             f"your own terminal, run {line} and start Claude Code from that terminal. To keep the "
             f"key for later sessions, add the same line to {PROFILE[system]}.")
     return error

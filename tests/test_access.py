@@ -6,11 +6,14 @@ import json
 import os
 import subprocess
 import unittest
+from pathlib import Path
 
 from helpers import CHANNEL_ID, FAKE_KEY, HAS_GOOGLE, NEEDS_GOOGLE, ScriptCase
 from test_token_file import SIGN_IN
 
 AUTH = "utils/youtube_auth.py"
+README = Path(__file__).resolve().parent.parent / "README.md"
+ONLY_THIS_API = "Under the key's API restrictions, allow only YouTube Data API v3."
 NO_KEY = {"YOUTUBE_API_KEY": None}
 
 
@@ -42,6 +45,8 @@ class AccessTest(ScriptCase, unittest.TestCase):
             error = self.assert_failed(self.run_script(AUTH, "--check", "api_key",
                                                        env={"YOUTUBE_API_KEY": value}))
             self.assertNotIn("command", error)
+            self.assertIn(ONLY_THIS_API, error["next_step"])
+        self.assertIn(ONLY_THIS_API, README.read_text(encoding="utf-8"))
 
     @unittest.skipUnless(HAS_GOOGLE, NEEDS_GOOGLE)
     def test_data_scripts_ignore_the_old_file(self):
