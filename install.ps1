@@ -31,7 +31,7 @@ try {
 
     # Copy skill files
     Write-Host "Installing skill files..." -ForegroundColor Yellow
-    Copy-Item -Recurse -Force (Join-Path $TempDir "skills\claude-youtube\*") $SkillDir
+    Copy-Item -Recurse -Force (Join-Path $TempDir "skills\youtube\*") $SkillDir
 } catch {
     Write-Host "Installation failed: $($_.Exception.Message)" -ForegroundColor Red
     throw

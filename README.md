@@ -38,7 +38,7 @@ claude-youtube turns Claude Code into a YouTube growth consultant. Instead of ge
 Built on the [Agent Skills](https://github.com/anthropics/claude-code) open standard with a 3-layer architecture:
 
 ```
-skills/claude-youtube/
+skills/youtube/
   SKILL.md                          # Orchestrator (routing, context-gathering, quality gates)
   sub-skills/                       # 14 sub-skill instruction files
     audit.md, seo.md, script.md, hook.md, thumbnail.md,
@@ -89,14 +89,14 @@ Clone this repo into your Claude Code skills directory:
 
 ```bash
 git clone https://github.com/AgriciDaniel/claude-youtube.git
-cp -r claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
+cp -r claude-youtube/skills/youtube ~/.claude/skills/youtube
 ```
 
 Or symlink for development:
 
 ```bash
 git clone https://github.com/AgriciDaniel/claude-youtube.git ~/claude-youtube
-ln -s ~/claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
+ln -s ~/claude-youtube/skills/youtube ~/.claude/skills/youtube
 ```
 
 ### Optional: YouTube API (for live channel data)

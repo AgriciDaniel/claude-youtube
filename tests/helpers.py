@@ -12,7 +12,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-EXECUTION = Path(__file__).resolve().parent.parent / "skills" / "claude-youtube" / "execution"
+EXECUTION = Path(__file__).resolve().parent.parent / "skills" / "youtube" / "execution"
 FAKE_KEY = "FAKEKEYfakekey0123456789"
 HAS_GOOGLE = all(
     importlib.util.find_spec(name) for name in ("googleapiclient", "google_auth_oauthlib")

@@ -25,7 +25,7 @@ main() {
 
     # Copy skill files
     echo "Installing skill files..."
-    cp -r "${TEMP_DIR}/claude-youtube/skills/claude-youtube/"* "${SKILL_DIR}/"
+    cp -r "${TEMP_DIR}/claude-youtube/skills/youtube/"* "${SKILL_DIR}/"
 
     echo ""
     echo "claude-youtube installed successfully!"

@@ -1,0 +1,16 @@
+{
+  "name": "agricidaniel-youtube",
+  "owner": {
+    "name": "AgriciDaniel"
+  },
+  "metadata": {
+    "description": "The YouTube creator skill by AgriciDaniel"
+  },
+  "plugins": [
+    {
+      "name": "youtube",
+      "source": "./",
+      "description": "Channel audits, scripts, titles, thumbnails, Shorts, analytics and monetization for YouTube creators."
+    }
+  ]
+}
