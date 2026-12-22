@@ -24,12 +24,6 @@ The first release with a version you can install as a plugin. Every reference fi
 * **Fixed limits** for click rate and retention, income tables, growth multipliers and best upload days are gone. YouTube says otherwise or no source could be found.
 * **Missing data** is reported as missing. The competitor study no longer has to invent an audience section, and the audit gives no grade without data.
 
-### Dropped
-
-* `/youtube hook` gives three openings on different ideas instead of five.
-* `/youtube ideate` no longer adds a four week plan; `/youtube calendar` makes one.
-* The Premiere row of the upload form is now part of Visibility.
-
 ### New
 
 * `/youtube script` can write for several characters, or for a narrator with characters, when you ask for it. The idea came from saqwild in #1.
@@ -46,6 +40,12 @@ The first release with a version you can install as a plugin. Every reference fi
 * `count_text.py` also counts tags and finds the signs that YouTube refuses in a title.
 * Saved channel files and transcripts are deleted after 30 days. Other files in that folder are left alone.
 * No script prints any part of a key. Tokens and saved results are readable only by you.
+
+### Dropped
+
+* `/youtube hook` gives three openings on different ideas instead of five.
+* `/youtube ideate` no longer adds a four week plan; `/youtube calendar` makes one.
+* The Premiere row of the upload form is now part of Visibility.
 
 ### Safety and upkeep
 
