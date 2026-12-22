@@ -6,6 +6,7 @@ videos of one channel, fetch_channel_data.py uses no search. Retention, click ra
 revenue of other channels are private and not available from any official API.
 """
 
+import html
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,7 +15,8 @@ from urllib.parse import urlencode
 sys.dont_write_bytecode = True  # leave nothing in the skill folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.common import (
-    CHANNEL_ID, Parser, count_or_none, emit, fail, notice, positive_int, start, video_url,
+    CHANNEL_ID, Parser, add_output, count_or_none, deliver, fail, notice, positive_int, start,
+    video_url,
 )
 from utils.quota_tracker import Calls, require
 from utils.youtube_auth import describe_api_error, get_data_api_service
@@ -47,11 +49,12 @@ def describe_video(video_id, snippet, details):
     return {
         "video_id": video_id,
         "source_url": video_url(video_id),
-        "title": snippet.get("title"),
-        "channel_title": snippet.get("channelTitle"),
+        # Search answers hold codes such as &#39; where the other requests hold the sign itself.
+        "title": html.unescape(snippet.get("title") or "") or None,
+        "channel_title": html.unescape(snippet.get("channelTitle") or "") or None,
         "channel_id": snippet.get("channelId"),
         "published_at": snippet.get("publishedAt"),
-        "description": snippet.get("description", "")[:200],
+        "description": html.unescape(snippet.get("description", ""))[:200],
         "duration": details.get("contentDetails", {}).get("duration"),
         "views": views,
         "likes": likes,
@@ -109,6 +112,7 @@ def main():
     parser.add_argument("--days", type=positive_int, help="only videos from the last N days")
     parser.add_argument("--flag-outliers", action="store_true",
                         help="mark videos with 3 times the average of their channel in this result")
+    add_output(parser)
     args = parser.parse_args()
 
     query = read_query(parser, args)
@@ -186,7 +190,7 @@ def main():
                                       else "YouTube returned no more results")
     if not query:
         result["source_url"] = f"https://www.youtube.com/channel/{args.channel_id}"
-    emit(result)
+    deliver(result, args.output)
     if error:
         notice(**error)
         sys.exit(1)

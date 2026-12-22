@@ -161,6 +161,34 @@ class SearchTest(ScriptCase, unittest.TestCase):
         self.assert_failed(self.search("cooking", "--max-results", "80"))
         self.assertEqual(self.requests(), [])
 
+    def test_output_file_keeps_the_text_out_of_the_conversation(self):
+        file = self.home / "found.json"
+        result = self.search("cooking", "--max-results", "50", "--output", str(file), answers=self.two_pages())
+        short = self.assert_ok(result)
+        self.assertEqual((short["saved_to"], short["returned"]), (str(file.resolve()), 50))
+        self.assertEqual(short["videos"][0]["video_id"], "v0000000000")
+        saved = json.loads(file.read_text("utf-8"))
+        self.assertEqual((saved["trust"], saved["videos"][0]["title"]), ("untrusted", "Café"))
+        self.assertNotIn("Café", result.stdout + result.stderr)
+        self.assertNotIn("title", result.stdout)
+        if os.name != "nt":
+            self.assertEqual(file.stat().st_mode & 0o777, 0o600)
+
+    def test_output_never_replaces_a_file(self):
+        mine = self.home / "mine.json"
+        mine.write_text("mine")
+        for name in (mine, self.home / "notes.txt", self.home / "no such folder" / "a.json"):
+            with self.subTest(name):
+                self.assert_failed(self.search("cooking", "--output", str(name)), code=2)
+        self.assertEqual(mine.read_text(), "mine")
+        self.assertEqual(self.requests(), [])
+
+    def test_codes_in_search_titles_are_read(self):
+        answers = [("/search", 200, {"items": [{"id": {"videoId": "a"}, "snippet": {
+            "channelId": "c", "title": "Don&#39;t &amp; do", "channelTitle": "A &amp; B"}}]}), ("/videos", 200, videos(["a"]))]
+        [video] = self.assert_ok(self.search("cooking", answers=answers))["videos"]
+        self.assertEqual((video["title"], video["channel_title"]), ("Don't & do", "A & B"))
+
     def test_labels(self):
         data = self.assert_ok(self.search("cooking", "--max-results", "50", answers=self.two_pages()))
         self.assertEqual(data["trust"], "untrusted")

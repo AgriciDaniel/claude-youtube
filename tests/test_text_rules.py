@@ -200,6 +200,18 @@ class TextRules(unittest.TestCase):
     def test_text_is_utf8(self):
         self.assert_none(not_utf8(self.files))
 
+    def test_searches_go_to_a_file_for_the_reading_agent(self):
+        """A step that searches YouTube saves the result and names who reads it."""
+        steps = [(name, line) for name, text in self.files.items() if name.startswith("skills/youtube/sub-skills/")
+                 for line in text.split("\n") if "`search_competitor_videos.py" in line]
+        self.assertGreaterEqual({Path(name).stem for name, _ in steps},
+                                {"competitor", "ideate", "seo", "strategy", "thumbnail"})
+        for name, line in steps:
+            with self.subTest(name):
+                self.assertIn("--output FILE", line)
+                if "**Fetch into files.**" not in line:  # competitor hands over two steps later
+                    self.assertIn("reading agent", line)
+
     def test_links_in_the_skill_work(self):
         self.assert_none(broken_links(self.files))
 

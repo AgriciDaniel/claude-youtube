@@ -25,7 +25,7 @@ With a topic only, build the ideas on objects, results or scenes the video must 
 ## Steps
 
 1. Write what the title already says, and the one thing the picture must add.
-2. Look at the competition if you can: pictures from the user, or the titles and addresses from `search_competitor_videos.py`. If you did not see the pictures, say so and do not describe them.
+2. Look at the competition if you can: pictures from the user, or a result of `search_competitor_videos.py`, saved with `--output FILE`: the reading agent (see SKILL.md) reports what the titles promise. If you did not see the pictures, say so and do not describe them.
 3. Make at most three options in total, each a different idea, not a new colour for the same one. For each, note what it assumes about the viewer. "Face or no face" can be one of the differences.
 4. Work out the brief for each. Put the preferred one first, because Studio falls back to the first option when no winner is found.
 5. Write one prompt per option. It stands alone and holds subject, action, place, light, camera distance, background, colours as hex codes, the free area, the exact text in quotation marks or "no text", and the shape: 16:9, or 9:16 for a Short.

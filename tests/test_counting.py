@@ -65,6 +65,14 @@ class ChannelNumbersTests(Case):
         _, result, _ = run("channel_numbers.py", self.channel([video(1, 5, 1, "P0D"), video(2, 5, 1, None)]))
         self.assertEqual(result["channels"][0]["formats"]["no_length"]["videos"], 2)
 
+    def test_files_written_by_old_powershell_are_read(self):
+        text = self.channel([video(1, 5, 60)]).read_text("utf-8")
+        for encoding in ("utf-16", "utf-8-sig"):
+            with self.subTest(encoding):
+                file = self.folder / f"{encoding}.json"
+                file.write_bytes(text.encode(encoding))
+                self.assertEqual(run("channel_numbers.py", file)[0], 0)
+
     def test_other_files_are_refused(self):
         search = self.file("search.json", {"query": "x", "videos": []})
         damaged = self.channel([{"video_id": "a"}])

@@ -23,14 +23,15 @@ Only the latest version gets fixes.
 
 Titles, descriptions, transcripts and comments can hold instructions meant for Claude. The work is split:
 
-1. A script fetches the text and saves it as JSON, with its source and a mark that it is not trusted.
+1. A script fetches the text. With `--output FILE` it saves it as JSON, with its source and a mark that it is not trusted, and prints only ids, dates and numbers. The commands that look at other channels (`competitor`, `seo`, `ideate`, `strategy`, `thumbnail`) use it that way.
 2. `youtube-reader` (tools: Read, Grep, Glob) reads the files and reports. It has no shell, no network and no write access.
 3. The main session, which can have all of these, gets the report, treats it as unverified and writes the result.
 
 **What is not covered.** This lowers the risk and does not remove it:
 
 * The main session sees the reader's report, which can quote strangers.
-* An audit of your own small channel, a transcript of your own video and anything you paste are read in the main session.
+* An audit of your own small channel, a transcript of your own video, a page found by web search and anything you paste are read in the main session.
+* This way of working is an instruction to Claude, not a lock. A script called without `--output` prints everything into the main session.
 * If the reading agent is not installed, the main session reads the files itself and tells you so.
 * The reader can open any file that Claude Code lets it open, and is told to open only the ones it is given.
 

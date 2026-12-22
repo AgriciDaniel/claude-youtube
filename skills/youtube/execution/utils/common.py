@@ -45,6 +45,55 @@ def emit(result):
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
+# What a script prints when the result goes to a file: numbers and ids, no text by strangers.
+PLAIN_FIELDS = ("requested", "returned", "truncated", "truncated_reason", "more_available",
+                "segment_count", "caption_source", "machine_translated", "quota_consumed",
+                "search_calls_used", "fetched_at", "_cached", "note", "notes")
+PLAIN_CHANNEL_FIELDS = ("channel_id", "subscriber_count", "subscribers_hidden", "video_count")
+PLAIN_VIDEO_FIELDS = ("video_id", "channel_id", "published_at", "duration", "views",
+                      "search_position", "vs_channel_avg", "is_outlier")
+
+
+def add_output(parser):
+    parser.add_argument("--output", metavar="FILE", type=new_json_file,
+                        help="write the result to this new .json file and print only numbers and ids; "
+                             "use it for text by other people, so that the reading agent opens it")
+
+
+def new_json_file(text):
+    """Accept only a new .json file in a folder that exists, so nothing is overwritten."""
+    path = Path(text)
+    if path.suffix != ".json":
+        raise argparse.ArgumentTypeError("the file name must end in .json")
+    if not path.parent.is_dir():
+        raise argparse.ArgumentTypeError(f"the folder {path.parent} does not exist")
+    if path.exists() or path.is_symlink():
+        raise argparse.ArgumentTypeError(f"{path} exists already; choose a new name")
+    return path
+
+
+def deliver(result, output):
+    """Print the result, or write it to the file and print what holds no text by strangers."""
+    if not output:
+        emit(result)
+        return
+    try:
+        handle = os.open(output, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        with os.fdopen(handle, "w", encoding="utf-8", errors="backslashreplace") as f:
+            json.dump(result, f, indent=2, ensure_ascii=False)
+    except OSError as e:
+        fail(f"Could not write {output}: {e.strerror}", "Choose another file and run it again.")
+    short = {"saved_to": str(output.resolve())}
+    short.update((key, result[key]) for key in PLAIN_FIELDS if key in result)
+    if "channel" in result:
+        short["channel"] = {key: result["channel"][key] for key in PLAIN_CHANNEL_FIELDS
+                            if key in result["channel"]}
+    if "videos" in result:
+        short["videos"] = [{key: video[key] for key in PLAIN_VIDEO_FIELDS if key in video}
+                           for video in result["videos"]]
+    emit(short)
+
+
 def notice(**fields):
     """Print one line of JSON on stderr, so that stdout holds only the result."""
     print(json.dumps(fields, ensure_ascii=False), file=sys.stderr)
@@ -142,9 +191,13 @@ def save_state(path, data):
 
 
 def load_state(path):
-    """Return a saved JSON object, or None when it is missing or damaged."""
+    """Return a saved JSON object, or None when it is missing or damaged.
+
+    From bytes, json finds out by itself whether it is UTF-8 or UTF-16. Windows PowerShell 5.1
+    writes UTF-16 when the output of a script is sent to a file.
+    """
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_bytes())
     except (OSError, ValueError):
         return None
     return data if isinstance(data, dict) else None

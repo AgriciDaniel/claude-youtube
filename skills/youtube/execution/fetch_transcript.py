@@ -19,8 +19,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # leave nothing in the skill folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.common import (
-    TMP_DIR, Parser, emit, fail, install_steps, load_state, parse_video_id, save_state, start,
-    video_url,
+    TMP_DIR, Parser, add_output, deliver, fail, install_steps, load_state, parse_video_id,
+    save_state, start, video_url,
 )
 
 CACHE_VERSION = 2
@@ -220,6 +220,7 @@ def main():
                         help="which form to print (default: both)")
     parser.add_argument("--no-cache", action="store_true",
                         help=f"fetch again; saved results are otherwise used for {CACHE_DAYS} days")
+    add_output(parser)
     args = parser.parse_with_ids(sys.argv[1:])
 
     video_id = parse_video_id(args.video)
@@ -251,7 +252,7 @@ def main():
 
     if args.format != "both":
         result.pop("segments" if args.format == "text" else "text", None)
-    emit(result)
+    deliver(result, args.output)
 
 
 if __name__ == "__main__":

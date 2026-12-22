@@ -120,7 +120,7 @@ On Windows use the `python.exe` from above. While the consent screen is in Testi
 
 ## Safety
 
-* Text from YouTube is written by strangers. Scripts fetch it, an agent without shell, network or write access reads it, and the skill treats its report as unverified.
+* Text from other channels is written by strangers. Scripts save it to a file, an agent without shell, network or write access reads it, and the skill treats its report as unverified. Your own channel's data and what you paste are read directly.
 * Keys come from the environment and are never printed. Sign-in happens in your own terminal and is stored so that only you can read it.
 * What is not covered is written in [SECURITY.md](SECURITY.md).
 

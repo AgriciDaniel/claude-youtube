@@ -174,6 +174,13 @@ subprocess.run = run
         self.assertEqual(call[0], "--ignore-config")
         self.assertNotEqual((self.bin / "started-in.txt").read_text("utf-8"), str(project))
 
+    def test_output_file(self):
+        file = self.home / "words.json"
+        result = self.fetch(VIDEO, "--output", str(file))
+        self.assertEqual(self.assert_ok(result)["segment_count"], 1)
+        self.assertNotIn("Café", result.stdout)
+        self.assertEqual(json.loads(file.read_text("utf-8"))["text"], "Café 日本")
+
     def test_automatic_and_translated_are_named(self):
         for spoken, translated in (("en-US", False), ("es", True), (None, None)):
             with self.subTest(spoken):

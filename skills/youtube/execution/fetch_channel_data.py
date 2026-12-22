@@ -14,8 +14,8 @@ from urllib.parse import unquote
 sys.dont_write_bytecode = True  # leave nothing in the skill folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from utils.common import (
-    CHANNEL_ID, TMP_DIR, YOUTUBE_HOSTS, Parser, count_or_none, emit, fail, load_state,
-    positive_int, save_state, split_url, start, video_url,
+    CHANNEL_ID, TMP_DIR, YOUTUBE_HOSTS, Parser, add_output, count_or_none, deliver, fail,
+    load_state, positive_int, save_state, split_url, start, video_url,
 )
 from utils.quota_tracker import Calls, pacific_now, require
 from utils.youtube_auth import describe_api_error, get_data_api_service
@@ -158,6 +158,7 @@ def main():
                         help="number of newest videos (default: 10; 2 quota units for every 50)")
     parser.add_argument("--no-cache", action="store_true",
                         help="fetch again, also when there is a saved result from today")
+    add_output(parser)
     args = parser.parse_args()
 
     parsed = parse_channel_input(args.channel)
@@ -170,7 +171,7 @@ def main():
     if not args.no_cache:
         cached = load_cache(cache_path, lookup, args.videos)
         if cached:
-            emit(cached)
+            deliver(cached, args.output)
             return
 
     service, error = get_data_api_service()
@@ -208,7 +209,7 @@ def main():
                           "Check that this is the right channel.")
     fit_request(result, args.videos)
     save_state(cache_path, result)
-    emit(result)
+    deliver(result, args.output)
 
 
 if __name__ == "__main__":
