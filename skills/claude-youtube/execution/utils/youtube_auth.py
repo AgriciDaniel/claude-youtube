@@ -63,8 +63,35 @@ def describe_api_error(exc, error="YouTube API request failed"):
     }
 
 
+def _restrict(path, mode):
+    """Set permissions on an existing path; warn if the system refuses."""
+    try:
+        os.chmod(path, mode)
+    except OSError as e:
+        print(json.dumps({"warning": f"Could not restrict access to {path}: {e.strerror}"}),
+              file=sys.stderr)
+
+
+def _secure_token():
+    """Tighten a token file and folder that an older version left open."""
+    if TOKEN_PATH.exists():
+        _restrict(TMP_DIR, 0o700)
+        _restrict(TOKEN_PATH, 0o600)
+
+
+def _save_token(creds):
+    """Write the OAuth token so that only the current user can read it."""
+    TMP_DIR.mkdir(parents=True, exist_ok=True)
+    _restrict(TMP_DIR, 0o700)
+    fd = os.open(TOKEN_PATH, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(creds.to_json())
+
+
 def get_data_api_service(api_key=None):
     """Build and return YouTube Data API v3 service object."""
+    _secure_token()
+
     try:
         from googleapiclient.discovery import build
     except ImportError:
@@ -112,7 +139,7 @@ def get_oauth_service(scopes=None):
             "https://www.googleapis.com/auth/youtube.readonly",
         ]
 
-    TMP_DIR.mkdir(parents=True, exist_ok=True)
+    _secure_token()
     creds = None
 
     if TOKEN_PATH.exists():
@@ -124,8 +151,7 @@ def get_oauth_service(scopes=None):
     if creds and creds.expired and creds.refresh_token:
         try:
             creds.refresh(Request())
-            with open(TOKEN_PATH, "w") as f:
-                f.write(creds.to_json())
+            _save_token(creds)
         except Exception:
             creds = None
 
@@ -145,8 +171,7 @@ def get_oauth_service(scopes=None):
                 str(CLIENT_SECRETS_PATH), scopes
             )
             creds = flow.run_local_server(port=0)
-            with open(TOKEN_PATH, "w") as f:
-                f.write(creds.to_json())
+            _save_token(creds)
         except Exception as e:
             return None, {"error": f"OAuth flow failed: {e}"}
 
