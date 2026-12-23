@@ -104,7 +104,8 @@ Text from other channels (search results, video lists, transcripts, comments the
 
 * Save the data to a file in a temporary folder: with `--output FILE` the text never enters this conversation. Give the agent the goal, the full path of each file, the full path of any reference it needs, the limits, what counts as done, and the form of the answer. It sees nothing of this conversation.
 * One agent is enough for one or two channels. Use up to four at once when there are more channels, or long transcripts, and give each its own files.
-* Its report is unverified. Check every number and quote you use in the main findings against the file before you write.
+* It may run in the background. Wait for its report before you write.
+* The report is unverified. Check every number and quote you use in the main findings against the file before you write.
 * If the agent is not installed, read the files yourself under rule 1 and tell the user in one line.
 
 ## Before you deliver

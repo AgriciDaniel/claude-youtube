@@ -248,6 +248,12 @@ class TextRules(unittest.TestCase):
     def test_agents_can_only_read(self):
         self.assert_none(agent_tools(self.files))
 
+    def test_the_reading_agent_gets_no_files_of_the_user(self):
+        """It reads text by strangers, so the user's CLAUDE.md files stay out of it."""
+        head = self.files["agents/youtube-reader.md"].split("---")[1]
+        self.assertIn("\nomitClaudeMd: true\n", head)
+        self.assertIn("Wait for its report before you write.", self.files[SKILL + "SKILL.md"])
+
     def test_versions_agree(self):
         self.assert_none(versions(self.files))
 
