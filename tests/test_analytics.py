@@ -103,6 +103,15 @@ InstalledAppFlow.from_client_secrets_file = None
         data = self.assert_ok(self.fetch(VIDEO, "--start", (newest - timedelta(days=9)).isoformat()))
         self.assertEqual((data["date_range"]["end"], data["date_range"]["days"]), (newest.isoformat(), 10))
 
+    def test_the_newest_day_is_not_called_complete(self):
+        """Google needs 48 to 72 hours, so the day three days ago can still be missing."""
+        note = self.assert_ok(self.fetch(VIDEO))["notes"][0]
+        self.assertIn("The last day can still be missing", note)
+        self.assertIn("--daily", note)
+        error = self.assert_failed(self.fetch(VIDEO, "--end", date.today().isoformat()), code=2)["error"]
+        self.assertNotIn("complete", error)
+        self.assertIn("may have", error)
+
     def test_refused_periods(self):
         soon = date.today().isoformat()
         for args, reason in ((["--start", "2026-09-28", "--end", "2026-09-01"], "after"), (["--end", soon], "last day"),

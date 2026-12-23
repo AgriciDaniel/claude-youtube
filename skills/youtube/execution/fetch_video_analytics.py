@@ -38,7 +38,9 @@ DELAY_DAYS = 3
 MAX_VIDEOS = 200
 
 NOTES = [
-    f"The range ends {DELAY_DAYS} days ago at the latest, because YouTube needs 48 to 72 hours to process the data.",
+    f"The range ends {DELAY_DAYS} days ago at the latest, because YouTube needs 48 to 72 hours to process the data. "
+    "The last day can still be missing then, and the numbers cover one day less than date_range says. "
+    "The rows of --daily show it.",
     "Thumbnail impressions and click rate are not available here. Ask the user for them from "
     "YouTube Studio.",
     "Compare periods with engagedViews. What counts in views changed between 2026-08-24 and 2026-08-27, and on 2026-11-16.",
@@ -100,7 +102,7 @@ def parse_range(parser, args):
     newest = pacific_now()[0].date() - timedelta(days=DELAY_DAYS)
     end = args.end or newest
     if end > newest:
-        parser.error(f"the last day with complete data is {newest}, so --end cannot be later")
+        parser.error(f"the last day that may have numbers is {newest}, so --end cannot be later")
     if args.start and args.days:
         parser.error("give --start or --days, not both")
     try:

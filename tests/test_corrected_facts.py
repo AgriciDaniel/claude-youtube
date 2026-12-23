@@ -83,6 +83,14 @@ class CorrectedFacts(unittest.TestCase):
                    ["--start", "--end", "--channel"])
         self.check("sub-skills/audit.md", ["It covers only the videos you name"], ["--channel"])
 
+    def test_the_newest_day_may_be_missing(self):
+        line = "only includes data up until the last day for which all requested metrics are fully processed"
+        self.check("references/analytics-guide.md", there=[line, "analytics/data_model), read 2026-12-23"])
+        self.check("sub-skills/analyze.md", there=["end both periods one day earlier"])
+        held = {entry["file"].rsplit("/", 1)[1] for entry in facts() if line in entry["claim"]
+                and entry["url"].endswith("/analytics/data_model") and entry["read"] >= "2026-12-23"}
+        self.assertEqual(held, {"fetch_video_analytics.py", "analytics-guide.md"})
+
     def test_tags_that_are_dropped(self):
         self.check("references/seo-playbook.md", there=["\"silently dropped\""])
         self.check("sub-skills/metadata.md", there=["`times_to_check_by_hand`", "`dropped_by_youtube`"])
