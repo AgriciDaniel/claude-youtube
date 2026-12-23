@@ -43,14 +43,15 @@ class CommandLineTest(ScriptCase, unittest.TestCase):
 
     def test_install_commands_load_nothing_from_the_current_folder(self):
         # Also when a person runs a script without -I.
-        for code in ("", "sys.prefix = sys.base_prefix = 'x'"):
-            result = subprocess.run(
-                [sys.executable, "-c", f"import sys; {code or 'pass'}; sys.path.insert(0, {str(EXECUTION)!r}); "
-                 "from utils.common import install_steps; print(install_steps())"],
-                capture_output=True, encoding="utf-8", timeout=60)
-            self.assertIn("-m", result.stdout, result.stderr)
-            self.assertEqual(result.stdout.count(" -m "), result.stdout.count(" -I -m ")
-                             + result.stdout.count('"-I" "-m"'))
+        for prefix, commands in (("sys.base_prefix", 2), ("'x'", 1)):  # outside and inside a venv
+            for system in ("posix", "nt"):  # PowerShell gets every part in quotes
+                with self.subTest(commands=commands, system=system):
+                    result = subprocess.run(
+                        [sys.executable, "-c", f"import os, sys; sys.path.insert(0, {str(EXECUTION)!r}); "
+                         f"from utils import common; sys.prefix = {prefix}; os.name = {system!r}; "
+                         "print(common.install_steps())"], capture_output=True, encoding="utf-8", timeout=60)
+                    before_m = re.findall(r"""(\S+) "?-m"? """, result.stdout)
+                    self.assertEqual([part.strip('"') for part in before_m], ["-I"] * commands, result.stderr)
 
     def test_wrong_option(self):
         for name in SCRIPTS:

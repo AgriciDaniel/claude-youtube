@@ -30,7 +30,7 @@ InstalledAppFlow.from_client_secrets_file = None
         (self.claude / "youtube_client_secrets.json").write_text("{}")
         error = self.assert_failed(self.fetch(VIDEO, setup=no_browser))
         self.assertIn("Not signed in", error["error"])
-        self.assertRegex(error["next_step"], r"youtube_auth\.py'? --login$")
+        self.assertRegex(error["next_step"], r"""youtube_auth\.py['"]? "?--login"?$""")
         self.assertEqual(self.requests(), [])
 
     def test_one_failed_report(self):
