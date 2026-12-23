@@ -13,6 +13,40 @@ VIDEO = "abcdefghijk"
 CHANNEL = ("/channels", 200, {"items": [{"id": CHANNEL_ID}]})
 ROWS = {"columnHeaders": [{"name": "video"}, {"name": "views"}], "rows": [[VIDEO, 5]]}
 
+# Answers as Google does: a report ends at the last day for which all metrics of that query are ready.
+# https://developers.google.com/youtube/analytics/reference/reports/query (endDate, read 2026-12-23)
+# Ten views a day. "late" holds the metrics that are ready a day later, "ready_after" the number of
+# reports after which they are ready too, "fewer" the traffic sources' missing views.
+GOOGLE = SIGNED_IN + """
+import datetime, json
+from urllib.parse import parse_qs, urlsplit
+plain, sent = httplib2.Http.request, []
+def google(self, uri, *args, **kwargs):
+    if "/reports" not in uri:
+        return plain(self, uri, *args, **kwargs)
+    ask = {key: value[0] for key, value in parse_qs(urlsplit(uri).query).items()}
+    names, group = ask["metrics"].split(","), ask.get("dimensions")
+    first, last = (datetime.date.fromisoformat(ask[key]) for key in ("startDate", "endDate"))
+    if set(names) & set(LATE) and len(sent) < READY_AFTER:
+        last -= datetime.timedelta(days=1)
+    sent.append(uri)
+    days = [(first + datetime.timedelta(days=n)).isoformat() for n in range((last - first).days + 1)]
+    numbers = lambda views: [views if name == "views" else 1 for name in names]
+    if group == "day":
+        rows = [[day, *numbers(10)] for day in days]
+    else:
+        less = FEWER if group == "insightTrafficSourceType" else 0
+        rows = [[*(["abcdefghijk"] if group else []), *numbers(10 * len(days) - less)]]
+    heads = [{"name": name} for name in ([group] if group else []) + names]
+    body = {"columnHeaders": heads, "rows": rows}
+    return httplib2.Response({"status": "200", "content-type": "application/json"}), json.dumps(body).encode()
+httplib2.Http.request = google
+"""
+
+
+def google(late=(), ready_after=99, fewer=0):
+    return f"LATE, READY_AFTER, FEWER = {list(late)!r}, {ready_after}, {fewer}\n" + GOOGLE
+
 
 @unittest.skipUnless(HAS_GOOGLE, NEEDS_GOOGLE)
 class AnalyticsTest(ScriptCase, unittest.TestCase):
@@ -106,11 +140,60 @@ InstalledAppFlow.from_client_secrets_file = None
     def test_the_newest_day_is_not_called_complete(self):
         """Google needs 48 to 72 hours, so the day three days ago can still be missing."""
         note = self.assert_ok(self.fetch(VIDEO))["notes"][0]
-        self.assertIn("The last day can still be missing", note)
-        self.assertIn("--daily", note)
+        self.assertIn("can still be missing", note)
+        self.assertIn("last_day", note)
         error = self.assert_failed(self.fetch(VIDEO, "--end", date.today().isoformat()), code=2)["error"]
         self.assertNotIn("complete", error)
         self.assertIn("may have", error)
+
+    def last_day(self, *args, **stand_in):
+        data = self.assert_ok(self.fetch(*args, setup=google(**stand_in)))
+        rows = {name: report["rows"] for name, report in data["metrics"].items()}
+        return data["last_day"], rows, data["date_range"]["end"]
+
+    def test_a_day_that_one_report_lacks_is_never_confirmed(self):
+        """Shares, comments and three more are asked for only by the standard report."""
+        for target in (VIDEO, "--channel"):
+            for late in ("shares", "averageViewPercentage", "views"):
+                with self.subTest(target=target, late=late):
+                    data = self.assert_ok(self.fetch(target, "--daily", "--traffic-sources", setup=google(late=[late])))
+                    days = [row["day"] for row in data["metrics"]["daily"]["rows"]]
+                    self.assertEqual(data["metrics"]["standard"]["rows"][0]["views"], 270)  # 27 of 28 days
+                    self.assertNotIn(data["date_range"]["end"], days, "the daily report hides the gap of the standard one")
+                    self.assertIs(data["last_day"]["confirmed"], False)
+                    self.assertIn("no row", data["last_day"]["reason"])
+
+    def test_a_metric_of_the_users_choice_counts_too(self):
+        found, _, _ = self.last_day(VIDEO, "--daily", "--metrics", "views,cardClicks", late=["cardClicks"])
+        self.assertIs(found["confirmed"], False)
+
+    def test_the_last_day_is_confirmed_when_all_reports_have_it(self):
+        for args in ((VIDEO, "--daily", "--traffic-sources"), ("--channel", "--daily", "--traffic-sources"), (VIDEO, "--daily")):
+            with self.subTest(args):
+                found, rows, end = self.last_day(*args)
+                self.assertEqual((found["date"], found["confirmed"]), (end, True))
+                self.assertEqual({sum(row["views"] for row in report) for report in rows.values()}, {280})
+
+    def test_the_last_day_is_not_confirmed_by_another_query_alone(self):
+        """The day arrives between two requests, or a report holds fewer views: the daily row proves nothing."""
+        for stand_in, name in (({"late": ["shares"], "ready_after": 1}, "standard"), ({"fewer": 10}, "traffic_sources")):
+            with self.subTest(name):
+                found, rows, end = self.last_day(VIDEO, "--daily", "--traffic-sources", **stand_in)
+                self.assertEqual(rows["daily"][-1]["day"], end)
+                self.assertIs(found["confirmed"], False)
+                self.assertIn(name, found["reason"])
+
+    def test_the_last_day_is_not_confirmed_without_a_check(self):
+        found, _, _ = self.last_day(VIDEO, "--traffic-sources")
+        self.assertIs(found["confirmed"], False)
+        self.assertIn("--daily", found["reason"])
+        found, _, _ = self.last_day(VIDEO, "--daily", "--metrics", "subscribersGained")
+        self.assertIs(found["confirmed"], False)
+        self.assertIn("views", found["reason"])
+        failed = [CHANNEL, ("dimensions=day", 400, api_error(400, "badRequest")), ("/reports", 200, ROWS)]
+        data = json.loads(self.fetch(VIDEO, "--daily", answers=failed).stdout)
+        self.assertIs(data["last_day"]["confirmed"], False)
+        self.assertIn("failed", data["last_day"]["reason"])
 
     def test_refused_periods(self):
         soon = date.today().isoformat()

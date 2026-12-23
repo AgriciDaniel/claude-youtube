@@ -72,6 +72,14 @@
     "source": "primary"
   },
   {
+    "claim": "endDate: \"The API response contains data up until the last day for which all metrics in the query are available at the time of the query.\"",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/reference/reports/query",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
     "claim": "While the OAuth consent screen is in Testing, a sign-in lasts 7 days",
     "file": "skills/youtube/execution/utils/youtube_auth.py",
     "url": "https://developers.google.com/identity/protocols/oauth2",
@@ -1075,6 +1083,14 @@
     "claim": "Data delay: the report \"only includes data up until the last day for which all requested metrics are fully processed\"",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/analytics/data_model",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "endDate: the response ends at the last day for which all metrics in the query are available, \"even if data for some of the requested metrics is available\" for a later day",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/reference/reports/query",
     "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"

@@ -7,6 +7,7 @@ other channels are not available through any official API.
 Sources, read 2026-12-23: https://developers.google.com/youtube/analytics/channel_reports
 and https://developers.google.com/youtube/analytics/data_model
 and https://developers.google.com/youtube/analytics/revision_history
+and https://developers.google.com/youtube/analytics/reference/reports/query
 """
 
 import argparse
@@ -39,8 +40,8 @@ MAX_VIDEOS = 200
 
 NOTES = [
     f"The range ends {DELAY_DAYS} days ago at the latest, because YouTube needs 48 to 72 hours to process the data. "
-    "The last day can still be missing then, and the numbers cover one day less than date_range says. "
-    "The rows of --daily show it.",
+    "One or more of the newest days can still be missing then, and each report ends by its own metrics. "
+    "See last_day.",
     "Thumbnail impressions and click rate are not available here. Ask the user for them from "
     "YouTube Studio.",
     "Compare periods with engagedViews. What counts in views changed between 2026-08-24 and 2026-08-27, and on 2026-11-16.",
@@ -114,6 +115,33 @@ def parse_range(parser, args):
     return {"start": begin.isoformat(), "end": end.isoformat(), "days": (end - begin).days + 1}
 
 
+def check_last_day(reports, end):
+    """Say whether every report holds the last day of the range, and why.
+
+    YouTube ends each report at the last day for which all metrics of that query are ready. So a row in
+    the daily report is not enough: it asks for every metric of the others, and the views must add up."""
+    def answer(reason, confirmed=False):
+        return {"date": end, "confirmed": confirmed, "reason": reason}
+
+    if "daily" not in reports:
+        return answer("Not checked. Run it again with --daily.")
+    failed = [name for name, report in reports.items() if not report["ok"]]
+    if failed:
+        return answer(f"Not checked, because a report failed: {', '.join(failed)}.")
+    daily = reports["daily"]["rows"]
+    if end not in [row.get("day") for row in daily]:
+        return answer("The daily report has no row for this day. YouTube has not processed all metrics yet, "
+                      "or it lists no numbers for the day. This does not mean zero.")
+    for name, report in reports.items():
+        if any("views" not in row for row in report["rows"]):
+            return answer(f"The report {name} has no views to compare with the daily report.")
+        if sum(row["views"] for row in report["rows"]) != sum(row["views"] for row in daily):
+            return answer(f"The views in the report {name} do not add up to those of the daily report, "
+                          "so a day may be missing there.")
+    return answer("The daily report asks for every metric of the other reports and has this day, "
+                  "and the views of all reports add up to the same number.", confirmed=True)
+
+
 def main():
     start()
     parser = Parser("Fetch private numbers for videos on your own channel, or for the whole channel.")
@@ -128,7 +156,7 @@ def main():
     parser.add_argument("--traffic-sources", action="store_true",
                         help="add views by traffic source, all together")
     parser.add_argument("--daily", action="store_true",
-                        help="add numbers per day, all together")
+                        help="add numbers per day, all together, and check the last day")
     args = parser.parse_with_ids(sys.argv[1:])
 
     video_ids = list(dict.fromkeys(parse_video_id(raw) for raw in args.video_ids))
@@ -169,7 +197,9 @@ def main():
         reports["traffic_sources"] = query(service, channel_id, video_ids, dates,
                                            TRAFFIC_METRICS, "insightTrafficSourceType")
     if args.daily:
-        reports["daily"] = query(service, channel_id, video_ids, dates, DAILY_METRICS, "day",
+        # With every metric of the other reports, or it could show a day that they do not have.
+        every_metric = list(dict.fromkeys(DAILY_METRICS + TRAFFIC_METRICS + metrics))
+        reports["daily"] = query(service, channel_id, video_ids, dates, every_metric, "day",
                                  sort="day")
 
     failed = [name for name, report in reports.items() if not report["ok"]]
@@ -178,6 +208,7 @@ def main():
         "scope": "whole channel" if args.channel else "these videos",
         "video_ids": video_ids,
         "date_range": dates,
+        "last_day": check_last_day(reports, dates["end"]),
         "metrics": reports,
         "failed_reports": failed,
         "notes": NOTES,

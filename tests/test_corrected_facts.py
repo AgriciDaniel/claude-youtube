@@ -91,8 +91,7 @@ class CorrectedFacts(unittest.TestCase):
 
     def test_the_newest_day_may_be_missing(self):
         line = "only includes data up until the last day for which all requested metrics are fully processed"
-        self.check("references/analytics-guide.md", there=[line, "analytics/data_model), read 2026-12-23"])
-        self.check("sub-skills/analyze.md", there=["end both periods one day earlier"])
+        self.check("references/analytics-guide.md", there=[line, "analytics/reference/reports/query), read", "each query by its own metrics"])
         held = {entry["file"].rsplit("/", 1)[1] for entry in facts() if line in entry["claim"]
                 and entry["url"].endswith("/analytics/data_model") and entry["read"] >= "2026-12-23"}
         self.assertEqual(held, {"fetch_video_analytics.py", "analytics-guide.md"})
