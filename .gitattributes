@@ -1,0 +1,2 @@
+# The same bytes on every system. Without this, Git on Windows writes CRLF, and bash cannot read the scripts.
+* text=auto eol=lf

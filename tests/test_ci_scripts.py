@@ -257,6 +257,20 @@ class LineEndTests(TempFolder, unittest.TestCase):
         with mock.patch.object(rules, "REPO", self.root):
             self.assertEqual(rules.repo_files(), {"windows.md": text, "other.md": text})
 
+    def test_a_windows_checkout_has_the_same_bytes(self):
+        """With CRLF, bash cannot read the shell scripts, and an installed file is not the released one."""
+        files = {name: text.encode("utf-8", "surrogateescape") for name, text in rules.repo_files().items()}
+        self.git("init", "--quiet")
+        for name, data in files.items():
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_bytes(data)
+        self.git("add", "--all", "--force")
+        self.git("commit", "--quiet", "-m", "x")
+        for name in files:
+            (self.root / name).unlink()
+        self.git("-c", "core.autocrlf=true", "checkout", "--quiet", "--", ".")
+        self.assertEqual([name for name, data in files.items() if (self.root / name).read_bytes() != data], [])
+
 
 class NewSurfaceTests(TempFolder, unittest.TestCase):
     def setUp(self):
