@@ -83,6 +83,10 @@ class CorrectedFacts(unittest.TestCase):
                    ["--start", "--end", "--channel"])
         self.check("sub-skills/audit.md", ["It covers only the videos you name"], ["--channel"])
 
+    def test_tags_that_are_dropped(self):
+        self.check("references/seo-playbook.md", there=["\"silently dropped\""])
+        self.check("sub-skills/metadata.md", there=["`times_to_check_by_hand`", "`dropped_by_youtube`"])
+
     def test_one_rule_for_the_age_of_facts(self):
         """The skill opens a link again after some months. The weekly check must ask for it by then."""
         skill = (SKILL / "SKILL.md").read_text("utf-8")

@@ -32,12 +32,12 @@ The first release with a version you can install as a plugin. Every reference fi
 
 * Transcripts use the creator's own subtitles first, understand short time stamps and drop the repeated lines of automatic captions. Reported by [mlubbad](https://github.com/mlubbad) in #6.
 * The analytics script asked for two numbers that YouTube does not offer there and failed. It now asks for engaged views and average percentage viewed, ends three days back because of YouTube's delay, and says which report failed. `--start` and `--end` choose a period, and `--channel` gives the totals of the whole channel.
-* The quota counter follows Google's three daily limits and Pacific Time.
+* The quota counter follows Google's three daily limits and Pacific Time. A project with a larger quota can set its own limits.
 * Channel and search results say how many videos were asked for and how many came back.
 * New: `channel_numbers.py` for a channel's own median and outliers, `count_text.py` for titles, descriptions, chapters and posts.
 * Signing in is a separate step in your own terminal: `youtube_auth.py --login`.
 * `--output FILE` saves a result to a new file and prints only ids, dates and numbers, so that titles by strangers stay out of the conversation.
-* `count_text.py` also counts tags and finds the signs that YouTube refuses in a title.
+* `count_text.py` also counts tags, names those that YouTube drops, finds the signs that YouTube refuses in a title, and lists times that may or may not be chapters.
 * Saved channel files and transcripts older than 30 days are deleted when a new one is saved. Other files in that folder are left alone.
 * No script prints any part of a key. Tokens and saved results are readable only by you.
 

@@ -464,10 +464,10 @@
     "source": "primary"
   },
   {
-    "claim": "Tags together up to 500 characters, gaps and quotes counted; titles and descriptions cannot hold < or >",
+    "claim": "Tags together up to 500 characters, gaps and quotes counted; tags over 100 characters, single Latin characters and duplicates are \"silently dropped\"; titles and descriptions cannot hold < or >",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://developers.google.com/youtube/v3/docs/videos",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },

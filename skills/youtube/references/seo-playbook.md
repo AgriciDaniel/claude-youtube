@@ -82,7 +82,7 @@ Our style choice for long videos and Shorts: three to five that fit the video ex
 
 Tags play a minimal role. YouTube recommends them for words that are often misspelled ([tags](https://support.google.com/youtube/answer/146402), read 2026-12-22). Add a few: common misspellings, other names of the topic, the channel name. Do not spend research time on them.
 
-All tags of a video together may have 500 characters. Each gap between two tags counts one, and a tag with a space in it counts two more. A title or a description with `<` or `>` in it is refused ([videos resource](https://developers.google.com/youtube/v3/docs/videos), read 2026-12-22). `count_text.py` checks both.
+All tags of a video together may have 500 characters. Each gap between two tags counts one, and a tag with a space in it counts two more. Tags longer than 100 characters, tags of a single Latin character and duplicates are "silently dropped", without an error. A title or a description with `<` or `>` in it is refused ([videos resource](https://developers.google.com/youtube/v3/docs/videos), read 2026-12-23). `count_text.py` checks all of this.
 
 ## Captions
 

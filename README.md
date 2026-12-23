@@ -96,7 +96,7 @@ py -I -m venv "$HOME\.claude\youtube-venv"
 
 All versions are pinned with hashes. Intel Macs get an older `cryptography` (48.0.1), the last one with a ready-made file for them, so later fixes to it do not reach them. Transcripts also need a JavaScript runtime for YouTube, by default [Deno](https://deno.com).
 
-**Public data.** Create an API key in the [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com) with YouTube Data API v3 enabled. Under the key's API restrictions, allow only YouTube Data API v3. In your terminal run `export YOUTUBE_API_KEY="your key"` (PowerShell: `$env:YOUTUBE_API_KEY = "your key"`), and start Claude Code from it. Never paste a key into the chat.
+**Public data.** Create an API key in the [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com) with YouTube Data API v3 enabled. Under the key's API restrictions, allow only YouTube Data API v3. In your terminal run `export YOUTUBE_API_KEY="your key"` (PowerShell: `$env:YOUTUBE_API_KEY = "your key"`), and start Claude Code from it. Never paste a key into the chat. If Google gave your project a larger daily quota, set `YOUTUBE_QUOTA_SEARCH` (searches) or `YOUTUBE_QUOTA_UNITS` (all else), or the scripts stop at the default of 100 and 10,000.
 
 **Your own private numbers.** Enable the YouTube Analytics API too, create an OAuth client of type Desktop app, and save its file as `~/.claude/youtube_client_secrets.json`. Then sign in once, in your own terminal:
 
