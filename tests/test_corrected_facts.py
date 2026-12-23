@@ -39,6 +39,15 @@ class CorrectedFacts(unittest.TestCase):
         self.assertEqual(set(quotes), {HELP + "15424877", HELP + "15424877?hl=en-GB"})
         self.assertEqual({(entry["source"], entry["read"] >= "2026-12-23") for entry in quotes.values()}, {("primary", True)})
 
+    def test_pay_rules(self):
+        self.check("sub-skills/monetize.md", ["compare the pace: the threshold divided by 12"],
+                   ["Shorts views count over 90 days, so divide that threshold by 3"])
+        self.check("references/monetization-guide.md",
+                   ["Share not stated on the pages read", "not opened", "Channels set as made for kids are excluded"],
+                   ["For Shorts, 45% of the part allocated to creators", "or ones with a copyright claim",
+                    "have a verified AdSense account", "have music claims", "on Jewels and all Supers together",
+                    "labels set after a manual review", "\"may offer bonuses\"", "no active Community Guidelines strikes"])
+
 
 if __name__ == "__main__":
     unittest.main()

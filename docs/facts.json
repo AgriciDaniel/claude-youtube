@@ -736,15 +736,15 @@
     "source": "primary"
   },
   {
-    "claim": "Super Chat purchase limit in general $500 a day and $2,000 a week",
+    "claim": "Purchase limit in general $500 a day and $2,000 a week, combined on Jewels, Super Chat, Super Stickers and Super Thanks",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/9178363",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
   {
-    "claim": "Super Thanks on videos and Shorts; Shopping from 500 subscribers with early tier activity",
+    "claim": "Shopping from 500 subscribers with early tier activity",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/72857",
     "read": "2026-12-22",
@@ -848,10 +848,10 @@
     "source": "primary"
   },
   {
-    "claim": "Gifts need the Virtual Items module (search index, not opened)",
+    "claim": "Gifts need the Virtual Items module, accepted in Studio, Earn, Supers & gifts; the page has its own list of countries",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15534883",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -869,6 +869,62 @@
     "url": "https://support.google.com/youtube/answer/6013276",
     "read": "2026-12-23",
     "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Super Thanks is not available for made for kids videos, or \"Long-form videos or Shorts with copyright claims\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/10879035",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Memberships: not for channels made for kids or with a significant number of ineligible videos; \"videos with music claims are considered ineligible\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/7636690",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Virtual Items: \"at least 18 years old and have a verified AdSense account\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15427201",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "AI labels cannot be adjusted for \"content made with YouTube's AI tools, content containing C2PA metadata, or content labeled after manual review\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/14328491",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Shorts: YouTube pays 45% of the net Premium revenue allocated to monetizing creators for Shorts; no start date given",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12504220",
+    "read": "2026-12-23",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "New Shorts incentive programs \"may offer bonuses\" for Shopping, brand deals and trends; direct notice to eligible creators",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12843009",
+    "read": "2026-12-23",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Shopping overview asks for no active Community Guidelines strikes",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12257682",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
     "source": "primary"
   },
   {

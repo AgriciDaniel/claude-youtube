@@ -31,7 +31,7 @@ Ask for all of it in one message. With only a subscriber count, still give the r
    - Take off the hours that leave the window. If the user does not know them, say that the result is too high by that amount.
    - Shorts views count for 90 days only, so by a later date most of today's total is gone. Use the daily pace times 90.
    - If the old threshold falls before 1 February: apply that day, with the open case the guide names. If not, plan for the new one.
-   - For the new one, compare the pace: the threshold divided by 12 is the monthly gain that holds it. A channel below that pace does not get there by waiting. Say so, and give the gap.
+   - For the new one, compare the pace: watch hours count over a year, so the threshold divided by 12 is the monthly gain that holds it; Shorts views count over 90 days, so divide that threshold by 3 (20M needs about 6.7M a month). A channel below that pace does not get there by waiting. Say so, and give the gap.
    - The early tier needs its own check, with uploads and country. It does not change on that date.
 4. **Look for what blocks income** before any plan for it: originality, reused footage, AI personas, claims, made for kids.
 5. **Date every stream.** For each one: open now, open after a named step, or open at a tier, with the low and the high date from step 3. If a date cannot be worked out, name the condition instead.
