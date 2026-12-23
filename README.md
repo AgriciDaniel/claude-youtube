@@ -72,6 +72,10 @@ Help me plan and script my next video about meal prep.
 
 Without any of the optional parts the skill works from what you tell it, and says what it could not check.
 
+**Tested on** Linux (Ubuntu), macOS and Windows, with Python 3.11 and 3.14, by the automatic tests on GitHub. They use made-up answers from YouTube. A real API key and a real Google sign-in have not been tried with this version.
+
+**Hosts.** The scripts talk to `youtube.googleapis.com` and `youtubeanalytics.googleapis.com` for data, `accounts.google.com` and `oauth2.googleapis.com` for the sign-in, and `www.youtube.com` for transcripts.
+
 ### Data scripts
 
 They use free Google quota and only read. Their packages go into a private environment, where the skill finds them. `<skill folder>` is `~/.claude/skills/youtube` after `install.sh`. With the plugin, ask Claude to set up the YouTube scripts: it shows you these commands with the right folder.

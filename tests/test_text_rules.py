@@ -257,6 +257,17 @@ class TextRules(unittest.TestCase):
     def test_versions_agree(self):
         self.assert_none(versions(self.files))
 
+    def test_the_readme_names_the_tested_systems_and_the_hosts(self):
+        readme, workflow = self.files["README.md"], self.files[".github/workflows/ci.yml"]
+        systems = re.search(r"^ +os: \[(.*)\]", workflow, re.M)[1].split(", ")
+        names = {"ubuntu-latest": "Linux", "macos-latest": "macOS", "windows-latest": "Windows"}
+        tested = re.search(r"^\*\*Tested on\*\* .*", readme, re.M)
+        self.assertTrue(tested, "README.md has no line on the tested systems")
+        for name in [names[system] for system in systems] + re.findall(r'"(3\.\d+)"', re.search(r"python: \[.*\]", workflow)[0]):
+            self.assertIn(name, tested[0])
+        for host in json.loads(self.files[".claude-plugin/plugin.json"])["network"]["hosts"]:
+            self.assertIn(f"`{host}`", readme)
+
     def test_references_stay_short(self):
         self.assert_none(long_references(self.files))
 
