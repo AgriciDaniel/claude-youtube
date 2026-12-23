@@ -96,6 +96,12 @@ class CorrectedFacts(unittest.TestCase):
                 and entry["url"].endswith("/analytics/data_model") and entry["read"] >= "2026-12-23"}
         self.assertEqual(held, {"fetch_video_analytics.py", "analytics-guide.md"})
 
+    def test_moved_periods_are_checked_again_and_named(self):
+        self.check("sub-skills/analyze.md", ["If its row is missing in the daily report"],
+                   ["`last_day`", "move the first and the last day of both periods one day earlier", "Do this only once",
+                    "repeat step 1 with the new dates", "the dates asked for, the dates used and the reason",
+                    "compared with both periods as they were used"])
+
     def test_tags_that_are_dropped(self):
         self.check("references/seo-playbook.md", there=["\"silently dropped\""])
         self.check("sub-skills/metadata.md", there=["`times_to_check_by_hand`", "`dropped_by_youtube`"])

@@ -26,7 +26,9 @@ If the user is signed in, use the script and ask only for what it lacks. If ther
 
 1. **Check the dates first.** Do the two periods lie on different sides of 24 to 27 August or 16 November 2026, or does one contain such a day? YouTube names both 24 and 27 August, so a period that begins or ends on one of these four days is not clean. Write the answer down, by date, before any other reading. If the dates are unknown, ask; if nobody answers, treat every view comparison as unsafe.
 2. **Get the numbers.**
-   - Signed in: `fetch_channel_data.py` gives the video IDs, then `fetch_video_analytics.py` with those IDs, `--daily --traffic-sources`. Run it once for each period, with `--start` and `--end` (YYYY-MM-DD). The last day can be three days ago at the latest, and YouTube may not have it yet. If its row is missing in the daily report, end both periods one day earlier and run them again.
+   - Signed in: `fetch_channel_data.py` gives the video IDs, then `fetch_video_analytics.py` with those IDs, `--daily --traffic-sources`. Run it once for each period, with `--start` and `--end` (YYYY-MM-DD). The last day can be three days ago at the latest, and YouTube may not have it yet.
+   - Read `last_day` in each result. If `confirmed` is false for a period that ends on that latest day, move the first and the last day of both periods one day earlier and run both again. Do this only once: if the day is still not confirmed, keep the dates and give the `reason` in the answer. Do not move for an older period; give the `reason`.
+   - After a move, repeat step 1 with the new dates before you go on. A move can put 16 November or a day in August into a period that was clean before.
    - Reports by video and by source are sums or averages over the whole range. Never subtract two ranges to get a third: that is wrong for averages.
    - The script counts only the videos you name, up to 200. Call the sum "these videos", not "the channel", if there are more. For the channel itself run it with `--channel` instead of the IDs; long videos and Shorts are then together. Run long videos and Shorts apart.
    - Impressions, click rate, revenue and the retention graph come from the user.
@@ -43,7 +45,7 @@ If the user is signed in, use the script and ask only for what it lacks. If ther
 ## Output
 
 1. **Answer:** two to four sentences on the user's question, with the main figures and how sure it is.
-2. **Period and counting:** both periods with dates, the counting change between them or "none", and which measure is used.
+2. **Period and counting:** both periods with dates, the counting change between them or "none", and which measure is used. If the periods were moved: the dates asked for, the dates used and the reason. If a last day is not confirmed, say that the period may be short.
 3. **Biggest cause:** a table with before, after, difference and share of the total difference, and one paragraph.
 4. **Funnel:** impressions, click rate, engaged views, average view duration, average percentage viewed, each with the channel's own normal beside it. Name one weak step. A missing row says "not provided".
 5. **Traffic sources:** share now and before, and what moved. Over the guide's single source limit, name it as a risk, not as a fault.
@@ -59,7 +61,7 @@ Leave out sections 4 to 8 for which nothing was supplied, and list them in one l
 
 ## Check before you deliver
 
-- [ ] The two counting dates were compared with both periods, and the result is in the text by date.
+- [ ] The two counting dates were compared with both periods as they were used, also after a move, and the result is in the text by date.
 - [ ] No statement about growth or loss across those dates rests on views alone.
 - [ ] The differences by source or video add up to the total, or the text says what is missing.
 - [ ] The first lines answer the question that was asked.
