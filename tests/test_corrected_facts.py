@@ -48,6 +48,14 @@ class CorrectedFacts(unittest.TestCase):
                     "have a verified AdSense account", "have music claims", "on Jewels and all Supers together",
                     "labels set after a manual review", "\"may offer bonuses\"", "no active Community Guidelines strikes"])
 
+    def test_thumbnails_notifications_and_hype(self):
+        self.check("references/thumbnail-ctr-guide.md", ["titles matter as well", "and the details: [Net Influencer]"],
+                   ["you want to test titles alone", "with a title of its own", HELP + "18997321",
+                    "Stopping does not bring thumbnail 1 back"])
+        self.check("references/algorithm-guide.md", there=[
+            "keeps that video out of the Subscriptions feed", "cannot be turned off for a public live stream",
+            "must turn on \"Hype with Jewels\"", HELP + "15333704", HELP + "16089387), read 2026-12-23"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -176,10 +176,10 @@
     "source": "secondary"
   },
   {
-    "claim": "At most 3 upload and live notifications per channel in 24 hours",
+    "claim": "At most 3 upload and live notifications per channel in 24 hours; an upload without notification is not in the Subscriptions feed either; not possible for public live streams",
     "file": "skills/youtube/references/algorithm-guide.md",
     "url": "https://support.google.com/youtube/answer/7457584",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -238,6 +238,30 @@
     "read": "2026-12-22",
     "recheck": "2027-03-22",
     "source": "secondary"
+  },
+  {
+    "claim": "Satisfaction surveys feed the recommendations",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/16089387",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Viewers in 13 countries can hype with Jewels; the video must have \"Hype with Jewels\" turned on by the creator",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/15333704",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Virtual Items: \"at least 18 years old and have a verified AdSense account\"; Jewels can be used to hype",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/15427201",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
   },
   {
     "claim": "Title limit 100 characters",
@@ -488,7 +512,7 @@
     "source": "primary"
   },
   {
-    "claim": "Dynamic thumbnails details: rollout December 2026, advanced features, at least one week, Home and Watch Next only, exclusions",
+    "claim": "Dynamic thumbnails began to roll out on 9 December 2026",
     "file": "skills/youtube/references/thumbnail-ctr-guide.md",
     "url": "https://www.netinfluencer.com/youtube-rolls-out-dynamic-thumbnails/",
     "read": "2026-12-22",
@@ -517,6 +541,14 @@
     "url": "https://support.google.com/youtube/answer/2802032",
     "read": "2026-12-22",
     "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Dynamic thumbnails: 2 or 3 thumbnails with optional paired titles; computer, advanced features, watch time, at least 7 days, Home and Watch Next only; translated viewers see thumbnail 1; after stopping, the highest recent impression share is the default",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/18997321",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
     "source": "primary"
   },
   {
