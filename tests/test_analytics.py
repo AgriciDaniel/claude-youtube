@@ -164,7 +164,8 @@ InstalledAppFlow.from_client_secrets_file = None
                     self.assertIn("no row", data["last_day"]["reason"])
 
     def test_a_metric_of_the_users_choice_counts_too(self):
-        found, _, _ = self.last_day(VIDEO, "--daily", "--metrics", "views,cardClicks", late=["cardClicks"])
+        found, rows, end = self.last_day(VIDEO, "--daily", "--metrics", "views,cardClicks", late=["cardClicks"])
+        self.assertNotIn(end, [row["day"] for row in rows["daily"]])
         self.assertIs(found["confirmed"], False)
 
     def test_the_last_day_is_confirmed_when_all_reports_have_it(self):
