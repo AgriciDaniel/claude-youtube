@@ -15,6 +15,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import test_text_rules as rules
 
@@ -35,6 +36,13 @@ class TempFolder:
         path = self.root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
+
+    def git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                               "-c", "core.autocrlf=false", *args], cwd=self.root, env=env, check=True,
+                              capture_output=True, encoding="utf-8", timeout=60).stdout.strip()
 
     def run_script(self, name, *args, env=None):
         clean = {k: v for k, v in os.environ.items()
@@ -239,6 +247,17 @@ class FactsTests(TempFolder, unittest.TestCase):
         self.check({**self.fact, "recheck": "soon"}, args=["--due"], code=2)
 
 
+class LineEndTests(TempFolder, unittest.TestCase):
+    def test_line_ends_of_the_checkout_do_not_matter(self):
+        """Git on Windows may write CRLF. The rules must read the same text there."""
+        self.git("init", "--quiet")
+        text = "---\nname: x\ntools: Read\n---\nRead.\n"
+        (self.root / "windows.md").write_bytes(text.replace("\n", "\r\n").encode())
+        (self.root / "other.md").write_bytes(text.encode())
+        with mock.patch.object(rules, "REPO", self.root):
+            self.assertEqual(rules.repo_files(), {"windows.md": text, "other.md": text})
+
+
 class NewSurfaceTests(TempFolder, unittest.TestCase):
     def setUp(self):
         super().setUp()
@@ -247,13 +266,6 @@ class NewSurfaceTests(TempFolder, unittest.TestCase):
         self.write("requirements.txt", "one==1.0 \\\n    --hash=sha256:aa\n")
         self.write("install.sh", "echo hi\n")
         self.base = self.commit()
-
-    def git(self, *args):
-        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
-                               "-c", "core.autocrlf=false", *args], cwd=self.root, env=env, check=True,
-                              capture_output=True, encoding="utf-8", timeout=60).stdout.strip()
 
     def commit(self):
         self.git("add", "-A")

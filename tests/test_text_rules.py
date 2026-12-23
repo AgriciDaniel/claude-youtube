@@ -65,14 +65,17 @@ CODE_PATH = re.compile(r"`((?:references|sub-skills|templates|execution)/[\w./-]
 
 
 def repo_files():
-    """Every text file of the working tree that git tracks or would add."""
+    """Every text file of the working tree that git tracks or would add, with LF line ends.
+
+    Git on Windows may check the files out with CRLF, and no rule here is about that.
+    """
     listed = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z", "--cached", "--others",
                              "--exclude-standard"], capture_output=True, check=True, timeout=60)
     files = {}
     for name in sorted(set(listed.stdout.decode("utf-8").split("\0")) - {""}):
         path = REPO / name
         if path.is_file() and path.suffix.lower() not in BINARY:
-            files[name] = path.read_bytes().decode("utf-8", "surrogateescape")
+            files[name] = path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8", "surrogateescape")
     return files
 
 
