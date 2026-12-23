@@ -86,7 +86,7 @@ Source for the last two points: [three-minute Shorts](https://support.google.com
 
 ## Original work and reposts
 
-YouTube announced on 1 October 2026 that recommendations will favour original Shorts more, and that channels which mainly repost other people's clips without significant changes will get less reach. A voice that only describes the picture, small technical edits or bulk templates do not count as added value. A channel that moves to original work will be evaluated again. The report found no start date (secondary source: [Search Engine Journal](https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/), 2026-10-01, read 2026-12-22).
+YouTube announced on 1 October 2026 that channels which mainly repost other creators' videos without significant changes "will likely see less distribution within the Shorts feed" ([YouTube's post](https://support.google.com/youtube/thread/470890423/prioritizing-original-content-on-shorts?hl=en), read 2026-12-23). It gives no start date. According to a report on YouTube's video of the same day, a voice that only describes the picture, small technical edits or bulk templates do not count as added value, and a channel that moves to original work will be evaluated again (secondary source: [Search Engine Journal](https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/), 2026-10-01, read 2026-12-22).
 
 Ask before you plan a Short from existing footage:
 

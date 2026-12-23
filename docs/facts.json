@@ -384,10 +384,10 @@
     "source": "primary"
   },
   {
-    "claim": "Up to 10 collaborators, subscribe button for each, revenue and views stay with the uploader",
+    "claim": "Up to 10 collaborators, subscribe button for each, revenue and views stay with the uploader; from January 2027 in the collaborator's Videos, Shorts and Live tabs by default",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://support.google.com/youtube/answer/16554898",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
     "source": "primary"
   },
@@ -400,10 +400,10 @@
     "source": "primary"
   },
   {
-    "claim": "Ask Studio: most creators globally; not kids channels or creators under 18; reviews scripts and drafts",
+    "claim": "Ask Studio: most creators globally; not Official Artist Channels, kids channels or creators under 18; reviews scripts and drafts",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://support.google.com/youtube/answer/16291691",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -640,7 +640,7 @@
     "source": "primary"
   },
   {
-    "claim": "1 October 2026: less reach for channels that mainly repost others' Shorts",
+    "claim": "YouTube's video of 1 October 2026: describing the picture, small edits and bulk templates are no added value; channels are evaluated again",
     "file": "skills/youtube/references/shorts-playbook.md",
     "url": "https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/",
     "read": "2026-12-22",
@@ -652,6 +652,14 @@
     "file": "skills/youtube/references/shorts-playbook.md",
     "url": "https://support.google.com/youtube/answer/12220281",
     "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "1 October 2026: channels that mainly re-upload other creators' videos \"will likely see less distribution within the Shorts feed\"",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/thread/470890423/prioritizing-original-content-on-shorts?hl=en",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -840,10 +848,10 @@
     "source": "primary"
   },
   {
-    "claim": "Paid promotion must be declared in Studio",
+    "claim": "Paid promotion must be declared in Studio; after Yes, age and country limits can be set on a computer",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/154235",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -1144,11 +1152,43 @@
     "source": "primary"
   },
   {
-    "claim": "Studio takes an RSS feed in some countries and makes a video with the show art for each episode (search index, not opened)",
+    "claim": "Podcast RSS: episodes \"cannot contain advertisements\", branded content must be declared; new episodes upload by themselves; a new audio file makes a new video and the old one turns private",
     "file": "skills/youtube/references/repurposing-guide.md",
     "url": "https://support.google.com/youtube/answer/13525207",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Podcast RSS: path Create, New podcast, Submit RSS feed; identity check without advanced features; after publishing, new episodes become public",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/13973017",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Countries in which an RSS feed can be delivered",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/14106258",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "End screens: external links only in the YouTube Partner Program",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/6388789",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Cards: external links only in the YouTube Partner Program",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/6140493",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
     "source": "primary"
   },
   {

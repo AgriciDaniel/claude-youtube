@@ -71,6 +71,7 @@ Compare a video with the channel's own last 10 videos of the same format and len
 | Stayed to watch, "How viewers engaged" | Viewed vs swiped away |
 | Posts tab | Community tab |
 
+* "Returning viewers" still exists as a metric of its own.
 * **Casual:** watched at least once a month for 1 to 5 months in the past year. **Regular:** for more than 6 months.
 * **Trends tab:** what viewers search for, and content gaps.
 * **Audience tab:** when viewers are online, what else they watch, formats they watch.

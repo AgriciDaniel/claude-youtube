@@ -49,7 +49,7 @@ Plain text blocks to copy, each complete as it stands. No placeholder such as "l
 | Setting | What to give |
 |---|---|
 | AI use | Yes or No with the part that decides it. Say which AI help needs no label |
-| Paid promotion | Yes or No. The label does not replace the creator's own disclosure in the video and the description |
+| Paid promotion | Yes or No. With Yes, ask whether the brand or the law wants an age or country limit. The label does not replace the creator's own disclosure in the video and the description |
 | Audience | Made for kids or not. The creator answers this; say what "made for kids" switches off if it applies |
 | Video language | The language spoken |
 | Title and description language | The language of the texts above |

@@ -56,6 +56,20 @@ class CorrectedFacts(unittest.TestCase):
             "keeps that video out of the Subscriptions feed", "cannot be turned off for a public live stream",
             "must turn on \"Hype with Jewels\"", HELP + "15333704", HELP + "16089387), read 2026-12-23"])
 
+    def test_links_podcasts_and_labels(self):
+        self.check("references/repurposing-guide.md",
+                   ["comments, posts, channel profile links", "External links there need advanced features", "not opened"],
+                   ["external links need the Partner Program", "\"cannot contain advertisements\"", "are public, unless",
+                    "turns private", HELP + "14106258", "Japanese or Korean character counts 2", "Needs a verified account"])
+        self.check("references/shorts-playbook.md",
+                   there=["\"will likely see less distribution within the Shorts feed\"", "/youtube/thread/470890423/"])
+        self.check("references/monetization-guide.md", there=["limit the video by age and country"])
+        self.check("sub-skills/metadata.md", there=["an age or country limit"])
+        self.check("references/seo-playbook.md", there=[
+            "From January 2027 such videos also show", "enforcement began in India", "must apply for advanced features",
+            "Official Artist Channels"])
+        self.check("references/analytics-guide.md", there=["\"Returning viewers\" still exists"])
+
 
 if __name__ == "__main__":
     unittest.main()
