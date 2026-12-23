@@ -96,6 +96,7 @@ InstalledAppFlow.from_client_secrets_file = None
                 self.assertEqual(len(sent), 3)
                 for request in sent:
                     self.assertEqual((request["startDate"], request["endDate"]), ([start], ["2026-09-28"]))
+                    self.assertEqual(request.get("filters"), [f"video=={VIDEO}"])  # else these are channel numbers
 
     def test_a_start_alone_runs_to_the_last_day_with_data(self):
         newest = date.fromisoformat(self.assert_ok(self.fetch(VIDEO))["date_range"]["end"])
