@@ -7,6 +7,7 @@ This holds the wording only: a new sentence beside it that says the opposite wou
 import private_home  # noqa: F401  first: no test may reach a person's files
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -69,6 +70,19 @@ class CorrectedFacts(unittest.TestCase):
             "From January 2027 such videos also show", "enforcement began in India", "must apply for advanced features",
             "Official Artist Channels"])
         self.check("references/analytics-guide.md", there=["\"Returning viewers\" still exists"])
+
+    def test_one_rule_for_the_age_of_facts(self):
+        """The skill opens a link again after some months. The weekly check must ask for it by then."""
+        skill = (SKILL / "SKILL.md").read_text("utf-8")
+        rule = re.search(r"read more than (\d+) months ago, or more than (\d+) months ago for anything in "
+                         r"`(monetization-guide\.md)`", skill)
+        self.assertTrue(rule, "SKILL.md does not say when to open a link again")
+        for entry in facts():
+            pay = entry["file"].endswith("/" + rule[3])
+            year, month, day = map(int, entry["read"].split("-"))
+            years, month = divmod(month - 1 + int(rule[2] if pay else rule[1]), 12)
+            with self.subTest(entry["claim"]):
+                self.assertLessEqual(entry["recheck"], f"{year + years}-{month + 1:02}-{day:02}")
 
 
 if __name__ == "__main__":

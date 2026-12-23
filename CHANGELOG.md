@@ -2,7 +2,7 @@
 
 ## 1.0.0
 
-The first release with a version you can install as a plugin. Every reference file, command and template was rewritten. Outside facts were read on 2026-12-22 and carry their link; the few that we saw only in a search index or second hand say so.
+The first release with a version you can install as a plugin. Every reference file, command and template was rewritten. Outside facts were read on 2026-12-22 or 2026-12-23 and carry their link; the few that we have only second hand say so.
 
 ### Do this when you upgrade
 
