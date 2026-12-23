@@ -47,7 +47,13 @@ class CorrectedFacts(unittest.TestCase):
                    ["Share not stated on the pages read", "not opened", "Channels set as made for kids are excluded"],
                    ["For Shorts, 45% of the part allocated to creators", "or ones with a copyright claim",
                     "have a verified AdSense account", "have music claims", "on Jewels and all Supers together",
-                    "labels set after a manual review", "\"may offer bonuses\"", "no active Community Guidelines strikes"])
+                    "labels set after a manual review", "no active Community Guidelines strikes"])
+
+    def test_shorts_incentive_programs_are_quoted_exactly(self):
+        line = ("\"may offer bonuses for YouTube Shopping, production credits for brand deals, "
+                "and earnings boosts for cultural trend activations\"")
+        self.check("references/monetization-guide.md", ["\"may offer bonuses\""], [line])
+        self.assertEqual([entry["url"] for entry in facts() if line in entry["claim"]], [HELP + "12843009"])
 
     def test_thumbnails_notifications_and_hype(self):
         self.check("references/thumbnail-ctr-guide.md", ["titles matter as well", "and the details: [Net Influencer]"],

@@ -42,7 +42,7 @@ All hours and Shorts views here are "qualified" ones: public videos only, withou
 
 Missing the Shorts minimum stops Shorts pool pay for that month only. It does not remove the channel from YPP or touch other earnings.
 
-YouTube also announces incentive programs for Shorts that "may offer bonuses" for Shopping, brand deals and trends. Eligible creators get a direct notice, so do not plan with this income ([changes to YPP](https://support.google.com/youtube/answer/12843009), read 2026-12-23).
+YouTube also announces incentive programs for Shorts that "may offer bonuses for YouTube Shopping, production credits for brand deals, and earnings boosts for cultural trend activations". Eligible creators get a direct notice, so do not plan with this income ([changes to YPP](https://support.google.com/youtube/answer/12843009), read 2026-12-23).
 
 Sources for this section, all read 2026-12-22: [changes to YPP](https://support.google.com/youtube/answer/12843009), [YPP overview](https://support.google.com/youtube/answer/72851), [early tier](https://support.google.com/youtube/answer/13429240), [Shorts policies](https://support.google.com/youtube/answer/12504220), [YouTube blog](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/) of 2026-08-10.
 
