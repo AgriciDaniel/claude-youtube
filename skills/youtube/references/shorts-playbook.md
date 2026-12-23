@@ -72,7 +72,7 @@ Web addresses in Shorts comments and Shorts descriptions cannot be clicked. That
 2. Choose the long video that continues this exact idea, not the newest upload.
 3. Give a reason in the Short: "The full test, with the one that broke, is linked here."
 4. A pinned comment may name the video and point to that link. Do not paste an address and call it a link.
-5. Compare the long video's traffic before and after. If few people cross over, the topics may be too far apart.
+5. Count who crosses over. With a sign-in, `fetch_video_analytics.py` with the long video's ID and `--traffic-sources` can show it: the source `SHORTS_CONTENT_LINKS` is "a related video link in the Shorts player" ([dimensions](https://developers.google.com/youtube/analytics/dimensions), read 2026-12-23). It adds up all Shorts that link to this video. If the row is missing, say so and do not write zero. Without a sign-in, compare the long video's traffic in Studio before and after. If few people cross over, the topics may be too far apart.
 
 Other links that can be clicked in Shorts: mentions, hashtags and Shopping affiliate links (sharing links page above). The channel page can carry profile links.
 

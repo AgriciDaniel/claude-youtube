@@ -26,9 +26,9 @@ If the user is signed in, use the script and ask only for what it lacks. If ther
 
 1. **Check the dates first.** Do the two periods lie on different sides of 24 to 27 August or 16 November 2026, or does one contain such a day? YouTube names both 24 and 27 August, so a period that begins or ends on one of these four days is not clean. Write the answer down, by date, before any other reading. If the dates are unknown, ask; if nobody answers, treat every view comparison as unsafe.
 2. **Get the numbers.**
-   - Signed in: `fetch_channel_data.py` gives the video IDs, then `fetch_video_analytics.py` with those IDs, `--daily --traffic-sources`. The range always ends three days ago, so for an earlier period take enough `--days` to reach back over both periods and split the daily rows by date.
-   - Reports by video and by source are sums over the whole range. For the period before, run a second, longer range and subtract. This works for views, minutes and subscribers, not for averages.
-   - The script counts only the videos you name, up to 200. Call the sum "these videos", not "the channel", if there are more. Run long videos and Shorts apart.
+   - Signed in: `fetch_channel_data.py` gives the video IDs, then `fetch_video_analytics.py` with those IDs, `--daily --traffic-sources`. Run it once for each period, with `--start` and `--end` (YYYY-MM-DD). The last day can be three days ago at the latest.
+   - Reports by video and by source are sums or averages over the whole range. Never subtract two ranges to get a third: that is wrong for averages.
+   - The script counts only the videos you name, up to 200. Call the sum "these videos", not "the channel", if there are more. For the channel itself run it with `--channel` instead of the IDs; long videos and Shorts are then together. Run long videos and Shorts apart.
    - Impressions, click rate, revenue and the retention graph come from the user.
 3. **Compare like with like.** The same number of days and the same weekdays, the same format, videos of similar length and age. A period with a big hit in it is no normal one: show the result with and without it. For seasonal topics, the same weeks of last year are the better comparison.
 4. **Use engaged views** for the trend, for rates and for money. If the user has only views, say what follows and what does not:

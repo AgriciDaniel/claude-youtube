@@ -71,6 +71,18 @@ class CorrectedFacts(unittest.TestCase):
             "Official Artist Channels"])
         self.check("references/analytics-guide.md", there=["\"Returning viewers\" still exists"])
 
+    def test_analytics_reports(self):
+        self.check("references/analytics-guide.md", there=[
+            "`SHORTS_CONTENT_LINKS`", "city report needs `sort` and `maxResults` of 250 or less",
+            "detail reports of 25 or less", "`province` works only with the filter `country==US`",
+            "`month` needs a start date and an end date that are both the first day of a month"])
+        self.check("references/shorts-playbook.md", ["Compare the long video's traffic before and after."],
+                   ["`SHORTS_CONTENT_LINKS`"])
+        self.check("sub-skills/shorts.md", there=["`SHORTS_CONTENT_LINKS`"])
+        self.check("sub-skills/analyze.md", ["run a second, longer range and subtract", "The range always ends three days ago"],
+                   ["--start", "--end", "--channel"])
+        self.check("sub-skills/audit.md", ["It covers only the videos you name"], ["--channel"])
+
     def test_one_rule_for_the_age_of_facts(self):
         """The skill opens a link again after some months. The weekly check must ask for it by then."""
         skill = (SKILL / "SKILL.md").read_text("utf-8")

@@ -84,6 +84,59 @@ InstalledAppFlow.from_client_secrets_file = None
         daily, = self.requests("dimensions=day")
         self.assertNotIn("maxResults", daily)
 
+    def test_a_chosen_period(self):
+        for args, start, days in ((["--start", "2026-09-01", "--end", "2026-09-28"], "2026-09-01", 28),
+                                  (["--end", "2026-09-28", "--days", "7"], "2026-09-22", 7),
+                                  (["--end", "2026-09-28"], "2026-09-01", 28)):
+            with self.subTest(args):
+                self.log.unlink(missing_ok=True)
+                data = self.assert_ok(self.fetch(VIDEO, *args, "--daily", "--traffic-sources"))
+                self.assertEqual(data["date_range"], {"start": start, "end": "2026-09-28", "days": days})
+                sent = self.requests("/reports")
+                self.assertEqual(len(sent), 3)
+                for request in sent:
+                    self.assertEqual((request["startDate"], request["endDate"]), ([start], ["2026-09-28"]))
+
+    def test_a_start_alone_runs_to_the_last_day_with_data(self):
+        newest = date.fromisoformat(self.assert_ok(self.fetch(VIDEO))["date_range"]["end"])
+        data = self.assert_ok(self.fetch(VIDEO, "--start", (newest - timedelta(days=9)).isoformat()))
+        self.assertEqual((data["date_range"]["end"], data["date_range"]["days"]), (newest.isoformat(), 10))
+
+    def test_refused_periods(self):
+        soon = date.today().isoformat()
+        for args, reason in ((["--start", "2026-09-28", "--end", "2026-09-01"], "after"), (["--end", soon], "last day"),
+                             (["--start", soon], "after"), (["--start", "2026-02-30"], "YYYY-MM-DD"),
+                             (["--start", "20260901"], "YYYY-MM-DD"),
+                             (["--start", "2026-09-01", "--days", "7"], "not both")):
+            with self.subTest(args):
+                self.assertIn(reason, self.assert_failed(self.fetch(VIDEO, *args), code=2)["error"])
+        self.assertEqual(self.requests(), [])
+
+    def test_the_whole_channel(self):
+        totals = {"columnHeaders": [{"name": "views"}, {"name": "averageViewPercentage"}], "rows": [[900, 41.5]]}
+        data = self.assert_ok(self.fetch("--channel", "--daily", "--traffic-sources",
+                                         answers=(CHANNEL, ("/reports", 200, totals))))
+        standard, sources, daily = self.requests("/reports")
+        for request in (standard, sources, daily):
+            self.assertNotIn("filters", request)
+            self.assertEqual(request["ids"], [f"channel=={CHANNEL_ID}"])
+        for option in ("dimensions", "sort", "maxResults"):
+            self.assertNotIn(option, standard)
+        self.assertEqual((sources["dimensions"], daily["dimensions"]), (["insightTrafficSourceType"], ["day"]))
+        self.assertEqual(data["metrics"]["standard"]["rows"], [{"views": 900, "averageViewPercentage": 41.5}])
+        self.assertEqual((data["scope"], data["video_ids"]), ("whole channel", []))
+        self.assertNotIn("videos_without_data", data)
+
+    def test_a_channel_without_rows_is_not_zero(self):
+        data = self.assert_ok(self.fetch("--channel", answers=(CHANNEL, ("/reports", 200, {"columnHeaders": []}))))
+        self.assertIn("does not mean zero", " ".join(data["notes"]))
+
+    def test_videos_or_the_channel(self):
+        for args, reason in (([], "at least one video"), ([VIDEO, "--channel"], "not both")):
+            with self.subTest(args):
+                self.assertIn(reason, self.assert_failed(self.fetch(*args), code=2)["error"])
+        self.assertEqual(self.requests(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

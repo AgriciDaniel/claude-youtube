@@ -64,6 +64,14 @@
     "source": "primary"
   },
   {
+    "claim": "Basic user activity report: no dimension and an optional video filter, so it gives totals of the channel; traffic source and time reports also take no video filter",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/channel_reports",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
     "claim": "While the OAuth consent screen is in Testing, a sign-in lasts 7 days",
     "file": "skills/youtube/execution/utils/youtube_auth.py",
     "url": "https://developers.google.com/identity/protocols/oauth2",
@@ -664,6 +672,14 @@
     "source": "primary"
   },
   {
+    "claim": "Traffic source SHORTS_CONTENT_LINKS: \"Views originated from a related video link in the Shorts player\" (listed since 3 December 2026)",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://developers.google.com/youtube/analytics/dimensions",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
     "claim": "Existing partners must accept the updated YPP terms by 2027-01-31 or stop earning from the associated features on 2027-02-01; YPP status is kept",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/12843009",
@@ -1024,18 +1040,18 @@
     "source": "primary"
   },
   {
-    "claim": "Analytics API dimension names",
+    "claim": "Analytics API dimension names; province only with country==US; month needs first days of months; SHORTS_CONTENT_LINKS: \"Views originated from a related video link in the Shorts player\"",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/analytics/dimensions",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
   {
-    "claim": "Monetary scope and YPP needed for money metrics; top videos need sort and maxResults of 200 or less",
+    "claim": "Monetary scope and YPP needed for money metrics; sort and maxResults: top videos 200 or less, city 250 or less, detail reports 25 or less",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/analytics/channel_reports",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },

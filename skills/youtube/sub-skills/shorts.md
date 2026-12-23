@@ -45,7 +45,7 @@ For a cut from a long video that is online, `fetch_transcript.py` gives words an
 7. **Music and rights:** track, source, limit, open points.
 8. **Weak points:** the one or two places where viewers may swipe away, why, and a second version of the first sentence. If the user gave numbers of earlier Shorts, say what to expect against those and why. No percentage without such numbers.
 9. **Pay:** only if the goal is to earn. Which rule applies to this channel, with its date. Income only from the creator's own figures; otherwise "cannot be estimated".
-10. **After publishing:** set the Related video, then look at "Stayed to watch" and at the long video's traffic, against the channel's own Shorts of similar length.
+10. **After publishing:** set the Related video, then look at "Stayed to watch" and at the long video's traffic (with a sign-in the row `SHORTS_CONTENT_LINKS`: see the playbook), against the channel's own Shorts of similar length.
 
 ## Check before you deliver
 
