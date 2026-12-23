@@ -560,10 +560,10 @@
     "source": "primary"
   },
   {
-    "claim": "A Short over one minute with an active claim is blocked globally (US English page; other versions disagree, see monetization-guide), no channel penalty; library songs up to 90 seconds",
+    "claim": "A Short over one minute with an active claim is blocked, no channel penalty; songs of the Shorts library up to 90 seconds, some 60 or 30",
     "file": "skills/youtube/references/shorts-playbook.md",
     "url": "https://support.google.com/youtube/answer/15424877",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
     "source": "primary"
   },
@@ -696,10 +696,10 @@
     "source": "primary"
   },
   {
-    "claim": "A Short over one minute with an active claim is blocked globally (US English page)",
+    "claim": "American English page: \"Any Short that is over one minute in duration with an active copyright claim of any type, including manual claims, will be blocked globally on YouTube.\"",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15424877",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
     "source": "primary"
   },
@@ -832,28 +832,12 @@
     "source": "primary"
   },
   {
-    "claim": "Other English version reported to say: from 24 September 2026 new claimed Shorts over one minute are not blocked automatically (search index, not opened)",
+    "claim": "British English page: \"Any Short that is over one minute in duration with an active Content ID claim of any type, including manual claims, will be blocked globally on YouTube.\"",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15424877?hl=en-GB",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
-    "source": "secondary"
-  },
-  {
-    "claim": "7 October 2026, after that report: both versions of the claimed Shorts rule still found on the help pages",
-    "file": "skills/youtube/references/monetization-guide.md",
-    "url": "https://deadmod.com/news/youtube-shorts-music-length-content-id/",
-    "read": "2026-12-22",
-    "recheck": "2027-02-01",
-    "source": "secondary"
-  },
-  {
-    "claim": "3 October 2026: YouTube is reported to have removed the 24 September 2026 announcement on claimed Shorts; help pages still said blocked",
-    "file": "skills/youtube/references/monetization-guide.md",
-    "url": "https://www.markstudios.com/research/youtube-copyright-statistics",
-    "read": "2026-12-22",
-    "recheck": "2027-02-01",
-    "source": "secondary"
+    "source": "primary"
   },
   {
     "claim": "Premium pool is distributed by watch time and views, creators receive 55% for long-form and 45% for Shorts; thresholds of 2027 confirmed",
@@ -877,6 +861,14 @@
     "url": "https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/",
     "read": "2026-12-22",
     "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A copyright owner can block a claimed video of any length, \"worldwide or just in certain countries/regions\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/6013276",
+    "read": "2026-12-23",
+    "recheck": "2027-02-01",
     "source": "primary"
   },
   {

@@ -26,7 +26,7 @@ For a cut from a long video that is online, `fetch_transcript.py` gives words an
 3. **Pick the moment or the one idea.** For a cut, name the start and end time in the long video and why it needs no context. Offer up to three moments if the user has not chosen, and write out the best.
 4. **Write it** in the playbook's order: first frame, first sentence, middle, payoff, end. Choose the shortest length that completes the idea, and give the reason. Do not aim at a fixed number of seconds.
 5. **Time it.** Each row starts where the last one ends, and the last end is the total. Check the words: about 150 a minute is a normal pace (working rule), so 20 seconds carry about 50 words.
-6. **Check the music.** Which track, from which library, for how long. If the Short is over one minute, name the risk of a claim.
+6. **Check the music.** Which track, from which library, for how long. If the Short is over one minute, say that any active claim, on music or footage, blocks it.
 7. **Write the upload texts.** Title with the point in the first words, a description of one or two sentences without web addresses, three to five hashtags.
 
 ## Output
