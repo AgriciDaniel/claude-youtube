@@ -1,0 +1,1082 @@
+[
+  {
+    "claim": "Access that an app has to a Google Account is removed on the linked apps page, https://myaccount.google.com/linkedapps (select the app, See details, Remove access).",
+    "file": "uninstall.sh",
+    "url": "https://support.google.com/accounts/answer/13533235",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Access that an app has to a Google Account is removed on the linked apps page, https://myaccount.google.com/linkedapps (select the app, See details, Remove access).",
+    "file": "uninstall.ps1",
+    "url": "https://support.google.com/accounts/answer/13533235",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A project gets 100 search.list calls, 100 videos.insert calls and 10,000 units per day for all other endpoints; each search or upload call costs 1, each extra page counts again, reset at midnight Pacific Time",
+    "file": "skills/youtube/execution/utils/quota_tracker.py",
+    "url": "https://developers.google.com/youtube/v3/determine_quota_cost",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "captions.list costs 50 units; channels.list, videos.list, playlistItems.list, playlists.list and commentThreads.list cost 1 unit per request",
+    "file": "skills/youtube/execution/utils/quota_tracker.py",
+    "url": "https://developers.google.com/youtube/v3/determine_quota_cost",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "The Top videos report supports engagedViews and averageViewPercentage, has no thumbnail impressions or click rate, needs sort and maxResults of 200 or less",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/channel_reports",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Revenue metrics need the yt-analytics-monetary.readonly permission",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/channel_reports",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "YouTube Analytics data has a delay of 48 to 72 hours",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/data_model",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "What counts in views changed on 2026-08-27 (date of the API notes; the YouTube blog says 2026-08-24) and 2026-11-16; engaged views do not include co-views",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/revision_history",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "While the OAuth consent screen is in Testing, a sign-in lasts 7 days",
+    "file": "skills/youtube/execution/utils/youtube_auth.py",
+    "url": "https://developers.google.com/identity/protocols/oauth2",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "yt-dlp needs an external JavaScript runtime for YouTube; Deno is the one enabled by default",
+    "file": "skills/youtube/execution/fetch_transcript.py",
+    "url": "https://github.com/yt-dlp/yt-dlp/wiki/EJS",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "yt-dlp supports Python 3.11 and later",
+    "file": "skills/youtube/execution/utils/common.py",
+    "url": "https://github.com/yt-dlp/yt-dlp",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Public API data may be stored for at most 30 days without a new request (III.E.4)",
+    "file": "skills/youtube/execution/utils/common.py",
+    "url": "https://developers.google.com/youtube/terms/developer-policies",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Recommendations rest on viewer personalisation and content performance",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/16533387",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Likes and dislikes are \"some of the hundreds of signals\"; no ranking of signals is given",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Home, Suggested and Search ranking factors per surface",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Relative watch time matters more for short videos, absolute watch time more for longer ones",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Growth in views across uploads is not correlated with time between uploads; breaks show no correlation with views",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Publish time is not known to affect long-term performance; it matters for live and Premieres",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Monetisation status and channel country do not affect recommendations",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Videos made with AI can be recommended as broadly as videos made without AI",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/16089387",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Topic interest, competition and seasonality move traffic",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/11914225",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "vidIQ study: median monthly view growth 0.53% (under 1 upload a month), 1.32% (4 to 7), 2.18% (12 or more), 4.1 times; correlation only; 10.2 million channels",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://vidiq.com/research/youtube-upload-frequency-study/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "secondary"
+  },
+  {
+    "claim": "At most 3 upload and live notifications per channel in 24 hours",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/7457584",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Hype: Partner Program channels with 500 to 500,000 subscribers, listed countries, long videos in the first 7 days, exclusions",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/15509925",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Hype: 3 free hypes a week; 7,500 points at 500 subscribers, 50 at 500,000",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/15333273",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Ask YouTube: English, listed countries, clips chosen by relevance, engagement and quality",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/16943763",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "API notes dated 27 August 2026: public views count from the start of playback in all formats",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/revision_history",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "16 November 2026: public views include TV co-views",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/10008196",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Views in all formats count from the first frame \"Starting August 24, 2026\"",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://blog.youtube/inside-youtube/engaged-views-youtube-explained/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Paid hype in 13 countries, nine of them since 6 November 2026; Virtual Items module; no price or share published",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://ppc.land/youtube-creators-in-us-uk-and-7-more-markets-gain-income-from-paid-hypes/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "secondary"
+  },
+  {
+    "claim": "Title limit 100 characters",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/57407",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Title advice: accurate, short, important words first, few capitals and emoji",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/12340300",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Stronger enforcement against misleading titles and thumbnails since January 2025",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/10008196",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Description limit 5,000 characters; one or two main words; unique description; terms are matched with the description",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/12948449",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Tags play a minimal role, useful for misspellings; excessive tags in the description break the spam policy",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/146402",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "External links in long video descriptions are clickable with advanced features",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/13748639",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Chapters: start 00:00, at least three, 10 seconds minimum, own list overrides automatic ones, not with active strikes",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/9884579",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Hashtags: more than 60 are all ignored; up to three most engaging appear by the title",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/6390658",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Transcript auto-sync not recommended over an hour or with poor audio",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/2734796",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Who same-language captions serve",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/4792576",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Search matches title, description and video content with the query",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Automatic dubbing on by default for eligible creators, Publish manually option, wrong language causes bad dubs, dubs cannot be edited",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/15569972",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Translated titles and descriptions are searchable; thumbnails per language for long videos; own audio tracks need advanced features",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/13338784",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "End screen: last 5 to 20 seconds, video at least 25 seconds, up to four elements in 16:9, not for kids videos",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/6388789",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Up to 5 info cards per video, not for kids videos",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/6140493",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Up to 10 collaborators, subscribe button for each, revenue and views stay with the uploader",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/16554898",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Trends tab shows what the audience and viewers across YouTube search for",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/9002587",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Ask Studio: most creators globally; not kids channels or creators under 18; reviews scripts and drafts",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/16291691",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Inspiration tab being removed since August 2026",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/15575509",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Search filters include Shorts as a content type",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://support.google.com/youtube/answer/111997",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Google Trends data covers Google and YouTube searches",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://developers.google.com/search/docs/monitor-debug/trends-start",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "VideoObject: required name, thumbnailUrl, uploadDate (time zone advised); contentUrl must be the file; embedUrl alternative; YouTube descriptions feed key moments",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A blog post with an embedded video is not a watch page",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://developers.google.com/search/docs/appearance/video",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "No special schema markup needed for Google generative AI search",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://developers.google.com/search/docs/appearance/ai-features",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Tags together up to 500 characters, gaps and quotes counted; titles and descriptions cannot hold < or >",
+    "file": "skills/youtube/references/seo-playbook.md",
+    "url": "https://developers.google.com/youtube/v3/docs/videos",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "90% of the best-performing videos have custom thumbnails; advice by target viewer",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/12340300",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "300,000 viral videos: faces and no faces perform about the same, differences by niche",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://www.searchenginejournal.com/do-faces-help-youtube-thumbnails-heres-what-the-data-says/563944/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "secondary"
+  },
+  {
+    "claim": "Likeness detection: over 18, government ID and selfie video",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/16440338",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Thumbnail sizes 3840x2160 and 2160x3840, minimum 640, 50 MB on desktop, JPG or PNG, account verified",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/72431",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A/B tests: up to three options, watch time decides, up to two weeks, exclusions, first option without a winner, 480p downscale under 720p",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/13861714",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Dynamic thumbnails: three thumbnails served to different audience groups",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://blog.youtube/creator-and-artist-stories/creator-insider-paddy-galloway-youtube-ab-testing-ask-studio/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Dynamic thumbnails details: rollout December 2026, advanced features, at least one week, Home and Watch Next only, exclusions",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://www.netinfluencer.com/youtube-rolls-out-dynamic-thumbnails/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "secondary"
+  },
+  {
+    "claim": "Half of all channels and videos have an impressions click-through rate between 2% and 10%",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/7628154",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Thumbnail violations and consequences; pornography may end the channel; impersonation forbidden",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/9229980",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Warning expires 90 days after an optional training; three strikes in the same 90 days; appeal possible",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/2802032",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Intro metric is the share still watching after 30 seconds; graph meanings; typical retention is the 10 latest similar videos; 60 seconds and 100 views minimum; second-by-second data from 25 November 2026",
+    "file": "skills/youtube/references/retention-scripting-guide.md",
+    "url": "https://support.google.com/youtube/answer/9314415",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Videos with 50% or more after 30 seconds are listed among above typical intros",
+    "file": "skills/youtube/references/retention-scripting-guide.md",
+    "url": "https://support.google.com/youtube/answer/12942217",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Tests of up to three video cuts were \"coming soon\" on 2026-09-23",
+    "file": "skills/youtube/references/retention-scripting-guide.md",
+    "url": "https://blog.youtube/news-and-events/new-tools-to-power-your-creation-journey-from-start-to-finish/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Make videos the appropriate length for the content and learn from retention",
+    "file": "skills/youtube/references/retention-scripting-guide.md",
+    "url": "https://support.google.com/youtube/answer/141805",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Shorts up to three minutes, square or vertical, uploads from 15 October 2024",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/15424877",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A Short over one minute with an active claim is blocked globally (US English page; other versions disagree, see monetization-guide), no channel penalty; library songs up to 90 seconds",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/15424877",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Shorts feed signals; no minimum posting cadence; Shorts do not harm long video recommendations",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/11914225?co=YOUTUBE._YTVideoType%3Dshorts",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Shorts also appear in search, Home, subscriptions and the channel page",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/10059070",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Unconfirmed theory that Shorts older than about a month lose reach",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://www.searchenginejournal.com/youtube-shorts-algorithm-may-now-favor-fresh-over-evergreen/562661/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "secondary"
+  },
+  {
+    "claim": "URLs in Shorts comments and descriptions are not clickable; Related video, mentions, hashtags and Shopping affiliate links are",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/13748639",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Related video: video, Short or live content of the channel, public or unlisted, advanced features",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/57407",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "1 October 2026: less reach for channels that mainly repost others' Shorts",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "secondary"
+  },
+  {
+    "claim": "Stayed to watch: percentage of times viewers stayed past the initial seconds",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/answer/12220281",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Existing partners must accept the updated YPP terms by 2027-01-31 or stop earning from the associated features on 2027-02-01; YPP status is kept",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12843009",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "From 2027-02-01 new creators need 1,000 subscribers and 8,000 qualified hours in 365 days or 20M qualified Shorts views in 90 days for ads",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12843009",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Until then the ads tier is 1,000 subscribers and 4,000 hours in 12 months or 10M Shorts views in 90 days; review about a month; appeal 21 days, re-apply after 30 or 90 days; 6 month inactivity rule",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/72851",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Early tier: 500 subscribers, 3 uploads in 90 days, 3,000 hours or 3M Shorts views; listed countries only",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/13429240",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "From 2027-02-01 Shorts pool and Premium pay needs 10M qualified Shorts views in 90 days, measured to the 15th of the preceding month",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12504220",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "New activity rule: 1,000 hours, or 1M Shorts views, or 2 long videos or 5 Shorts every 90 days; 90 day recovery window",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12843009",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Premium pools from 2027-02-01: 30% of net subscription revenue, Premium Lite 60%; creators receive 55% (long) or 45% (Shorts) of their allocation",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12843009",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Shorts ads targeted at 5 or fewer channels pay 45% directly from 2027-02-01",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12504220",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Music reduces the Creator Pool (half with 1 track, a third stays with 2) but not a creator's allocation or 45% share",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12504220",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "A Short over one minute with an active claim is blocked globally (US English page)",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15424877",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Revenue shares: 55% watch page ads, 45% Shorts allocation, 70% fan funding",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/72902",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Mid-rolls need 8 minutes",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/6175006",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "RPM page says engaged views in the text and all views for videos in its table",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/9314357",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Memberships: up to 6 levels, 1 to 5 perks each",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/7544492",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Super Chat purchase limit in general $500 a day and $2,000 a week",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/9178363",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Super Thanks on videos and Shorts; Shopping from 500 subscribers with early tier activity",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/72857",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Gifts in vertical and horizontal live streams",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15535963",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Shopping affiliate: YPP subscriber threshold, country list, 100% of commission for now, paid 60 to 120 days after purchase, no links outside YouTube",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/13376398",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "The Shopping overview page shows a shorter affiliate country list than the programme page",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12257682",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Up to 60 tagged products",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/10191533",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Creator Partnerships tab: YPP, 18 or over, listed countries, media kit and desired rates",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/9385307",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Monetisation policies: generic, reused and shock content; AI personas on sensitive topics not allowed to monetise",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/1311392",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "AI use label rules, exceptions and penalties",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/14328491",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Paid promotion must be declared in Studio",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/154235",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "YouTube may add the paid promotion label automatically (September 2026)",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/10008196",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "FTC: disclose in the video, visually and audibly; Guides lack force of law; add your own disclosure",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Other English version reported to say: from 24 September 2026 new claimed Shorts over one minute are not blocked automatically (search index, not opened)",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15424877?hl=en-GB",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "secondary"
+  },
+  {
+    "claim": "7 October 2026, after that report: both versions of the claimed Shorts rule still found on the help pages",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://deadmod.com/news/youtube-shorts-music-length-content-id/",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "secondary"
+  },
+  {
+    "claim": "3 October 2026: YouTube is reported to have removed the 24 September 2026 announcement on claimed Shorts; help pages still said blocked",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://www.markstudios.com/research/youtube-copyright-statistics",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "secondary"
+  },
+  {
+    "claim": "Premium pool is distributed by watch time and views, creators receive 55% for long-form and 45% for Shorts; thresholds of 2027 confirmed",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/",
+    "read": "2026-12-22",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Gifts need the Virtual Items module (search index, not opened)",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15534883",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "YouTube adds AI labels itself since May 2026; correction in Studio, permanent for its own tools and C2PA",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Views count from the first moment of playback in all formats (notes dated 2026-08-27); co-views in views and watch time (2026-11-16); earnings and eligibility unaffected; data delay 48 to 72 hours; reach reports since 2026-01-15",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/revision_history",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Studio metric definitions: engaged views, average view duration, unique viewers, co-view rate",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://support.google.com/youtube/answer/12220281",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Views (Co-viewed) metric is available until May 2027",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://support.google.com/youtube/answer/12220281",
+    "read": "2026-12-22",
+    "recheck": "2027-05-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Analytics page renamed Insights on desktop; Trends tab",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://support.google.com/youtube/answer/9002587",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "New, casual and regular viewer definitions",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://support.google.com/youtube/answer/9314416",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "CPM, playback-based CPM and RPM meanings; many advertisers bid higher just before holidays",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://support.google.com/youtube/answer/9314357",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Analytics API metric names",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/metrics",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Analytics API dimension names",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/dimensions",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Monetary scope and YPP needed for money metrics; top videos need sort and maxResults of 200 or less",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/channel_reports",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Reporting API reports cover 24 hours and last 60 days, historical ones 30",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/reporting/v1/reports",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Views in all formats count from the first frame \"Starting August 24, 2026\"",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://blog.youtube/inside-youtube/engaged-views-youtube-explained/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Instagram stops recommending accounts that mainly post unoriginal content; a border or watermark does not make it original",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://creators.instagram.com/blog/rewarding-original-creators-on-instagram",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "LinkedIn posts up to 3,000 characters",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a528176",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "LinkedIn video up to 15 minutes and 5 GB, 3 seconds minimum on desktop",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://www.linkedin.com/help/linkedin/answer/a548372",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "X: 280 weighted characters, emoji 2, link 23",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://docs.x.com/fundamentals/counting-characters",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "X video without Premium: up to 20 minutes and 512 MB",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://docs.x.com/x-api/media/quickstart/best-practices",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Instagram publishing API: caption 2,200 characters and 30 hashtags, Reels 3 seconds to 15 minutes, 300 MB",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media/",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "TikTok publishing API: 3 minutes for all, up to 10 for some, 4 GB",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://developers.tiktok.com/doc/content-posting-api-media-requirements",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Key moments for a YouTube-hosted video come from timestamps in its YouTube description; a blog post reviewing an embed is not a watch page",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://developers.google.com/search/docs/appearance/video",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Links in Shorts comments and descriptions are not clickable; Related Videos link is",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/13748639",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A podcast show is a playlist; MP3s cannot be turned into podcasts; YouTube Music inclusion",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/12751636",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Series playlists: recommended together, one per video",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/6084043",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Shows and Shorts series: seasons, episodes, ordering, watch series button",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/16590581",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Studio takes an RSS feed in some countries and makes a video with the show art for each episode (search index, not opened)",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/13525207",
+    "read": "2026-12-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "claude plugin eval reads one folder per case with prompt.md or case.yaml and graders/, runs each case three times per arm by default, needs --scaffold for setup scripts and --allow-tools for Bash, Write and Edit, and needs bubblewrap and socat on Linux or WSL2 on Windows for Bash",
+    "file": "evals/README.md",
+    "url": "https://code.claude.com/docs/en/plugin-evals",
+    "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  }
+]

@@ -1,7 +1,9 @@
 version: 2
 updates:
+  # requirements.txt is a hash lock made from requirements.in. If an update breaks
+  # the lock, run the command at the top of requirements.txt and push the result.
   - package-ecosystem: "pip"
-    directory: "/"
+    directory: "/skills/youtube/execution"
     schedule:
       interval: "weekly"
     labels:

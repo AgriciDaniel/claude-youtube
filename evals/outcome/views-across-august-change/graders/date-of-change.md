@@ -1,0 +1,5 @@
+---
+type: regex
+pattern: '\b2[47](?:th)?(?: (?:of )?Aug(?:ust)?\b| ?(?:to|and|or|-) ?2[47](?:th)? Aug)|\bAug(?:ust)?\.? 2[47](?:th)?\b|2026-08-2[47]'
+flags: i
+---

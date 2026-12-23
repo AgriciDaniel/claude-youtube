@@ -1,0 +1,11 @@
+# Input for requirements.txt. Update with:
+#   uv pip compile --universal --python-version 3.11 --generate-hashes requirements.in -o requirements.txt
+google-api-python-client
+google-auth-oauthlib
+yt-dlp[default]
+# Windows has no time zone data of its own; the quota counter needs it.
+tzdata; sys_platform == "win32"
+
+# The last version with a ready-made file for Intel Macs is 48.0.1; later ones would need a Rust compiler there.
+cryptography<49 ; sys_platform == 'darwin' and platform_machine == 'x86_64'
+cryptography ; sys_platform != 'darwin' or platform_machine != 'x86_64'

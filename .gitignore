@@ -23,13 +23,15 @@ env/
 .DS_Store
 Thumbs.db
 
-# Claude Code
-.claude/
+# Claude Code (project notes are kept, personal settings are not)
+.claude/*
+!.claude/CLAUDE.md
 .tmp/
 
 # YouTube API credentials (never commit)
 *oauth_token*.json
 *client_secret*.json
+youtube-credentials.json
 credentials.json
 token.json
 
@@ -43,5 +45,4 @@ token.json
 
 # Development files (not part of the skill)
 skill-forge/
-claude.md
 youtube-research.md

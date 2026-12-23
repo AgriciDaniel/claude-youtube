@@ -1,226 +1,139 @@
 # claude-youtube
 
-> **Status: Beta** -- Actively developed. Core functionality is complete and tested. Breaking changes may occur before v1.0.
+A [Claude Code](https://claude.com/claude-code) skill for people who run a YouTube channel. It audits channels, finds video ideas, writes scripts, hooks, titles, descriptions and thumbnail briefs, plans Shorts and calendars, reads your Studio numbers, studies competitors, and plans monetisation under the rules that apply on your date.
 
-A comprehensive [Claude Code](https://claude.com/claude-code) skill for YouTube creators. Covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail briefs, content strategy, content calendars, Shorts optimization, analytics interpretation, monetization planning, competitor research, cross-platform repurposing, upload metadata packages, and data-driven video idea generation.
+Version 1.0.0. Outside facts in its reference files carry a link and the date they were read; our own rules of thumb are marked as such. Numbers nobody could trace are gone. It costs nothing to run beyond Claude Code: there is no paid service in it, and no step that changes anything on YouTube.
 
-**39 files** | **5,300+ lines of markdown** | **1,300+ lines of Python** | **14 sub-skills** | **9 reference guides** | **9 channel templates** | **6 execution scripts**
+**Coming from 0.1.0?** Read [Upgrading](#upgrading-from-010) first.
 
----
+## Install
 
-## What It Does
-
-claude-youtube turns Claude Code into a YouTube growth consultant. Instead of generic advice, every recommendation is grounded in platform-specific benchmarks, algorithm mechanics, and data from your actual channel.
-
-### 14 Commands
-
-| Command | What It Does |
-|---------|-------------|
-| `/youtube audit` | Full channel health audit across 4 dimensions (SEO, performance, content, monetization) with parallel agents |
-| `/youtube seo` | Video SEO package: 3 title variants, full description, tags, chapters, hashtags, VideoObject schema |
-| `/youtube script` | Retention-engineered script with hook/intro/content blocks, pattern interrupts every 60-90s, and CTA placement |
-| `/youtube hook` | 5 hook variants (shock, problem-agitation, story, curiosity-gap, social proof) with drop-off risk ratings |
-| `/youtube thumbnail` | Thumbnail brief with 3 A/B variants, color hex codes, composition specs, and title-thumbnail synergy check |
-| `/youtube strategy` | Channel positioning, content pillars (Hub/Hero/Help), niche viability, upload cadence, 30/60/90-day milestones |
-| `/youtube calendar` | Monthly content calendar with per-video metadata, Shorts supplement plan, and seasonal CPM timing |
-| `/youtube shorts` | Shorts production package: script with visual change markers, SEO metadata, performance prediction, loop setup |
-| `/youtube analyze` | Analytics interpretation: funnel diagnosis, retention graph classification, traffic source health, priority actions |
-| `/youtube repurpose` | Cross-platform package: Shorts clips, blog outline, LinkedIn post, X thread, email, podcast outline, community post |
-| `/youtube monetize` | Revenue strategy across 7 streams, brand deal rate card, external funnel design, 90-day activation plan |
-| `/youtube competitor` | Competitor analysis with 4 parallel agents: top videos, keyword gaps, format gaps, audience gaps |
-| `/youtube metadata` | Copy-paste-ready upload package: titles, description, tags, chapters, cards, end screens, publish settings |
-| `/youtube ideate` | 10 ranked video ideas with keyword analysis, hook angles, thumbnail concepts, and revenue potential |
-
----
-
-## Architecture
-
-Built on the [Agent Skills](https://github.com/anthropics/claude-code) open standard with a 3-layer architecture:
+In Claude Code 2.1.275 or later:
 
 ```
-skills/claude-youtube/
-  SKILL.md                          # Orchestrator (routing, context-gathering, quality gates)
-  sub-skills/                       # 14 sub-skill instruction files
-    audit.md, seo.md, script.md, hook.md, thumbnail.md,
-    strategy.md, calendar.md, shorts.md, analyze.md,
-    repurpose.md, monetize.md, competitor.md, metadata.md, ideate.md
-  references/                       # 9 data-grounded reference guides
-    algorithm-guide.md              # 3-system architecture, testing cascade, CTR/AVD benchmarks
-    seo-playbook.md                 # Title/description/tags/chapters rules, VideoObject schema
-    retention-scripting-guide.md    # Hook frameworks, pattern interrupts, CTA placement
-    thumbnail-ctr-guide.md          # CTR by niche, face psychology, A/B testing, title formulas
-    shorts-playbook.md              # Shorts algorithm, format specs, monetization
-    analytics-guide.md              # Metrics hierarchy, funnel ratios, RPM/CPM by niche
-    monetization-guide.md           # YPP tiers, 7 revenue streams, brand deal rates
-    repurposing-guide.md            # Hub/Hero/Help model, cross-platform workflows
-    dataforseo-integration.md       # DataForSEO MCP tool reference for live data
-  templates/                        # 9 channel-type templates
-    education-channel.md, entertainment-channel.md, tutorial-channel.md,
-    vlog-channel.md, review-channel.md, commentary-channel.md,
-    niche-authority-channel.md, personal-brand-channel.md, shorts-first-channel.md
-  execution/                        # 6 Python scripts for YouTube API integration
-    fetch_channel_data.py           # Channel stats + recent videos (~16 quota units)
-    fetch_video_analytics.py        # Private analytics via OAuth
-    search_competitor_videos.py     # Competitor video search (100 units/search)
-    fetch_transcript.py             # Transcript extraction via yt-dlp
-    utils/quota_tracker.py          # 10K unit/day quota management
-    utils/youtube_auth.py           # API key + OAuth 2.0 handler
+/plugin install youtube --marketplace AgriciDaniel/claude-youtube
 ```
 
-### How It Works
+Older versions need two steps: `/plugin marketplace add AgriciDaniel/claude-youtube`, then `/plugin install youtube@agricidaniel-youtube`. Claude Code does not update plugins from other people by itself; run `claude plugin update youtube@agricidaniel-youtube` when you want a new version.
 
-1. **Orchestrator** (`SKILL.md`) routes your request to the right sub-skill based on trigger phrases
-2. **Context-gathering** collects channel niche, size tier, and primary goal before any sub-skill runs
-3. **Channel type detection** loads the matching template (education, entertainment, tutorial, etc.) for niche-specific benchmarks
-4. **Sub-skills** load only the reference files they need, execute step-by-step, and produce structured output
-5. **Quality gates** verify specificity, data grounding, and completeness before delivery
-
----
-
-## Installation
-
-### Prerequisites
-
-- [Claude Code](https://claude.com/claude-code) CLI installed and configured
-
-### Quick Install
-
-Clone this repo into your Claude Code skills directory:
+**Without the plugin system.** Clone, look at the script, run it:
 
 ```bash
 git clone https://github.com/AgriciDaniel/claude-youtube.git
-cp -r claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
+cd claude-youtube
+./install.sh
 ```
 
-Or symlink for development:
+On Windows, in PowerShell, the last line is `powershell -ExecutionPolicy Bypass -File .\install.ps1`.
+
+It downloads the current version from GitHub, also when you run it from a checkout. It copies the skill to `~/.claude/skills/youtube` and the reading agent to `~/.claude/agents/youtube-reader.md`. Anything already there is moved to a dated folder under `~/.claude/backups` first. Set `CLAUDE_YOUTUBE_REF` to a tag to install that version. To remove the skill, run `./uninstall.sh` (Windows: `powershell -ExecutionPolicy Bypass -File .\uninstall.ps1`): it takes away only files it installed and you did not change.
+
+Use one way or the other. With both, the skill loads twice.
+
+## Commands
+
+Type `/youtube <word>`, or just say what you want. As a plugin the full name is `/youtube:youtube <word>`.
+
+| Command | You get |
+|---|---|
+| `audit` | a graded look at your channel, the three fixes that matter most, a 30 day plan |
+| `ideate` | what to make next, with the reason from your own data |
+| `strategy` | position, audience, content pillars, the first 90 days |
+| `calendar` | what to publish on which day, at a pace you can keep |
+| `script` | a full script with visuals and timing |
+| `hook` | openings built on different ideas |
+| `thumbnail` | up to three thumbnail briefs for a test, with a ready image prompt for each |
+| `seo` | search terms, titles, description, chapters |
+| `metadata` | everything to paste and choose in the upload form |
+| `shorts` | a Short, alone or leading to a long video |
+| `analyze` | what your Studio numbers say, and what to do next |
+| `monetize` | where you stand under the Partner Program rules, and which income to start with |
+| `competitor` | what other channels do, and where the gaps are |
+| `repurpose` | posts, an email, an article outline and clips from one video |
+
+Examples:
+
+```
+/youtube audit @yourchannel
+/youtube script "Repair a bike chain without tools"
+My views dropped in September, here is my export. What happened?
+Help me plan and script my next video about meal prep.
+```
+
+## What it needs
+
+| | Needed | For |
+|---|---|---|
+| Claude Code | yes | everything |
+| Your numbers from YouTube Studio (typed, export or screenshot) | no | `analyze`, `audit`, `monetize` |
+| Python 3.11 or later | no | the data scripts |
+| A YouTube Data API key (free) | no | public data of any channel |
+| Google sign-in for your own channel | no | your private analytics |
+
+Without any of the optional parts the skill works from what you tell it, and says what it could not check.
+
+### Data scripts
+
+They use free Google quota and only read. Their packages go into a private environment, where the skill finds them. `<skill folder>` is `~/.claude/skills/youtube` after `install.sh`. With the plugin, ask Claude to set up the YouTube scripts: it shows you these commands with the right folder.
+
+Linux and macOS:
 
 ```bash
-git clone https://github.com/AgriciDaniel/claude-youtube.git ~/claude-youtube
-ln -s ~/claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
+python3 -I -m venv ~/.claude/youtube-venv
+~/.claude/youtube-venv/bin/python -I -m pip install -r <skill folder>/execution/requirements.txt
 ```
 
-### Optional: YouTube API (for live channel data)
+Windows, in PowerShell:
 
-The skill works without API credentials by accepting manual data input. For automated data fetching:
-
-1. Get a YouTube Data API v3 key from [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com)
-2. Set the environment variable:
-   ```bash
-   export YOUTUBE_API_KEY="your-api-key-here"
-   ```
-3. For private analytics (own channel), set up OAuth 2.0 credentials
-
-### Optional: DataForSEO MCP (for live keyword/trend data)
-
-When configured, the skill uses live data for keyword research, YouTube SERP analysis, trend intelligence, and competitive research. Without it, the skill falls back to WebSearch.
-
-Add to `~/.claude/settings.json` under `mcpServers`:
-
-```json
-{
-  "dataforseo": {
-    "command": "npx",
-    "args": ["-y", "dataforseo-mcp-server"],
-    "env": {
-      "DATAFORSEO_USERNAME": "your-username",
-      "DATAFORSEO_PASSWORD": "your-password",
-      "ENABLED_MODULES": "SERP,KEYWORDS_DATA,DATAFORSEO_LABS,ONPAGE"
-    }
-  }
-}
+```powershell
+py -I -m venv "$HOME\.claude\youtube-venv"
+& "$HOME\.claude\youtube-venv\Scripts\python.exe" -I -m pip install -r "<skill folder>\execution\requirements.txt"
 ```
 
-Typical workflow costs $0.002-$0.04 per command. See [DataForSEO pricing](https://dataforseo.com/pricing).
+All versions are pinned with hashes. Intel Macs get an older `cryptography` (48.0.1), the last one with a ready-made file for them, so later fixes to it do not reach them. Transcripts also need a JavaScript runtime for YouTube, by default [Deno](https://deno.com).
 
-### Optional: NanoBanana MCP (for AI thumbnail generation)
+**Public data.** Create an API key in the [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com) with YouTube Data API v3 enabled. Under the key's API restrictions, allow only YouTube Data API v3. In your terminal run `export YOUTUBE_API_KEY="your key"` (PowerShell: `$env:YOUTUBE_API_KEY = "your key"`), and start Claude Code from it. Never paste a key into the chat.
 
-When configured, the `/youtube thumbnail` command generates actual thumbnail images using Gemini models instead of just text briefs.
+**Your own private numbers.** Enable the YouTube Analytics API too, create an OAuth client of type Desktop app, and save its file as `~/.claude/youtube_client_secrets.json`. Then sign in once, in your own terminal:
 
-```json
-{
-  "nanobanana": {
-    "command": "uvx",
-    "args": ["nanobanana-mcp-server"],
-    "env": {
-      "GEMINI_API_KEY": "your-gemini-api-key"
-    }
-  }
-}
+```bash
+~/.claude/youtube-venv/bin/python -I <skill folder>/execution/utils/youtube_auth.py --login
 ```
 
----
+On Windows use the `python.exe` from above. While the consent screen is in Testing, Google ends a sign-in after 7 days.
 
-## Usage
+## What it does not do
 
-After installation, use any command in Claude Code:
+* **Search volume.** It has none. Give it a keyword file if you have one. Otherwise it says that demand was not measured.
+* **Images.** It writes the brief and the prompt. If you have the free [banana-claude](https://github.com/AgriciDaniel/banana-claude) plugin, it can hand the prompt over; that plugin uses your own Google key. From version 4.0.0 on, it shows the plan with its price and asks before it pays for that plan; one yes can cover a set of up to nine pictures. Older versions do not make sure that you are asked.
+* **Uploads.** It never publishes, edits or deletes anything on YouTube.
+* **Comments.** No script fetches them. Paste or save the ones you want read.
+* **Promises.** No forecast of views, subscribers or income without your own numbers behind it.
 
-```
-> /youtube audit
-> /youtube ideate
-> /youtube script "How to Build a PC in 2025"
-> /youtube thumbnail
-> /youtube seo
-```
+## Upgrading from 0.1.0
 
-The skill will ask for any missing context (channel niche, size, goal) before running.
+1. **Move the old copy away first.** The old README told you to copy the skill to `~/.claude/skills/claude-youtube`; it now lives in `~/.claude/skills/youtube`. The installer moves an old copy to `~/.claude/backups` by itself. **The plugin does not:** an old copy would stay and answer `/youtube` in its place. So before you install the plugin, clone this repository and run its `uninstall.sh` (or `uninstall.ps1`), which moves the old copy to the same backup folder. If you linked the old folder for development, link `skills/youtube` again.
+2. **The paid tools are gone.** The skill no longer calls DataForSEO or an image server. If you added the MCP servers `dataforseo` or `nanobanana` for it, remove them unless something else needs them: they stay connected after the upgrade, and their calls can cost money. Run `claude mcp remove <name>`, or take the entry out of `~/.claude/settings.json`. The installer names the ones it finds and changes nothing there.
+3. **The key file is no longer read.** Set `YOUTUBE_API_KEY` instead of using `~/.claude/youtube-credentials.json`. The scripts print the command when they find the old file.
+4. **Replace your API key if you ran the scripts in 0.1.0.** An error message could print it. Make a new key in the Google Cloud Console and delete the old one. Your Google sign-in keeps working.
+5. **Old advice changed.** Fixed limits for click rate and retention, income tables and "drop the music to earn more" are gone, because YouTube's own pages say otherwise or no source could be found. See the [changelog](CHANGELOG.md).
 
-### Multi-command workflows
+## Safety
 
-Commands chain naturally:
+* Text from other channels is written by strangers. The commands have the scripts save it to a file (`--output`), an agent without shell, network or write access reads it, and the skill treats its report as unverified. Your own channel's data and what you paste are read directly.
+* Keys come from the environment and are never printed. Sign-in happens in your own terminal and is stored so that only you can read it.
+* What is not covered is written in [SECURITY.md](SECURITY.md).
 
-```
-> Help me plan and script my next video about meal prep for beginners
-```
+## Where the facts come from
 
-This triggers `ideate` -> `script` -> `metadata` sequentially, passing output between each step.
-
----
-
-## Reference Data
-
-All benchmarks and statistics in the reference guides are sourced and tagged:
-
-- **CTR benchmarks by niche** -- Focus Digital, December 2025
-- **Retention data** -- 10xCreator, Wistia, AIR Media-Tech
-- **Algorithm mechanics** -- Retention Rabbit (150M+ minutes analyzed), vidIQ (5.08M channels)
-- **Shorts algorithm** -- 35B views study, Tubefilter, Digital i
-- **Monetization rates** -- YouTube Creator Academy, industry reports
-- **SEO rules** -- 10xCreator (3M+ videos analyzed), Backlinko, HubSpot
-- **MrBeast methodology** -- Validated at 100M+ views/video scale
-
-Data points tagged with `[2025]` reflect 2024-2025 platform changes.
-
----
-
-## Requirements
-
-| Requirement | Required | Notes |
-|-------------|----------|-------|
-| Claude Code | Yes | Core dependency |
-| Python 3.8+ | For execution scripts | Not needed if providing data manually |
-| YouTube API key | No | Enables automated channel data fetching |
-| DataForSEO MCP | No | Enables live keyword/trend data |
-| NanoBanana MCP | No | Enables AI thumbnail generation |
-
----
+The reference files in [`skills/youtube/references`](skills/youtube/references) hold them, with links to YouTube Help, Google's developer pages, the FTC and the platforms. Studies by others are marked as secondary sources. [`docs/facts.json`](docs/facts.json) lists every fact with the day it was read and the day it should be read again; a weekly check opens an issue when one is due.
 
 ## Contributing
 
-This project is in beta. Issues, bug reports, and feature suggestions are welcome via [GitHub Issues](https://github.com/AgriciDaniel/claude-youtube/issues).
-
----
+Bug reports with your system and the exact error help most. Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request: we read contributed code, we do not run it, and we do not add third party services or product links.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT, see [LICENSE](LICENSE).
 
----
-
-## Author
-
-Built by [Agrici Daniel](https://agricidaniel.com/about) - AI Workflow Architect.
-
-- [Blog](https://agricidaniel.com/blog) - Deep dives on AI marketing automation
-- [AI Marketing Hub](https://www.skool.com/ai-marketing-hub) - Free community, 2,800+ members
-- [YouTube](https://www.youtube.com/@AgriciDaniel) - Tutorials and demos
-- [All open-source tools](https://github.com/AgriciDaniel)
+Built by [Agrici Daniel](https://agricidaniel.com/about). More: [blog](https://agricidaniel.com/blog), [AI Marketing Hub](https://www.skool.com/ai-marketing-hub), [YouTube](https://www.youtube.com/@AgriciDaniel), [all tools](https://github.com/AgriciDaniel).

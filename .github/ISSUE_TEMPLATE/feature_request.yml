@@ -1,31 +1,31 @@
-name: Feature Request
-description: Suggest a new feature or improvement
+name: Feature request
+description: Something the skill should do for your channel
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: We'd love to hear your ideas!
+      value: |
+        We do not add third party services, paid APIs, affiliate links or product placement. Describe the problem, and we look for a way without them.
   - type: textarea
     id: problem
     attributes:
-      label: Problem or use case
-      description: What problem does this solve or what would it enable?
+      label: What are you trying to do, and what is missing?
     validations:
       required: true
   - type: textarea
-    id: solution
+    id: result
     attributes:
-      label: Proposed solution
-      description: How would you like this to work?
+      label: What should you get?
+      description: An example of the result helps more than a design.
     validations:
       required: true
-  - type: dropdown
-    id: area
+  - type: input
+    id: command
     attributes:
-      label: Area
-      options:
-        - Bug fix
-        - New feature
-        - Documentation
-        - Performance
-        - Other
+      label: Command it belongs to
+      placeholder: /youtube script
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: If the idea rests on a rule or a number, link the primary source and say when you read it.

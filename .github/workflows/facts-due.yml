@@ -1,0 +1,56 @@
+name: Facts due
+
+# Every Monday: opens one issue with the facts whose re-check date has come, or
+# comments on the open one. The text comes from docs/facts.json on main only.
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facts-due
+
+jobs:
+  facts-due:
+    name: Remind about facts that are due
+    if: github.repository == 'AgriciDaniel/claude-youtube' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: List the facts that are due
+        id: facts
+        run: |
+          status=0
+          python3 -I scripts/ci/check_facts.py --due > "$RUNNER_TEMP/facts.md" || status=$?
+          cat "$RUNNER_TEMP/facts.md"
+          case "$status" in
+            0) echo "due=false" >> "$GITHUB_OUTPUT" ;;
+            1) echo "due=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+
+      - name: Open the issue or comment on it
+        if: steps.facts.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Outside facts are due for a re-check
+        run: |
+          # Only an issue made by this workflow counts, so nobody else's issue is touched.
+          number="$(gh issue list --app github-actions --state open --limit 200 \
+            --json number,title --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body-file "$RUNNER_TEMP/facts.md"
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/facts.md"
+          fi
