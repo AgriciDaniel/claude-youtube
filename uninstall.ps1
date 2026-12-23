@@ -64,6 +64,17 @@ function Uninstall-ClaudeYouTube {
         Write-Host "  It has no list of installed files, so nothing in it was deleted."
     }
 
+    # Not Get-FileHash: Windows PowerShell 5.1 cannot load it when PowerShell 7 started the program
+    # that started this script, because it then gets the module folders of PowerShell 7.
+    function Get-Sha256([string]$Path) {
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            $stream = [IO.File]::OpenRead($Path)
+            try { return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace("-", "").ToLowerInvariant() }
+            finally { $stream.Dispose() }
+        } finally { $sha.Dispose() }
+    }
+
     # Deletes a file if the list has it with the same hash, else names it.
     # Returns true if the file was kept.
     function Remove-IfOurs($Item, [string]$Relative, $Known) {
@@ -72,7 +83,7 @@ function Uninstall-ClaudeYouTube {
             return $true
         }
         if (-not (Test-Link $Item) -and -not $Item.PSIsContainer) {
-            $hash = (Get-FileHash -LiteralPath $Item.FullName -Algorithm SHA256).Hash
+            $hash = Get-Sha256 $Item.FullName
             if ($hash -eq $Known[$Relative]) {
                 Remove-Item -LiteralPath $Item.FullName -Force
                 return $false

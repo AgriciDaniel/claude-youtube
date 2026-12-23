@@ -356,7 +356,8 @@ class BashTests(InstallerTests, unittest.TestCase):
 @unittest.skipUnless(shutil.which("pwsh"), "needs PowerShell")
 class PowerShellTests(InstallerTests, unittest.TestCase):
     def start(self, name, env):
-        command = "Get-Content -Raw -LiteralPath $env:SCRIPT_UNDER_TEST | Invoke-Expression"
+        # Windows PowerShell 5.1 has no Get-FileHash when PowerShell 7 started the program that started it.
+        command = "function Get-FileHash { throw 'Get-FileHash is not there' }; Get-Content -Raw -LiteralPath $env:SCRIPT_UNDER_TEST | Invoke-Expression"
         return subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-Command", command],
                               env={**env, "SCRIPT_UNDER_TEST": str(REPO / f"{name}.ps1")},
                               cwd=self.root, capture_output=True, text=True, timeout=120)

@@ -32,6 +32,17 @@ function Install-ClaudeYouTube {
     $skillsDir = Join-Path $claudeDir "skills"
     $agentsDir = Join-Path $claudeDir "agents"
 
+    # Not Get-FileHash: Windows PowerShell 5.1 cannot load it when PowerShell 7 started the program
+    # that started this script, because it then gets the module folders of PowerShell 7.
+    function Get-Sha256([string]$Path) {
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try {
+            $stream = [IO.File]::OpenRead($Path)
+            try { return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace("-", "").ToLowerInvariant() }
+            finally { $stream.Dispose() }
+        } finally { $sha.Dispose() }
+    }
+
     # Moves a path to the backup folder. Of a link, only the link is removed.
     function Move-Aside([string]$Folder, [string]$Name) {
         $path = Join-Path (Join-Path $claudeDir $Folder) $Name
@@ -71,7 +82,7 @@ function Install-ClaudeYouTube {
         } catch {
             # A move can be a copy and a delete. If only the delete failed, drop the copy.
             if ((Test-Path -LiteralPath $path -PathType Leaf) -and (Test-Path -LiteralPath $place -PathType Leaf) -and
-                (Get-FileHash -LiteralPath $path).Hash -eq (Get-FileHash -LiteralPath $place).Hash) {
+                (Get-Sha256 $path) -eq (Get-Sha256 $place)) {
                 Remove-Item -LiteralPath $place -Force
             }
             $state.HalfMoved = Test-Path -LiteralPath $place
@@ -174,7 +185,7 @@ function Install-ClaudeYouTube {
         $lines = @("# Files installed by claude-youtube, commit $commit. The uninstaller reads this list.")
         foreach ($file in @(Get-ChildItem -LiteralPath $root -Recurse -Force | Where-Object { -not $_.PSIsContainer })) {
             $relative = $file.FullName.Substring($root.Length + 1).Replace("\", "/")
-            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLower()
+            $hash = Get-Sha256 $file.FullName
             $lines += "$hash  $relative"
         }
         # Same format as install.sh writes: UTF-8 without a mark, line feeds only.

@@ -425,7 +425,10 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
             with self.subTest(shell=shell):
                 home = self.root / f"home of {shell}"
                 claude = home / ".claude"
-                (claude / "skills" / "mine").mkdir(parents=True)
+                for name in ("mine", "claude-youtube"):
+                    (claude / "skills" / name).mkdir(parents=True)
+                    (claude / "skills" / name / "SKILL.md").write_text(name)
+                (claude / "settings.json").write_text('{"mcpServers": {"nanobanana": {"command": "x"}}}')
                 env = {**os.environ, "USERPROFILE": str(home), "CLAUDE_YOUTUBE_REPO": source.as_uri()}
                 env.pop("CLAUDE_YOUTUBE_REF", None)
 
@@ -434,8 +437,12 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
                                            "-File", str(REPO / script)], env=env, cwd=self.root,
                                           capture_output=True, text=True, errors="replace", timeout=120)
                     self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+                    return done.stdout
 
-                run("install.ps1")
+                self.assertIn("still names the MCP server nanobanana.", run("install.ps1"))
+                [moved] = (claude / "backups").glob("youtube-*/skills/claude-youtube/SKILL.md")
+                self.assertEqual(moved.read_text(), "claude-youtube")
+                self.assertFalse((claude / "skills" / "claude-youtube").exists())
                 skill = claude / "skills" / "youtube"
                 installed = {p.relative_to(skill) for p in skill.rglob("*") if p.is_file()}
                 expected = {p.relative_to(source / "skills/youtube")
@@ -446,7 +453,7 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
                 run("uninstall.ps1")
                 self.assertFalse(skill.exists())
                 self.assertFalse((claude / "agents" / "youtube-reader.md").exists())
-                self.assertTrue((claude / "skills" / "mine").is_dir())
+                self.assertTrue((claude / "skills" / "mine" / "SKILL.md").is_file())
 
 
 class HelpTests(TempFolder, unittest.TestCase):
