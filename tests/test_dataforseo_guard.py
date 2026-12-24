@@ -261,6 +261,15 @@ class HookTests(unittest.TestCase):
 
 
 class SetupTests(unittest.TestCase):
+    def test_the_public_texts_say_what_the_prompt_covers(self):
+        """Only the plugin, only a server with this name, and a price only for the tools of the table."""
+        for name in ("README.md", "CHANGELOG.md", "SECURITY.md", "docs/dataforseo.md"):
+            with self.subTest(name):
+                text = (REPO / name).read_text(encoding="utf-8")
+                self.assertIn("server named `dataforseo`", text)
+                self.assertIn(f"for the {len(GUARD['PRICES'])} tools", text)
+                self.assertNotRegex(text, r"(?i)where nobody can answer|before every one|asks before each call\b(?! to)")
+
     def test_the_guide_holds_no_key_and_pins_the_server(self):
         text = (REPO / "docs" / "dataforseo.md").read_text(encoding="utf-8")
         rule, setup = (json.loads(block) for block in re.findall(r"^ *```json\n(.*?)```", text, re.S | re.M))

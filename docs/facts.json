@@ -1342,5 +1342,21 @@
     "read": "2026-12-24",
     "recheck": "2027-03-24",
     "source": "primary"
+  },
+  {
+    "claim": "In a claude -p run without a permission host, Claude Code denies a call that would prompt unless something approves it",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "/plugin install with --marketplace in a session needs Claude Code 2.1.275 or later",
+    "file": "README.md",
+    "url": "https://code.claude.com/docs/en/discover-plugins",
+    "read": "2026-12-24",
+    "recheck": "2027-06-24",
+    "source": "primary"
   }
 ]

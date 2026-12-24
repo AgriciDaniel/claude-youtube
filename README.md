@@ -8,7 +8,7 @@ Version 1.0.0. Outside facts in its reference files carry a link and the date th
 
 ## Install
 
-In Claude Code 2.1.275 or later:
+In Claude Code [2.1.275 or later](https://code.claude.com/docs/en/discover-plugins):
 
 ```
 /plugin install youtube --marketplace AgriciDaniel/claude-youtube
@@ -111,7 +111,9 @@ On Windows use the `python.exe` from above. While the consent screen is in Testi
 
 With a DataForSEO account, `seo`, `ideate`, `strategy`, `calendar`, `competitor`, `audit`, `analyze`, `metadata` and `thumbnail` can look up search volume on Google, related terms, trends, and YouTube results and comments. There is no search volume for YouTube itself.
 
-DataForSEO bills you for each call. The plugin shows the estimated price in Claude Code's permission prompt before every one, and refuses where nobody can answer. A copy made by `install.sh` or `install.ps1` has no such prompt, so it is told to make no DataForSEO call. [Setup, prices and limits](docs/dataforseo.md).
+DataForSEO bills you for each call. The plugin asks before each call to a server named `dataforseo`, in Claude Code's permission prompt. It shows an estimated price for the 12 tools in our table, and asks without a price for any other tool of that server. In the modes that skip prompts and in unattended sessions it refuses the call. Claude Code older than 2.1.295 can let a call through if this check fails or runs too long.
+
+A server with another name gets no such prompt. Neither does a copy made by `install.sh` or `install.ps1`, so that copy is told to make no DataForSEO call. [Setup, prices and limits](docs/dataforseo.md).
 
 ## What it does not do
 
@@ -125,7 +127,7 @@ DataForSEO bills you for each call. The plugin shows the estimated price in Clau
 
 1. **Move the old copy away first.** The old README told you to copy the skill to `~/.claude/skills/claude-youtube`; it now lives in `~/.claude/skills/youtube`. The installer moves an old copy to `~/.claude/backups` by itself. **The plugin does not:** an old copy would stay and answer `/youtube` in its place. So before you install the plugin, clone this repository and run its `uninstall.sh` (or `uninstall.ps1`), which moves the old copy to the same backup folder. If you linked the old folder for development, link `skills/youtube` again.
 2. **DataForSEO stays, the image server goes.** The installer names the two MCP servers of 0.1.0 if it finds them, and changes nothing there.
-   * `dataforseo`: the skill still uses it, now only as a plugin, with the price in a prompt before each call. Set it up again as the [guide](docs/dataforseo.md) says: the old entry was in a file that Claude Code does not read for servers, and it named no version.
+   * `dataforseo`: the skill still uses it, now only as a plugin, which asks before each call to a server with this name ([what the prompt covers](#dataforseo-optional)). Set it up again as the [guide](docs/dataforseo.md) says: the old entry was in a file that Claude Code does not read for servers, and it named no version.
    * `nanobanana`: nothing here uses it, and its calls can cost money. Remove it unless something else needs it: run `claude mcp remove nanobanana`, or take the entry out of `~/.claude/settings.json`.
 3. **The key file is no longer read.** Set `YOUTUBE_API_KEY` instead of using `~/.claude/youtube-credentials.json`. The scripts print the command when they find the old file.
 4. **Replace your API key if you ran the scripts in 0.1.0.** An error message could print it. Make a new key in the Google Cloud Console and delete the old one. Your Google sign-in keeps working.
@@ -140,9 +142,9 @@ DataForSEO bills you for each call. The plugin shows the estimated price in Clau
 
 ## Safety
 
-* Text from other channels is written by strangers. The commands have the scripts save it to a file (`--output`), an agent without shell, network or write access reads it, and the skill treats its report as unverified. Your own channel's data and what you paste are read directly.
+* Text from other channels is written by strangers. The commands tell Claude to save it to a file (`--output`), to have an agent without shell, network or write access read it, and to treat the report as unverified. This is an instruction, not a lock: without `--output` a script prints everything into the conversation. Your own channel's data and what you paste are read directly.
 * Keys come from the environment and are never printed. Sign-in happens in your own terminal and is stored so that only you can read it.
-* The one paid source, DataForSEO, is off until you connect it, and the plugin asks before each call.
+* The one paid source, DataForSEO, is off until you connect it. What the plugin's prompt covers is written [above](#dataforseo-optional).
 * What is not covered is written in [SECURITY.md](SECURITY.md).
 
 ## Where the facts come from

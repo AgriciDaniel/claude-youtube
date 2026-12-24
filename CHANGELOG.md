@@ -10,7 +10,7 @@ The first release with a version you can install as a plugin. Every reference fi
 * **The folder is now `skills/youtube`**, not `skills/claude-youtube`. The installer moves an old copy to `~/.claude/backups`. The plugin does not, so run the new `uninstall.sh` before you install it. Development links must be made again.
 * **The key file `~/.claude/youtube-credentials.json` is no longer read.** Set `YOUTUBE_API_KEY`. The scripts print the one command that takes the key from the old file.
 * **Python 3.11 or later** is needed for the scripts and for the price prompt of DataForSEO.
-* **DataForSEO stays optional, and now asks before each call.** The plugin shows the estimated price in Claude Code's permission prompt, and refuses where nobody can answer. A copy made by `install.sh` or `install.ps1` has no such prompt, so it is told to make no DataForSEO call. Set the server up again as the [guide](docs/dataforseo.md) says: it names version 2.8.10, whose tools the skill uses, and keeps your password out of the file.
+* **DataForSEO stays optional, now with a prompt.** The plugin asks before each call to a server named `dataforseo`, with an estimated price for the 12 tools in its table and without one for any other tool there. It refuses in the modes that skip prompts and in unattended sessions. Claude Code older than 2.1.295 can let a call through if this check fails or runs too long. A server with another name gets no such prompt. A copy made by `install.sh` or `install.ps1` has none either, so it is told to make no DataForSEO call. Set the server up again as the [guide](docs/dataforseo.md) says: it names version 2.8.10, whose tools the skill uses, and keeps your password out of the file.
 * **NanoBanana is gone.** The skill writes the image prompt, and the banana-claude plugin can take it over if you have it. Remove the server `nanobanana` from your Claude settings if nothing else uses it; the installer names it if it finds it.
 * **A clone made on Windows before this version can keep CRLF line ends**, and bash cannot read such a script. New clones get LF. In an older one, commit or stash your changes, update, and run `git rm -r -q . && git reset -q --hard` in Git Bash or WSL. The [README](README.md#upgrading-from-010) says what this does.
 
@@ -28,7 +28,7 @@ The first release with a version you can install as a plugin. Every reference fi
 
 ### DataForSEO
 
-* The skill never calls a tool to find out whether the server is there. That call was billed.
+* The skill no longer tells Claude to call a tool to find out whether the server is there. That call was billed.
 * Prices are read from DataForSEO's pages, with links and dates. 0.1.0 named $0.002 to $0.04 per command, but one search volume request alone is about $0.09.
 * The country goes into `location_name`. Server 2.8.10 drops the old `location_code` without an error, so the answer can be for another country.
 * Volume and difficulty are called what they are: figures for Google, not for YouTube. Price per click is no longer used to guess income.
@@ -42,7 +42,7 @@ The first release with a version you can install as a plugin. Every reference fi
 
 ### Scripts
 
-* Transcripts use the creator's own subtitles first, understand short time stamps and drop the repeated lines of automatic captions. Reported by [mlubbad](https://github.com/mlubbad) in #6.
+* Transcripts prefer the creator's own subtitles and fall back to automatic captions. They understand short time stamps and drop the repeated lines of automatic captions. Reported by [mlubbad](https://github.com/mlubbad) in #6.
 * The analytics script asked for two numbers that YouTube does not offer there and failed. It now asks for engaged views and average percentage viewed, ends three days back because of YouTube's delay, and says which report failed. `--start` and `--end` choose a period, and `--channel` gives the totals of the whole channel. `last_day` in the result says whether all reports hold the last day of the range.
 * The quota counter follows Google's three daily limits and Pacific Time. A project with a larger quota can set its own limits.
 * Channel and search results say how many videos were asked for and how many came back.
@@ -61,7 +61,7 @@ The first release with a version you can install as a plugin. Every reference fi
 
 ### Safety and upkeep
 
-* Text by strangers is read by `youtube-reader`, an agent without shell, network or write access. See [SECURITY.md](SECURITY.md) for what this does not cover.
+* The commands tell Claude to hand text by strangers to `youtube-reader`, an agent without shell, network or write access. This is an instruction, not a lock. See [SECURITY.md](SECURITY.md) for what this does not cover.
 * The installer backs up what it finds, puts everything back if a step fails, and takes a version with `CLAUDE_YOUTUBE_REF`. The uninstaller deletes only unchanged files it installed.
 * Tests, checks for new hosts and hidden characters, and a list of all outside facts with the day each must be read again.
 

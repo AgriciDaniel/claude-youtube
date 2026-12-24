@@ -12,13 +12,13 @@ The README of 0.1.0 named $0.002 to $0.04 per command. That was too low: one sea
 
 ## What asks you before a call
 
-* **The plugin asks for every call.** Its hook, [`hooks/dataforseo_guard.py`](../hooks/dataforseo_guard.py), puts the estimated price into Claude Code's permission prompt. There is no budget and no yes for several calls.
-* **Where nobody can answer, it refuses:** in the modes that skip prompts and in `claude -p`. It also refuses if it cannot run, for example without Python.
+* **The plugin asks before each call to a server named `dataforseo`.** Its hook, [`hooks/dataforseo_guard.py`](../hooks/dataforseo_guard.py), uses Claude Code's permission prompt. The prompt shows an estimated price for the 12 tools in [our table](../skills/youtube/references/dataforseo-integration.md#tools-and-prices). For any other tool of that server it asks without a price. There is no budget and no yes for several calls.
+* **It refuses in the modes that skip prompts** (`bypassPermissions` and `dontAsk`) and in a session that Claude Code marks as unattended. In a `claude -p` run without that mark it asks, and Claude Code [denies the call](https://code.claude.com/docs/en/hooks) unless something you set up approves it. It also refuses if no Python starts it.
 * **Only the plugin has the hook.** `install.sh` and `install.ps1` copy the skill without it. That copy is told to make no DataForSEO call. To use the data there, give the skill a keyword file.
-* **It is on for all your work.** While the plugin is on, it asks for each call to a server named `dataforseo`, also when another skill makes it.
-* **What it is not:** it cannot see calls outside Claude Code or to a server with another name, and it does not add up what you spent. So set a daily limit at DataForSEO as well: requests over it [are refused](https://dataforseo.com/help-center/limit-my-payments).
+* **It is on for all your work.** While the plugin is on, it also asks when another skill makes the call.
+* **What it is not:** a call to a server with another name, or outside Claude Code, gets no prompt from it, and it does not add up what you spent. So set a daily limit at DataForSEO as well: requests over it [are refused](https://dataforseo.com/help-center/limit-my-payments).
 
-Claude Code [2.1.295 or later](https://code.claude.com/docs/en/hooks) also refuses the call if the hook is stopped or runs too long. Older versions let it through in that case.
+**Your version of Claude Code matters.** From [2.1.295](https://code.claude.com/docs/en/hooks) on, it also refuses the call if the hook fails, is stopped or runs too long. Older versions can let the call through then, without our prompt.
 
 **On Windows,** Claude Code runs the hook in Git Bash, or [in PowerShell if Git Bash is not installed](https://code.claude.com/docs/en/hooks). Its command is written for Git Bash, and our tests do not run that command on Windows. If every call is refused there, install [Git for Windows](https://git-scm.com/downloads/win) and start a new session.
 
