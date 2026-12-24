@@ -20,7 +20,7 @@ With a topic only, go on: use the public search below, and say that demand was n
 
 - [seo-playbook](../references/seo-playbook.md): all of it, except Languages and Cards if they are not asked for. "Google Search" only if a web page is involved.
 - [algorithm-guide](../references/algorithm-guide.md): the Search row in "What counts on each surface"; "Ask YouTube" if the video answers questions.
-- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `seo`.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `dataforseo_labs_google_keyword_overview` (`keywords`: 50) for the candidate terms; 1 `dataforseo_labs_google_keyword_suggestions` (`limit`: 50) for the main term.
 
 ## Steps
 

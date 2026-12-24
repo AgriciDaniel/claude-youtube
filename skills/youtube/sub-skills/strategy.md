@@ -23,7 +23,7 @@ If hours are unknown, assume one person with six to eight hours a week, say so i
 - [seo-playbook](../references/seo-playbook.md): Finding topics and search terms.
 - [monetization-guide](../references/monetization-guide.md): What changes on 1 February 2027, Work it out for this creator, What blocks monetisation, Income outside YouTube.
 - For a channel that exists: [analytics-guide](../references/analytics-guide.md), Channel health.
-- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `strategy`.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `kw_data_google_ads_search_volume` (`keywords`: 15) for the words of the niche; 1 `kw_data_google_trends_explore` (`keywords`: 5) for the main ones.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps

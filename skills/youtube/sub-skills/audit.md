@@ -24,7 +24,7 @@ Ask once for the Studio and Earn tab numbers. If they do not come, go on: two pa
 - [monetization-guide](../references/monetization-guide.md): What changes on 1 February 2027, Work it out for this creator, What blocks monetisation.
 - [repurposing-guide](../references/repurposing-guide.md): Series, shows and playlists, and Content mix.
 - With a screenshot or a creator on camera: [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md), Design checklist and Faces.
-- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `audit`.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `kw_data_google_ads_search_volume` (`keywords`: 50) for the words in the channel's titles; 3 `serp_youtube_organic_live_advanced` (`block_depth`: 20) for one core term each.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps

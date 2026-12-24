@@ -24,7 +24,7 @@ With a subject only, go on, but say in the first line that the ideas rest on pub
 - [algorithm-guide](../references/algorithm-guide.md): What counts on each surface, Judge a video fairly.
 - [analytics-guide](../references/analytics-guide.md): Compare periods across the changes, when videos from before and after August or November 2026 are compared.
 - [monetization-guide](../references/monetization-guide.md): "What blocks monetisation", for a series, AI-made videos or a sensitive topic.
-- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `ideate`.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `dataforseo_labs_google_keyword_ideas` (`limit`: 50) from the niche; 1 `kw_data_google_ads_search_volume` (`keywords`: 50) for the candidates; 1 `kw_data_google_trends_explore` (`keywords`: 5) for the main ones.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps

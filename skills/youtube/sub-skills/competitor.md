@@ -18,7 +18,7 @@ What rival channels do that works, measured against their own normal, and which 
 - [repurposing-guide](../references/repurposing-guide.md): Gaps against competitors, Positioning.
 - [analytics-guide](../references/analytics-guide.md): Compare periods across the changes, point 6.
 - [seo-playbook](../references/seo-playbook.md): Titles.
-- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `competitor`.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `kw_data_google_ads_search_volume` (`keywords`: 50) for the gaps; 5 `serp_youtube_video_comments_live_advanced` (`depth`: 20) for the comments of one video each, only when the user supplied none.
 
 ## Steps
 

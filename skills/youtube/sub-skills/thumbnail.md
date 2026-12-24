@@ -21,7 +21,7 @@ With a topic only, build the ideas on objects, results or scenes the video must 
 
 - [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md): What a good thumbnail does, Design checklist, Faces, File rules, A/B tests, and Dynamic thumbnails. "Reading click rate" only if the user brought numbers.
 - [shorts-playbook](../references/shorts-playbook.md): "Title, hashtags and thumbnail" for a Short. Shorts cannot be tested, so give one idea.
-- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `thumbnail`.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `serp_youtube_organic_live_advanced` (`block_depth`: 20) for the main term, in the viewers' country.
 
 ## Steps
 

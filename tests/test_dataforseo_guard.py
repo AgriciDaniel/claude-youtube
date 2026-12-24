@@ -17,7 +17,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SCRIPT = REPO / "hooks" / "dataforseo_guard.py"
 REFERENCE = REPO / "skills" / "youtube" / "references" / "dataforseo-integration.md"
+SKILLS = REPO / "skills" / "youtube"
 GUARD = runpy.run_path(str(SCRIPT))
+# How the reference and the command files write a planned call: 3 `serp_youtube_...` (`block_depth`: 20)
+CALL = re.compile(r"(\d+) `(\w+)` \(`(\w+)`: (\d+)\)")
 PREFIX = "mcp__dataforseo__"
 VOLUME = PREFIX + "kw_data_google_ads_search_volume"
 [ENTRY] = json.loads((REPO / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"]
@@ -74,6 +77,53 @@ class PriceTests(unittest.TestCase):
                 self.assertEqual(figures, [Decimal(part) for part in (call, unit) if part])
                 self.assertEqual("each 20" in rows[tool], per_unit == 20)
         self.assertIn(f"read {GUARD['PRICES_READ']} on the price pages", text)
+
+
+class CommandTests(unittest.TestCase):
+    """What each command may fetch: the table in the reference, the command files and the README."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = REFERENCE.read_text(encoding="utf-8")
+        table = cls.text.split("\n## What each command may fetch\n")[1].split("\n## ")[0]
+        cls.rows = {name: (calls, price) for name, calls, price in
+                    re.findall(r"^\| `(\w+)` \| (.+) \| \$([\d.]+) \|$", table, re.M)}
+        cls.lines = {}
+        for path in sorted((SKILLS / "sub-skills").glob("*.md")):
+            found = [line for line in path.read_text(encoding="utf-8").split("\n") if "(../references/dataforseo-" in line]
+            if found:
+                [cls.lines[path.stem]] = found
+
+    def test_the_command_lists_agree(self):
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        listed = re.findall(r"`(\w+)`", re.search(r"^With a DataForSEO account, (.*?) can look up", readme, re.M)[1])
+        self.assertEqual(len(listed), 9)
+        self.assertEqual(sorted(listed), sorted(self.rows))
+        self.assertEqual(sorted(listed), sorted(self.lines))
+
+    def test_each_estimate_covers_its_calls(self):
+        """Never below the sum that the hook shows for these calls, and less than one cent above it."""
+        self.assertTrue(self.rows)
+        for name, (calls, price) in self.rows.items():
+            with self.subTest(name):
+                planned = CALL.findall(calls)
+                self.assertTrue(planned, "the row names no call with its size")
+                self.assertEqual([tool for _, tool, _, _ in planned], re.findall(r"`(\w+_\w+_\w+)`", calls))
+                total = Decimal(0)
+                for times, tool, field, number in planned:
+                    priced_by = GUARD["PRICES"][tool][2]
+                    self.assertEqual(field, priced_by or "keywords")
+                    value = ["a"] * int(number) if field == "keywords" else int(number)
+                    total += int(times) * GUARD["estimate"](tool, {field: value})
+                self.assertGreaterEqual(Decimal(price), total)
+                self.assertLess(Decimal(price) - total, Decimal("0.01"))
+
+    def test_the_command_files_ask_for_the_same_calls(self):
+        self.assertTrue(self.lines)
+        for name, line in self.lines.items():
+            with self.subTest(name):
+                self.assertEqual(CALL.findall(line), CALL.findall(self.rows[name][0]))
+                self.assertTrue(CALL.search(line))
 
 
 class DecisionTests(unittest.TestCase):
