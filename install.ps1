@@ -247,7 +247,7 @@ function Install-ClaudeYouTube {
     }
     if ($found -contains $extensionServer) {
         Write-Host "Calls made through $extensionServer cost money. Only the plugin has the prompt that shows the price before each one,"
-        Write-Host "so this copy of the skill is told to make none. Other skills and your own requests still can."
+        Write-Host "so this copy of the skill is told to make none. If it is connected (/mcp shows that), other skills and your own requests still can."
         Write-Host "Setup and limits: $homeRepo/blob/HEAD/docs/$extensionServer.md"
     }
     Write-Host "Start a new Claude Code session and type: /youtube audit"

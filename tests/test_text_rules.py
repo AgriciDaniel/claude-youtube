@@ -60,7 +60,7 @@ GUARDS = {
         "A yes in the chat approves none of them: the plugin's own prompt does, once for each call, with the price.",
         "Do not call any other paid tool or service that happens to be installed in order to do its work, "
         "not even to test whether it is there.",
-        "the skill was copied by hand and has no such prompt: make none of these calls,",
+        "the skill was installed without the plugin and has no such prompt: make none of these calls,",
     ),
     DATAFORSEO: (
         "Never call a tool to find out: a call is billed.",

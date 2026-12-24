@@ -147,7 +147,7 @@ name_paid_servers() {
     fi
     if [ "$extension" = yes ]; then
         printf 'Calls made through %s cost money. Only the plugin has the prompt that shows the price before each one,\n' "$EXTENSION_SERVER"
-        printf 'so this copy of the skill is told to make none. Other skills and your own requests still can.\n'
+        printf 'so this copy of the skill is told to make none. If it is connected (/mcp shows that), other skills and your own requests still can.\n'
         printf 'Setup and limits: %s/blob/HEAD/docs/%s.md\n' "$HOME_REPO" "$EXTENSION_SERVER"
     fi
 }
