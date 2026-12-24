@@ -2,7 +2,7 @@
 
 A [Claude Code](https://claude.com/claude-code) skill for people who run a YouTube channel. It audits channels, finds video ideas, writes scripts, hooks, titles, descriptions and thumbnail briefs, plans Shorts and calendars, reads your Studio numbers, studies competitors, and plans monetisation under the rules that apply on your date.
 
-Version 1.0.0. Outside facts in its reference files carry a link and the date they were read; our own rules of thumb are marked as such. Numbers nobody could trace are gone. It costs nothing to run beyond Claude Code: there is no paid service in it, and no step that changes anything on YouTube.
+Version 1.0.0. Outside facts in its reference files carry a link and the date they were read; our own rules of thumb are marked as such. Numbers nobody could trace are gone. It costs nothing to run beyond Claude Code, unless you connect [DataForSEO](#dataforseo-optional), which bills you for each call. No step changes anything on YouTube.
 
 **Coming from 0.1.0?** Read [Upgrading](#upgrading-from-010) first.
 
@@ -69,12 +69,13 @@ Help me plan and script my next video about meal prep.
 | Python 3.11 or later | no | the data scripts |
 | A YouTube Data API key (free) | no | public data of any channel |
 | Google sign-in for your own channel | no | your private analytics |
+| A DataForSEO account (paid) | no | search volume, related terms, trends |
 
 Without any of the optional parts the skill works from what you tell it, and says what it could not check.
 
 **Tested on** Linux (Ubuntu), macOS and Windows, with Python 3.11 and 3.14, by the automatic tests on GitHub. They use made-up answers from YouTube. A real API key and a real Google sign-in have not been tried with this version.
 
-**Hosts.** The scripts talk to `youtube.googleapis.com` and `youtubeanalytics.googleapis.com` for data, `accounts.google.com` and `oauth2.googleapis.com` for the sign-in, and `www.youtube.com` for transcripts.
+**Hosts.** The scripts talk to `youtube.googleapis.com` and `youtubeanalytics.googleapis.com` for data, `accounts.google.com` and `oauth2.googleapis.com` for the sign-in, and `www.youtube.com` for transcripts. If you connect DataForSEO, its own server talks to that company.
 
 ### Data scripts
 
@@ -106,18 +107,26 @@ All versions are pinned with hashes. Intel Macs get an older `cryptography` (48.
 
 On Windows use the `python.exe` from above. While the consent screen is in Testing, Google ends a sign-in after 7 days.
 
+### DataForSEO (optional)
+
+With a DataForSEO account, `seo`, `ideate`, `strategy`, `calendar`, `competitor`, `audit`, `analyze`, `metadata` and `thumbnail` can look up search volume on Google, related terms, trends, and YouTube results and comments. There is no search volume for YouTube itself.
+
+DataForSEO bills you for each call. The plugin shows the estimated price in Claude Code's permission prompt before every one, and refuses where nobody can answer. A copy made by `install.sh` or `install.ps1` has no such prompt, so it is told to make no DataForSEO call. [Setup, prices and limits](docs/dataforseo.md).
+
 ## What it does not do
 
-* **Search volume.** It has none. Give it a keyword file if you have one. Otherwise it says that demand was not measured.
+* **Search volume on its own.** It comes from your keyword file or from DataForSEO. Without either, the skill says that demand was not measured.
 * **Images.** It writes the brief and the prompt. If you have the free [banana-claude](https://github.com/AgriciDaniel/banana-claude) plugin, it can hand the prompt over; that plugin uses your own Google key. From version 4.0.0 on, it shows the plan with its price and asks before it pays for that plan; one yes can cover a set of up to nine pictures. Older versions do not make sure that you are asked.
 * **Uploads.** It never publishes, edits or deletes anything on YouTube.
-* **Comments.** No script fetches them. Paste or save the ones you want read.
+* **Comments.** No script fetches them. Paste or save the ones you want read, or connect DataForSEO.
 * **Promises.** No forecast of views, subscribers or income without your own numbers behind it.
 
 ## Upgrading from 0.1.0
 
 1. **Move the old copy away first.** The old README told you to copy the skill to `~/.claude/skills/claude-youtube`; it now lives in `~/.claude/skills/youtube`. The installer moves an old copy to `~/.claude/backups` by itself. **The plugin does not:** an old copy would stay and answer `/youtube` in its place. So before you install the plugin, clone this repository and run its `uninstall.sh` (or `uninstall.ps1`), which moves the old copy to the same backup folder. If you linked the old folder for development, link `skills/youtube` again.
-2. **The paid tools are gone.** The skill no longer calls DataForSEO or an image server. If you added the MCP servers `dataforseo` or `nanobanana` for it, remove them unless something else needs them: they stay connected after the upgrade, and their calls can cost money. Run `claude mcp remove <name>`, or take the entry out of `~/.claude/settings.json`. The installer names the ones it finds and changes nothing there.
+2. **DataForSEO stays, the image server goes.** The installer names the two MCP servers of 0.1.0 if it finds them, and changes nothing there.
+   * `dataforseo`: the skill still uses it, now only as a plugin, with the price in a prompt before each call. Set it up again as the [guide](docs/dataforseo.md) says: the old entry was in a file that Claude Code does not read for servers, and it named no version.
+   * `nanobanana`: nothing here uses it, and its calls can cost money. Remove it unless something else needs it: run `claude mcp remove nanobanana`, or take the entry out of `~/.claude/settings.json`.
 3. **The key file is no longer read.** Set `YOUTUBE_API_KEY` instead of using `~/.claude/youtube-credentials.json`. The scripts print the command when they find the old file.
 4. **Replace your API key if you ran the scripts in 0.1.0.** An error message could print it. Make a new key in the Google Cloud Console and delete the old one. Your Google sign-in keeps working.
 5. **Old advice changed.** Fixed limits for click rate and retention, income tables and "drop the music to earn more" are gone, because YouTube's own pages say otherwise or no source could be found. See the [changelog](CHANGELOG.md).
@@ -133,6 +142,7 @@ On Windows use the `python.exe` from above. While the consent screen is in Testi
 
 * Text from other channels is written by strangers. The commands have the scripts save it to a file (`--output`), an agent without shell, network or write access reads it, and the skill treats its report as unverified. Your own channel's data and what you paste are read directly.
 * Keys come from the environment and are never printed. Sign-in happens in your own terminal and is stored so that only you can read it.
+* The one paid source, DataForSEO, is off until you connect it, and the plugin asks before each call.
 * What is not covered is written in [SECURITY.md](SECURITY.md).
 
 ## Where the facts come from
@@ -141,7 +151,7 @@ The reference files in [`skills/youtube/references`](skills/youtube/references) 
 
 ## Contributing
 
-Bug reports with your system and the exact error help most. Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request: we read contributed code, we do not run it, and we do not add third party services or product links.
+Bug reports with your system and the exact error help most. Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request: we read contributed code, we do not run it, and we take no third party services or product links from pull requests.
 
 ## License
 

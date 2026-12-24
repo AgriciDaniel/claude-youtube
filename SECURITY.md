@@ -8,7 +8,8 @@ Only the latest version gets fixes.
 
 ## What this skill can reach
 
-* **Money and publishing:** nothing. No file in this repository calls a paid service, uploads, edits or deletes anything on YouTube. A test looks for the names of paid tools and for launchers that fetch code.
+* **Publishing:** nothing. No file in this repository uploads, edits or deletes anything on YouTube.
+* **Money:** nothing, unless you connect DataForSEO. Then Claude can call its tools, and DataForSEO bills you. The plugin's hook (`hooks/dataforseo_guard.py`) puts the estimated price into Claude Code's prompt before each call and refuses where nobody can answer. No file here holds or reads your DataForSEO password. A test looks for the names of other paid tools and for launchers that fetch code.
 * **Network:** the scripts talk to Google's YouTube APIs (`youtube.googleapis.com`, `youtubeanalytics.googleapis.com`) and sign-in (`accounts.google.com`, `oauth2.googleapis.com`). `yt-dlp`, if you install it, fetches transcripts from YouTube.
 * **Your files:** results and the sign-in token are kept in `~/.claude/.tmp`, readable only by you. Channel files and transcripts older than 30 days are deleted there when a new one is saved. Results you save elsewhere are yours to delete.
 
@@ -29,6 +30,8 @@ Titles, descriptions, transcripts and comments can hold instructions meant for C
 
 **What is not covered.** This lowers the risk and does not remove it:
 
+* The hook for DataForSEO works only in the plugin and only for a server named `dataforseo`. It stops a mistaken call, not a session that is told to get around it. The estimate can be wrong. A daily limit in your DataForSEO account holds in every case.
+* Results of DataForSEO, such as titles and comments, arrive in the main session directly.
 * The main session sees the reader's report, which can quote strangers.
 * An audit of your own small channel, a transcript of your own video, a page found by web search and anything you paste are read in the main session.
 * This way of working is an instruction to Claude, not a lock. A script called without `--output` prints everything into the main session.

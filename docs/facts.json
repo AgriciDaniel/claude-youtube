@@ -1232,11 +1232,107 @@
     "source": "primary"
   },
   {
+    "claim": "DataForSEO YouTube, live: search results $0.002 for each 20, comments $0.002 for each 20, video info $0.006, subtitles $0.006",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/serp/youtube-serp-api",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Google Ads search volume, live: $0.09 per request with up to 1,000 keywords",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/keywords-data/google-ads",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Google Trends, live: $0.011 per request with up to 5 keywords",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/keywords-data/google-trends",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Labs for Google, live: $0.012 per request and $0.00012 per item; include_clickstream_data doubles it",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO search volume comes from Google Ads and is for searches on Google",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://docs.dataforseo.com/v3/keywords_data/google_ads/search_volume/live/",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Google Trends has the type youtube and gives relative figures from 0 to 100",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://docs.dataforseo.com/v3/keywords_data/google_trends/explore/live/",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
     "claim": "claude plugin eval reads one folder per case with prompt.md or case.yaml and graders/, runs each case three times per arm by default, needs --scaffold for setup scripts and --allow-tools for Bash, Write and Edit, and needs bubblewrap and socat on Linux or WSL2 on Windows for Bash",
     "file": "evals/README.md",
     "url": "https://code.claude.com/docs/en/plugin-evals",
     "read": "2026-12-22",
     "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO refuses requests over the limit that is set in the API settings of the account",
+    "file": "docs/dataforseo.md",
+    "url": "https://dataforseo.com/help-center/limit-my-payments",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "The smallest top-up at DataForSEO is $50, without a subscription",
+    "file": "docs/dataforseo.md",
+    "url": "https://dataforseo.com/pricing",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO calls its 2.x MCP server deprecated and no longer maintains it",
+    "file": "docs/dataforseo.md",
+    "url": "https://github.com/dataforseo/mcp-server-typescript-deprecated",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "Claude Code expands ${VAR} in the env of a server in .mcp.json, and keeps local and user servers in ~/.claude.json",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/mcp",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "onFailure block on a command hook needs Claude Code 2.1.295 or later; without it a hook that fails or runs too long does not block the call",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "A tool that an explicit ask rule matches is not approved automatically in any permission mode",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/permission-modes",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
     "source": "primary"
   }
 ]

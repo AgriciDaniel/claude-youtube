@@ -21,6 +21,6 @@ Write "none" after a line, or list each item with its reason, then tick the box.
 ## Checks
 
 - [ ] No new third party service, paid API, affiliate link or brand placement (see [CONTRIBUTING.md](https://github.com/AgriciDaniel/claude-youtube/blob/main/CONTRIBUTING.md))
-- [ ] No step that spends money, publishes or deletes
+- [ ] No step that spends money, publishes or deletes, beyond the DataForSEO calls that the hook asks about
 - [ ] No API key, token or private channel data, also not in screenshots and logs
 - [ ] `python -m unittest discover -s tests` passes. System and Python version:

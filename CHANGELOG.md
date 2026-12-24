@@ -10,7 +10,8 @@ The first release with a version you can install as a plugin. Every reference fi
 * **The folder is now `skills/youtube`**, not `skills/claude-youtube`. The installer moves an old copy to `~/.claude/backups`. The plugin does not, so run the new `uninstall.sh` before you install it. Development links must be made again.
 * **The key file `~/.claude/youtube-credentials.json` is no longer read.** Set `YOUTUBE_API_KEY`. The scripts print the one command that takes the key from the old file.
 * **Python 3.11 or later** is needed for the scripts.
-* **DataForSEO and NanoBanana are gone.** The DataForSEO tools the skill named no longer exist in its server, and neither path could be made safe here. Search volume is not included any more; the skill accepts a keyword file from you. For images it writes the prompt, and the banana-claude plugin can take it over if you have it. Remove both servers from your Claude settings if nothing else uses them; the installer names the ones it finds.
+* **DataForSEO stays optional, and now asks before each call.** The plugin shows the estimated price in Claude Code's permission prompt, and refuses where nobody can answer. A copy made by `install.sh` or `install.ps1` has no such prompt, so it is told to make no DataForSEO call. Set the server up again as the [guide](docs/dataforseo.md) says: it names version 2.8.10, whose tools the skill uses, and keeps your password out of the file.
+* **NanoBanana is gone.** The skill writes the image prompt, and the banana-claude plugin can take it over if you have it. Remove the server `nanobanana` from your Claude settings if nothing else uses it; the installer names it if it finds it.
 * **A clone made on Windows before this version can keep CRLF line ends**, and bash cannot read such a script. New clones get LF. In an older one, commit or stash your changes, update, and run `git rm -r -q . && git reset -q --hard` in Git Bash or WSL. The [README](README.md#upgrading-from-010) says what this does.
 
 ### Corrected
@@ -25,8 +26,18 @@ The first release with a version you can install as a plugin. Every reference fi
 * **Fixed limits** for click rate and retention, income tables, growth multipliers and best upload days are gone. YouTube says otherwise or no source could be found.
 * **Missing data** is reported as missing. The competitor study no longer has to invent an audience section, and the audit gives no grade without data.
 
+### DataForSEO
+
+* The skill never calls a tool to find out whether the server is there. That call was billed.
+* Prices are read from DataForSEO's pages, with links and dates. 0.1.0 named $0.002 to $0.04 per command, but one search volume request alone is about $0.09.
+* The country goes into `location_name`. Server 2.8.10 drops the old `location_code` without an error, so the answer can be for another country.
+* Volume and difficulty are called what they are: figures for Google, not for YouTube. Price per click is no longer used to guess income.
+* The free scripts come first for YouTube search, channels and transcripts, because they can keep text by strangers in a file.
+* Not carried over: the tools for websites, page analysis and AI answers that the old reference listed. No command used them.
+
 ### New
 
+* You can give the skill a keyword file from any tool, with its source and date.
 * `/youtube script` can write for several characters, or for a narrator with characters, when you ask for it. The idea came from saqwild in #1.
 
 ### Scripts
