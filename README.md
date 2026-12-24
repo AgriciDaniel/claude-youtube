@@ -66,10 +66,10 @@ Help me plan and script my next video about meal prep.
 |---|---|---|
 | Claude Code | yes | everything |
 | Your numbers from YouTube Studio (typed, export or screenshot) | no | `analyze`, `audit`, `monetize` |
-| Python 3.11 or later | no | the data scripts |
+| Python 3.11 or later | no | the data scripts, and the price prompt for DataForSEO |
 | A YouTube Data API key (free) | no | public data of any channel |
 | Google sign-in for your own channel | no | your private analytics |
-| A DataForSEO account (paid) | no | search volume, related terms, trends |
+| A DataForSEO account (paid) | no | search volume on Google, related terms, trends, YouTube results and comments |
 
 Without any of the optional parts the skill works from what you tell it, and says what it could not check.
 

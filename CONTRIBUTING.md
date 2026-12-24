@@ -33,7 +33,7 @@ To see what a reviewer will see, commit and run `python -I scripts/ci/check_new_
 ## Where things go
 
 * A command is one file in `skills/youtube/sub-skills/`. It is not a skill of its own.
-* A fact has one home, a file in `skills/youtube/references/`. Put the link and date in the text and add the entry to `docs/facts.json`, with a re-check date at most six months later, or three for the pay guide, because the skill opens older links again. Other files point to it. A reference file has at most 200 lines.
+* A fact has one home, a file in `skills/youtube/references/`. Put the link and date in the text and add the entry to `docs/facts.json`, with a re-check date at most six months later, or three for the pay guide and for DataForSEO, because the skill opens older links again. Other files point to it. A reference file has at most 200 lines.
 * Links in `skills/` stay inside `skills/youtube/`, because only that folder is installed.
 * Scripts in `skills/youtube/execution/` print JSON to standard output and read data only. A new package needs a strong reason. It goes into `requirements.in`, and the command at the top of that file makes the lock again.
 * Agents may use Read, Grep and Glob, nothing else, because they read text by strangers.
