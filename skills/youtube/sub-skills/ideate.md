@@ -67,4 +67,4 @@ If the user asks about money, say which ideas suit a product, a sponsor or a mem
 - [ ] Every idea says what only this creator adds.
 - [ ] None repeats a video the channel already has, if its list was read.
 - [ ] Every dated idea can still be made in time.
-- [ ] Listed as not checked: Studio reports nobody pasted, demand, and channels that were not looked at.
+- [ ] Listed as not checked: Studio reports nobody pasted, demand for each idea without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), and channels that were not looked at.

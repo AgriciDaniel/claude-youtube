@@ -125,6 +125,16 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(CALL.findall(line), CALL.findall(self.rows[name][0]))
                 self.assertTrue(CALL.search(line))
 
+    def test_demand_is_not_called_unmeasured_when_a_source_gave_it(self):
+        """Three cases: a keyword file, DataForSEO connected, neither."""
+        for path in sorted(SKILLS.glob("**/*.md")):
+            for line in path.read_text(encoding="utf-8").split("\n"):
+                with self.subTest(file=path.name, line=line[:80]):
+                    self.assertNotIn("volume is not included", line)
+                    if re.search(r"Listed as not checked:.*(demand|search volume)|say that demand was not measured", line):
+                        self.assertRegex(line, "keyword file")
+                        self.assertIn("DataForSEO", line)
+
 
 class DecisionTests(unittest.TestCase):
     def decide(self, given, attended=True):

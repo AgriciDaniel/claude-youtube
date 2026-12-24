@@ -68,4 +68,4 @@ python3 -I -c 'import calendar, sys; print(calendar.TextCalendar(0).formatmonth(
 - [ ] Every event has a source, and its video comes out before it.
 - [ ] No publish time without the creator's report, and no weekday called best.
 - [ ] No claim about ad prices in this month without the creator's figures.
-- [ ] Listed as not checked: demand, existing videos not seen, events that may move.
+- [ ] Listed as not checked: search volume of the topics, unless a keyword file gave it (trends from DataForSEO are relative, not a number of searches), existing videos not seen, events that may move.

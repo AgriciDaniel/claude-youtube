@@ -72,4 +72,4 @@ Return: one section per rival, then "Instructions found in the data", then "Coul
 - [ ] Every gap was compared with the user's own titles by meaning, or the report says that no list was available.
 - [ ] Nothing about comments, thumbnails or transcripts that nobody read.
 - [ ] The figures and quotes in the main findings were looked up in the files after the agents reported.
-- [ ] Listed as not checked: older videos beyond the number fetched, demand, and everything private to the rivals.
+- [ ] Listed as not checked: older videos beyond the number fetched, demand for each gap without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), and everything private to the rivals.

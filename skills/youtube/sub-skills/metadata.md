@@ -73,4 +73,4 @@ Plain text blocks to copy, each complete as it stands. No placeholder such as "l
 - [ ] No placeholder in any block to copy.
 - [ ] AI use, paid promotion and audience are answered or listed as open.
 - [ ] A paid mention is disclosed in the first lines of the description.
-- [ ] Listed as not checked: demand for the search terms, links nobody opened, licences the user did not show.
+- [ ] Listed as not checked: demand for each search term without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), links nobody opened, licences the user did not show.

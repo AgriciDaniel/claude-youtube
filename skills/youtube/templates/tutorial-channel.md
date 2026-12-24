@@ -29,7 +29,7 @@ Starting point: alone, one video a week, with related tasks recorded in one sess
 7. How I Built [Project] With [Tool], Start to Finish
 8. [Number] [Tool] Settings to Change First
 
-Use the tool's name and the words the viewer would type. Give a version or year where the steps depend on it, and change it only when the video is still right. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume is not included in this skill; bring a file if you have one.
+Use the tool's name and the words the viewer would type. Give a version or year where the steps depend on it, and change it only when the video is still right. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume comes only from a keyword file or from DataForSEO, if it is connected. Without either, demand was not measured.
 
 ## Thumbnails
 * The result, large. Or before and after: broken and fixed, rough and finished.

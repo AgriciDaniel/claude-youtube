@@ -66,4 +66,4 @@ If hours are unknown, assume one person with six to eight hours a week, say so i
 - [ ] Every milestone is something to do or to look at, with a date; none promises growth.
 - [ ] The Partner Program part uses the rule that applies on the day the channel would get there.
 - [ ] No cost per thousand, income or demand figure without a source.
-- [ ] Listed as not checked: demand, rivals not looked at, and what only Studio shows.
+- [ ] Listed as not checked: demand for each topic without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), rivals not looked at, and what only Studio shows.

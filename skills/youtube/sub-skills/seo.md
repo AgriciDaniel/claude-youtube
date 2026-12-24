@@ -14,7 +14,7 @@ This command chooses terms and wording. `metadata` takes the result and fills th
 | Keyword file with its source and date | Helps | Search volume; DataForSEO can give it too, if it is connected |
 | Address of the video, or its current title and description | For a published video | |
 
-With a topic only, go on: use the public search below, and say that demand was not measured. For a published video, ask for its search terms report first, because changing a title that already works can lose those viewers.
+With a topic only, go on: use the public search below. Without a keyword file or DataForSEO, say that demand was not measured. For a published video, ask for its search terms report first, because changing a title that already works can lose those viewers.
 
 ## Read
 
@@ -56,4 +56,4 @@ With a topic only, go on: use the public search below, and say that demand was n
 - [ ] Titles up to 100 characters and description up to 5,000, counted by `count_text.py`.
 - [ ] The three titles differ in idea, not only in word order.
 - [ ] No markup for a video that exists only on YouTube.
-- [ ] Listed as not checked: demand, what the user's own Studio reports would add, and results that could not be read.
+- [ ] Listed as not checked: demand for each term without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), what the user's own Studio reports would add, and results that could not be read.
