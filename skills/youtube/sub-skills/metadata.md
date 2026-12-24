@@ -24,6 +24,7 @@ If the user gave only a topic, ask in one message for the content, the AI and pa
 - [seo-playbook](../references/seo-playbook.md): Titles, Descriptions, Chapters, Hashtags, Tags, Captions, Languages and dubbing, Cards, end screens and collaborators.
 - [monetization-guide](../references/monetization-guide.md): the AI use and paid promotion labels in "What blocks monetisation", and "Disclosure law" if anything is paid.
 - For a Short, also [shorts-playbook](../references/shorts-playbook.md): From a Short to a long video, Music.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: nothing if `seo` ran before; otherwise 1 `dataforseo_labs_google_keyword_overview` (`keywords`: 50) for the candidate terms.
 
 ## Steps
 
@@ -33,7 +34,7 @@ If the user gave only a topic, ask in one message for the content, the AI and pa
 4. Set chapters only at times taken from the transcript, the script's timing or the user. A planned time is marked in the note as "check after the final cut".
 5. Add a few tags and three to five hashtags as the playbook advises.
 6. Go through the settings. Fill in what the inputs show. What only the creator can know stays "you decide", with the question.
-7. Save the titles (one per line), the tags and the description as UTF-8 files in a temporary folder, or in the files the user named, and count them with `count_text.py --titles FILE --tags FILE --description FILE`. It also finds `<` and `>`, which YouTube refuses. Mend what does not fit and every chapter problem it names. Check the last chapter by hand against the length of the video. How YouTube counts emoji was not checked, so leave some room if a text is close to its limit and has them.
+7. Save the titles (one per line), the tags and the description as UTF-8 files in a temporary folder, or in the files the user named, and count them with `count_text.py --titles FILE --tags FILE --description FILE`. It also finds `<` and `>`, which YouTube refuses. Mend what does not fit, every chapter problem it names and every tag under `dropped_by_youtube`. Look at each time under `times_to_check_by_hand`: write a chapter with its time at the start of the line, in one list, and move other times away from the start of a line. Check the last chapter by hand against the length of the video. How YouTube counts emoji was not checked, so leave some room if a text is close to its limit and has them.
 
 ## Output
 
@@ -49,7 +50,7 @@ Plain text blocks to copy, each complete as it stands. No placeholder such as "l
 | Setting | What to give |
 |---|---|
 | AI use | Yes or No with the part that decides it. Say which AI help needs no label |
-| Paid promotion | Yes or No. The label does not replace the creator's own disclosure in the video and the description |
+| Paid promotion | Yes or No. With Yes, ask whether the brand or the law wants an age or country limit. The label does not replace the creator's own disclosure in the video and the description |
 | Audience | Made for kids or not. The creator answers this; say what "made for kids" switches off if it applies |
 | Video language | The language spoken |
 | Title and description language | The language of the texts above |
@@ -68,8 +69,8 @@ Plain text blocks to copy, each complete as it stands. No placeholder such as "l
 
 - [ ] `count_text.py` ran on the final texts, and everything fits.
 - [ ] Every claim, name and number in the texts is in the video, script or user's notes.
-- [ ] Chapters are absent, or `count_text.py` found no problem in them.
+- [ ] Chapters are absent, or `count_text.py` found no problem in them and has no time left to check by hand.
 - [ ] No placeholder in any block to copy.
 - [ ] AI use, paid promotion and audience are answered or listed as open.
 - [ ] A paid mention is disclosed in the first lines of the description.
-- [ ] Listed as not checked: demand for the search terms, links nobody opened, licences the user did not show.
+- [ ] Listed as not checked: demand for each search term without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), links nobody opened, licences the user did not show.

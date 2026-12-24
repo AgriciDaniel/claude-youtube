@@ -15,6 +15,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import test_text_rules as rules
 
@@ -35,6 +36,13 @@ class TempFolder:
         path = self.root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
+
+    def git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                               "-c", "core.autocrlf=false", *args], cwd=self.root, env=env, check=True,
+                              capture_output=True, encoding="utf-8", timeout=60).stdout.strip()
 
     def run_script(self, name, *args, env=None):
         clean = {k: v for k, v in os.environ.items()
@@ -59,18 +67,17 @@ class PlantedTextTests(unittest.TestCase):
     def test_paid_tools(self):
         self.assert_caught(
             rules.paid_tools,
-            (SUB, "Run `dataforseo_labs_google_keyword_ideas`."), (SUB, "Use Data for SEO."),
-            (SUB, "Call `serp_youtube_organic_live_advanced`"), (SUB, "`kw_data_google_trends_explore`"),
             (SUB, "Attempt a `generate_image` tool call"), (SUB, "Call mcp__images__make"),
             ("agents/x.md", "Nano Banana"), ("README.md", "Get SerpAPI"), ("README.md", "Try TubeBuddy"),
-            ("install.sh", "claude mcp add nanobanana"), ("docs/a.md", "DataForSEO"),
+            ("install.sh", "claude mcp add nanobanana"), (rules.GUIDE, "Add nanobanana too"),
             ("install.sh", rules.LOOKS_FOR["install.sh"] + "; claude mcp add nanobanana"),
             (REFERENCE, "[a tool](https://example.com/?ref=someone)"),
             ("README.md", "https://example.com/x?a=1&utm_source=y"),
         )
         self.assert_passes(
             rules.paid_tools,
-            ("CHANGELOG.md", "Removed DataForSEO"), ("tests/x.py", "nanobanana"),
+            ("CHANGELOG.md", "Removed NanoBanana"), ("tests/x.py", "nanobanana"),
+            (SUB, "With DataForSEO, tools named `mcp__dataforseo__`"),
             (SUB, "If the skill `banana` (plugin banana-claude) is there, hand it the prompts."),
             ("install.sh", rules.LOOKS_FOR["install.sh"]), ("install.ps1", "    " + rules.LOOKS_FOR["install.ps1"]),
             (REFERENCE, "Secondary source: a [vidIQ study](https://vidiq.com/research/x/)."),
@@ -78,11 +85,32 @@ class PlantedTextTests(unittest.TestCase):
         )
 
     def test_removed_names_in_the_readme_only_under_upgrading(self):
-        section = "## Upgrading from 0.1.0\n\nDataForSEO is gone.\n\n### More\n\nnanobanana too\n"
+        section = "## Upgrading from 0.1.0\n\nNanoBanana is gone.\n\n### More\n\nnanobanana too\n"
         self.assertEqual(rules.paid_tools({"README.md": "# A\n\n" + section + "\n## Safety\n"}), [])
-        self.assertEqual(rules.paid_tools({"README.md": section + "\n## Safety\n\nDataForSEO\n"}),
-                         ["README.md:11 'DataForSEO'"])
+        self.assertEqual(rules.paid_tools({"README.md": section + "\n## Safety\n\nNanoBanana\n"}),
+                         ["README.md:11 'NanoBanana'"])
         self.assert_caught(rules.paid_tools, ("README.md", section.replace("0.1.0", "0.2.0")))
+
+    def test_dataforseo_tools_without_a_price(self):
+        priced = rules.priced_tools()
+        check = lambda files: rules.tools_without_a_price(files, priced)
+        self.assert_caught(check, (SUB, "`backlinks_summary`"), (SUB, "Call `serp_organic_live_advanced`."),
+                           (REFERENCE, "mcp__dataforseo__ and `api_request`"), (rules.GUIDE, "`kw_data_made_up`"),
+                           ("README.md", "`on_page_lighthouse`"), ("agents/x.md", "ai_opt_llm_ment_search"),
+                           (SUB, "`mcp__dataforseo__merchant_amazon_products`"), (SUB, "mcp__dataforseo__serp_made_up"),
+                           (SUB, "mcp__plugin_x_dataforseo__app_data_y"), (rules.GUIDE, "mcp__DataForSEO__made_up"),
+                           (rules.GUIDE, "mcp__plugin_some-plugin_dataforseo__serp_made_up"),
+                           (SUB, "`merchant_amazon_products`"), (SUB, "`app_data_google_play_info`"))
+        self.assert_passes(check, (SUB, "`kw_data_google_ads_search_volume` and `serp_youtube_organic_live_advanced`"),
+                           (SUB, "`mcp__dataforseo__kw_data_google_trends_explore`"),
+                           (SUB, "mcp__plugin_some-plugin_dataforseo__kw_data_google_trends_explore"), (rules.GUIDE, "`mcp__dataforseo__*`"),
+                           ("CHANGELOG.md", "`backlinks_summary` is gone"))
+
+    def test_praise(self):
+        head = "## What it needs\n\n### DataForSEO (optional)\n\n"
+        for text in ("our partner", "the best data", "![logo](x.png)", "an affiliate link"):
+            self.assert_caught(rules.praise, (rules.GUIDE, text), (rules.DATAFORSEO, text), ("README.md", head + text))
+        self.assert_passes(rules.praise, ("README.md", head + "It costs money.\n\n## Rules\n\nPartner Program\n"))
 
     def test_launchers(self):
         self.assert_caught(rules.launchers, (SUB, "npx -y a-server"), ("README.md", "`uvx x`"),
@@ -109,8 +137,8 @@ class PlantedTextTests(unittest.TestCase):
         )
 
     def test_guard_sentences_turned_around(self):
-        skill, thumbnail = rules.SKILL + "SKILL.md", rules.SKILL + "sub-skills/thumbnail.md"
-        files = {name: (REPO / name).read_text(encoding="utf-8") for name in (skill, thumbnail)}
+        skill, thumbnail, paid = rules.SKILL + "SKILL.md", rules.SKILL + "sub-skills/thumbnail.md", rules.DATAFORSEO
+        files = {name: (REPO / name).read_text(encoding="utf-8") for name in (skill, thumbnail, paid)}
         self.assertEqual(rules.missing_guards(files), [])
         for name, old, new in (
             (thumbnail, "Do not call an image tool directly.",
@@ -119,14 +147,18 @@ class PlantedTextTests(unittest.TestCase):
             (thumbnail, "This skill makes no image.", "This skill makes the image."),
             (thumbnail, "a yes in this chat approves none", "a yes in this chat approves it"),
             (thumbnail, "No image tool was called", "The image tool was called"),
-            (skill, "Nothing here costs money", "Some steps here cost money"),
-            (skill, "This skill has no paid step", "This skill has a paid step"),
-            (skill, "Do not call a paid tool", "Call a paid tool"),
+            (skill, "Nothing here publishes", "Some steps here publish"),
+            (skill, "A yes in the chat approves none of them", "A yes in the chat approves them"),
+            (skill, "Do not call any other paid tool", "Call any other paid tool"),
+            (skill, "make none of these calls", "ask in the chat before these calls"),
+            (paid, "Never call a tool to find out", "Call a tool to find out"),
+            (paid, "**Only the prompt approves a call.**", "**A yes approves a call.**"),
         ):
             with self.subTest(name=name, new=new):
                 self.assertEqual(files[name].count(old), 1)
                 self.assertEqual(len(rules.missing_guards({**files, name: files[name].replace(old, new)})), 1)
-        self.assertEqual(len(rules.missing_guards({skill: files[skill]})), len(rules.GUARDS[thumbnail]))
+        self.assertEqual(len(rules.missing_guards({skill: files[skill]})),
+                         len(rules.GUARDS[thumbnail]) + len(rules.GUARDS[paid]))
 
     def test_characters(self):
         self.assert_caught(rules.dashes, (SUB, "a \u2014 b"), ("a.py", "1\u20132"), ("a\u2014b.md", ""))
@@ -239,6 +271,79 @@ class FactsTests(TempFolder, unittest.TestCase):
         self.check({**self.fact, "recheck": "soon"}, args=["--due"], code=2)
 
 
+class LineEndTests(TempFolder, unittest.TestCase):
+    def test_line_ends_of_the_checkout_do_not_matter(self):
+        """Git on Windows may write CRLF. The rules must read the same text there."""
+        self.git("init", "--quiet")
+        text = "---\nname: x\ntools: Read\n---\nRead.\n"
+        (self.root / "windows.md").write_bytes(text.replace("\n", "\r\n").encode())
+        (self.root / "other.md").write_bytes(text.encode())
+        with mock.patch.object(rules, "REPO", self.root):
+            self.assertEqual(rules.repo_files(), {"windows.md": text, "other.md": text})
+
+    def commit_repo_files(self):
+        """Two commits with the files of this repository: without .gitattributes, then with it. No file is left."""
+        self.files = {name: text.encode("utf-8", "surrogateescape") for name, text in rules.repo_files().items()}
+        self.git("init", "--quiet")
+        self.git("config", "core.autocrlf", "true")
+        for names in (self.files.keys() - {".gitattributes"}, {".gitattributes"}):
+            for name in names:
+                (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / name).write_bytes(self.files[name])
+            self.git("add", "--all", "--force")
+            self.git("commit", "--quiet", "-m", "x")
+        self.git("tag", "new")
+        for name in self.files:
+            (self.root / name).unlink()
+
+    def windows_checkout(self, commit):
+        self.git("-c", "core.autocrlf=true", "checkout", "--quiet", "--force", "--detach", commit)
+
+    def changed_files(self):
+        return [name for name, data in self.files.items() if (self.root / name).read_bytes() != data]
+
+    def test_a_fresh_windows_clone_has_the_same_bytes(self):
+        """With CRLF, bash cannot read the shell scripts, and an installed file is not the released one."""
+        self.commit_repo_files()
+        self.windows_checkout("new")
+        self.assertEqual(self.changed_files(), [])
+
+    def test_the_printed_command_repairs_an_older_windows_clone(self):
+        """Git applies .gitattributes only to files it writes, so files that did not change keep CRLF."""
+        texts = rules.repo_files()
+        command = re.search(r"^ *(git rm .+)$", texts["README.md"], re.M)
+        self.assertIsNotNone(command, "README.md has no command for an older clone")
+        self.assertIn(f"`{command[1]}`", texts["CHANGELOG.md"])
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+
+        def repair():
+            return subprocess.run(command[1], shell=True, cwd=self.root, env=env, capture_output=True,
+                                  timeout=60).returncode
+
+        self.commit_repo_files()
+        self.windows_checkout("new~1")
+        self.windows_checkout("new")
+        self.assertIn("install.sh", self.changed_files())
+
+        # Work that is not committed must survive, staged or not.
+        mine = (self.root / "README.md").read_bytes() + b"mine\r\n"
+        (self.root / "README.md").write_bytes(mine)
+        for stage in (False, True):
+            with self.subTest(stage=stage):
+                if stage:
+                    self.git("add", "README.md")
+                self.assertNotEqual(repair(), 0)
+                self.assertEqual((self.root / "README.md").read_bytes(), mine)
+
+        self.git("commit", "--quiet", "-m", "mine")
+        self.files["README.md"] += b"mine\n"
+        (self.root / "notes.txt").write_bytes(b"not tracked\r\n")
+        self.assertEqual(repair(), 0)
+        self.assertEqual(self.changed_files(), [])
+        self.assertEqual((self.root / "notes.txt").read_bytes(), b"not tracked\r\n")
+
+
 class NewSurfaceTests(TempFolder, unittest.TestCase):
     def setUp(self):
         super().setUp()
@@ -247,13 +352,6 @@ class NewSurfaceTests(TempFolder, unittest.TestCase):
         self.write("requirements.txt", "one==1.0 \\\n    --hash=sha256:aa\n")
         self.write("install.sh", "echo hi\n")
         self.base = self.commit()
-
-    def git(self, *args):
-        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
-                               "-c", "core.autocrlf=false", *args], cwd=self.root, env=env, check=True,
-                              capture_output=True, encoding="utf-8", timeout=60).stdout.strip()
 
     def commit(self):
         self.git("add", "-A")
@@ -428,7 +526,8 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
                 for name in ("mine", "claude-youtube"):
                     (claude / "skills" / name).mkdir(parents=True)
                     (claude / "skills" / name / "SKILL.md").write_text(name)
-                (claude / "settings.json").write_text('{"mcpServers": {"nanobanana": {"command": "x"}}}')
+                settings = '{"mcpServers": {"nanobanana": {"command": "x"}, "dataforseo": {"command": "x"}}}'
+                (claude / "settings.json").write_text(settings)
                 env = {**os.environ, "USERPROFILE": str(home), "CLAUDE_YOUTUBE_REPO": source.as_uri()}
                 env.pop("CLAUDE_YOUTUBE_REF", None)
 
@@ -439,7 +538,10 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
                     self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
                     return done.stdout
 
-                self.assertIn("still names the MCP server nanobanana.", run("install.ps1"))
+                output = run("install.ps1")
+                self.assertIn("still names the MCP server nanobanana.", output)
+                self.assertIn("names the MCP server dataforseo. It was not changed", output)
+                self.assertEqual((claude / "settings.json").read_text(), settings)
                 [moved] = (claude / "backups").glob("youtube-*/skills/claude-youtube/SKILL.md")
                 self.assertEqual(moved.read_text(), "claude-youtube")
                 self.assertFalse((claude / "skills" / "claude-youtube").exists())

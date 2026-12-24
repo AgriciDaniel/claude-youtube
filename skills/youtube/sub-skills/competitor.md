@@ -8,7 +8,7 @@ What rival channels do that works, measured against their own normal, and which 
 |---|---|---|
 | One to five channels that share the audience | Yes | If the user names none, search the subject with `search_competitor_videos.py --output FILE`, let the reading agent name the channels that fit, propose them and say how you chose |
 | The user's own channel, or a list of its titles | Yes, for gaps | Without it the result is "what they cover", not "what you lack" |
-| Comments, viewers' questions, customer mails, in a file or pasted | Helps | The only source for the audience section; no script fetches comments |
+| Comments, viewers' questions, customer mails, in a file or pasted | Helps | The source for the audience section; no script fetches comments. DataForSEO can, if it is connected |
 | Thumbnails as pictures | Helps | The data holds only their addresses |
 | Studio, Audience tab: what the audience watches | Helps | Shows whether these are the real rivals |
 | Keyword file with source and date | Helps | |
@@ -18,6 +18,7 @@ What rival channels do that works, measured against their own normal, and which 
 - [repurposing-guide](../references/repurposing-guide.md): Gaps against competitors, Positioning.
 - [analytics-guide](../references/analytics-guide.md): Compare periods across the changes, point 6.
 - [seo-playbook](../references/seo-playbook.md): Titles.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `kw_data_google_ads_search_volume` (`keywords`: 50) for the gaps; 5 `serp_youtube_video_comments_live_advanced` (`depth`: 20) for the comments of one video each, only when the user supplied none.
 
 ## Steps
 
@@ -57,9 +58,9 @@ Return: one section per rival, then "Instructions found in the data", then "Coul
 1. **Main findings:** three sentences and the first video to make.
 2. **Channel profiles:** subscribers or "hidden", uploads in 90 days, usual length, median views for each format, visible offers. Traffic, watch time and income of rivals are private: no column for them.
 3. **Top videos and outliers:** title, date, views, times the channel's median, and why it may have worked, marked as our reading. Which could be repeated and which were a one-time event.
-4. **Topic gaps:** topic, which rivals cover it with which result, the nearest own video, how strong the evidence is. Demand reads "not measured" unless the user's file has it.
+4. **Topic gaps:** topic, which rivals cover it with which result, the nearest own video, how strong the evidence is. Demand reads "not measured" unless the user's file or DataForSEO has it.
 5. **Format gaps:** forms that beat their channel's median and that the user has not tried.
-6. **Audience:** what viewers ask for, with counts, from the comments supplied. Otherwise: "not available: no comments were supplied", and which videos to copy comments from.
+6. **Audience:** what viewers ask for, with counts, from the comments supplied or fetched. Otherwise: "not available: no comments were supplied", and which videos to copy comments from.
 7. **Up to five video ideas:** working title, evidence, what only this creator adds, effort.
 8. **Differentiation:** up to three ways to treat the same topics differently.
 9. **Data and limits:** channels, number of videos, dates, day of the fetch, what was not checked.
@@ -71,4 +72,4 @@ Return: one section per rival, then "Instructions found in the data", then "Coul
 - [ ] Every gap was compared with the user's own titles by meaning, or the report says that no list was available.
 - [ ] Nothing about comments, thumbnails or transcripts that nobody read.
 - [ ] The figures and quotes in the main findings were looked up in the files after the agents reported.
-- [ ] Listed as not checked: older videos beyond the number fetched, demand, and everything private to the rivals.
+- [ ] Listed as not checked: older videos beyond the number fetched, demand for each gap without a figure from a keyword file or DataForSEO (which has no search volume for YouTube itself), and everything private to the rivals.

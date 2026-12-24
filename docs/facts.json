@@ -48,10 +48,10 @@
     "source": "primary"
   },
   {
-    "claim": "YouTube Analytics data has a delay of 48 to 72 hours",
+    "claim": "\"Data processing typically introduces a latency of 48 to 72 hours.\" The report \"only includes data up until the last day for which all requested metrics are fully processed\"",
     "file": "skills/youtube/execution/fetch_video_analytics.py",
     "url": "https://developers.google.com/youtube/analytics/data_model",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -60,6 +60,22 @@
     "file": "skills/youtube/execution/fetch_video_analytics.py",
     "url": "https://developers.google.com/youtube/analytics/revision_history",
     "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Basic user activity report: no dimension and an optional video filter, so it gives totals of the channel; traffic source and time reports also take no video filter",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/channel_reports",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "endDate: \"The API response contains data up until the last day for which all metrics in the query are available at the time of the query.\"",
+    "file": "skills/youtube/execution/fetch_video_analytics.py",
+    "url": "https://developers.google.com/youtube/analytics/reference/reports/query",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -176,10 +192,10 @@
     "source": "secondary"
   },
   {
-    "claim": "At most 3 upload and live notifications per channel in 24 hours",
+    "claim": "At most 3 upload and live notifications per channel in 24 hours; an upload without notification is not in the Subscriptions feed either; not possible for public live streams",
     "file": "skills/youtube/references/algorithm-guide.md",
     "url": "https://support.google.com/youtube/answer/7457584",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -238,6 +254,30 @@
     "read": "2026-12-22",
     "recheck": "2027-03-22",
     "source": "secondary"
+  },
+  {
+    "claim": "Satisfaction surveys feed the recommendations",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/16089387",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Viewers in 13 countries can hype with Jewels; the video must have \"Hype with Jewels\" turned on by the creator",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/15333704",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Virtual Items: \"at least 18 years old and have a verified AdSense account\"; Jewels can be used to hype",
+    "file": "skills/youtube/references/algorithm-guide.md",
+    "url": "https://support.google.com/youtube/answer/15427201",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
   },
   {
     "claim": "Title limit 100 characters",
@@ -360,10 +400,10 @@
     "source": "primary"
   },
   {
-    "claim": "Up to 10 collaborators, subscribe button for each, revenue and views stay with the uploader",
+    "claim": "Up to 10 collaborators, subscribe button for each, revenue and views stay with the uploader; from January 2027 in the collaborator's Videos, Shorts and Live tabs by default",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://support.google.com/youtube/answer/16554898",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
     "source": "primary"
   },
@@ -376,10 +416,10 @@
     "source": "primary"
   },
   {
-    "claim": "Ask Studio: most creators globally; not kids channels or creators under 18; reviews scripts and drafts",
+    "claim": "Ask Studio: most creators globally; not Official Artist Channels, kids channels or creators under 18; reviews scripts and drafts",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://support.google.com/youtube/answer/16291691",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -432,10 +472,10 @@
     "source": "primary"
   },
   {
-    "claim": "Tags together up to 500 characters, gaps and quotes counted; titles and descriptions cannot hold < or >",
+    "claim": "Tags together up to 500 characters, gaps and quotes counted; tags over 100 characters, single Latin characters and duplicates are \"silently dropped\"; titles and descriptions cannot hold < or >",
     "file": "skills/youtube/references/seo-playbook.md",
     "url": "https://developers.google.com/youtube/v3/docs/videos",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -488,7 +528,7 @@
     "source": "primary"
   },
   {
-    "claim": "Dynamic thumbnails details: rollout December 2026, advanced features, at least one week, Home and Watch Next only, exclusions",
+    "claim": "Dynamic thumbnails began to roll out on 9 December 2026",
     "file": "skills/youtube/references/thumbnail-ctr-guide.md",
     "url": "https://www.netinfluencer.com/youtube-rolls-out-dynamic-thumbnails/",
     "read": "2026-12-22",
@@ -517,6 +557,14 @@
     "url": "https://support.google.com/youtube/answer/2802032",
     "read": "2026-12-22",
     "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Dynamic thumbnails: 2 or 3 thumbnails with optional paired titles; computer, advanced features, watch time, at least 7 days, Home and Watch Next only; translated viewers see thumbnail 1; after stopping, the highest recent impression share is the default",
+    "file": "skills/youtube/references/thumbnail-ctr-guide.md",
+    "url": "https://support.google.com/youtube/answer/18997321",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
     "source": "primary"
   },
   {
@@ -560,10 +608,10 @@
     "source": "primary"
   },
   {
-    "claim": "A Short over one minute with an active claim is blocked globally (US English page; other versions disagree, see monetization-guide), no channel penalty; library songs up to 90 seconds",
+    "claim": "A Short over one minute with an active claim is blocked, no channel penalty; songs of the Shorts library up to 90 seconds, some 60 or 30",
     "file": "skills/youtube/references/shorts-playbook.md",
     "url": "https://support.google.com/youtube/answer/15424877",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
     "source": "primary"
   },
@@ -608,7 +656,7 @@
     "source": "primary"
   },
   {
-    "claim": "1 October 2026: less reach for channels that mainly repost others' Shorts",
+    "claim": "YouTube's video of 1 October 2026: describing the picture, small edits and bulk templates are no added value; channels are evaluated again",
     "file": "skills/youtube/references/shorts-playbook.md",
     "url": "https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/",
     "read": "2026-12-22",
@@ -621,6 +669,22 @@
     "url": "https://support.google.com/youtube/answer/12220281",
     "read": "2026-12-22",
     "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "1 October 2026: channels that mainly re-upload other creators' videos \"will likely see less distribution within the Shorts feed\"",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://support.google.com/youtube/thread/470890423/prioritizing-original-content-on-shorts?hl=en",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Traffic source SHORTS_CONTENT_LINKS: \"Views originated from a related video link in the Shorts player\" (listed since 3 December 2026)",
+    "file": "skills/youtube/references/shorts-playbook.md",
+    "url": "https://developers.google.com/youtube/analytics/dimensions",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
     "source": "primary"
   },
   {
@@ -696,10 +760,10 @@
     "source": "primary"
   },
   {
-    "claim": "A Short over one minute with an active claim is blocked globally (US English page)",
+    "claim": "American English page: \"Any Short that is over one minute in duration with an active copyright claim of any type, including manual claims, will be blocked globally on YouTube.\"",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15424877",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
     "source": "primary"
   },
@@ -736,15 +800,15 @@
     "source": "primary"
   },
   {
-    "claim": "Super Chat purchase limit in general $500 a day and $2,000 a week",
+    "claim": "Purchase limit in general $500 a day and $2,000 a week, combined on Jewels, Super Chat, Super Stickers and Super Thanks",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/9178363",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
   {
-    "claim": "Super Thanks on videos and Shorts; Shopping from 500 subscribers with early tier activity",
+    "claim": "Shopping from 500 subscribers with early tier activity",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/72857",
     "read": "2026-12-22",
@@ -808,10 +872,10 @@
     "source": "primary"
   },
   {
-    "claim": "Paid promotion must be declared in Studio",
+    "claim": "Paid promotion must be declared in Studio; after Yes, age and country limits can be set on a computer",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/154235",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -828,32 +892,16 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
     "read": "2026-12-22",
-    "recheck": "2027-06-22",
+    "recheck": "2027-03-22",
     "source": "primary"
   },
   {
-    "claim": "Other English version reported to say: from 24 September 2026 new claimed Shorts over one minute are not blocked automatically (search index, not opened)",
+    "claim": "British English page: \"Any Short that is over one minute in duration with an active Content ID claim of any type, including manual claims, will be blocked globally on YouTube.\"",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15424877?hl=en-GB",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-02-01",
-    "source": "secondary"
-  },
-  {
-    "claim": "7 October 2026, after that report: both versions of the claimed Shorts rule still found on the help pages",
-    "file": "skills/youtube/references/monetization-guide.md",
-    "url": "https://deadmod.com/news/youtube-shorts-music-length-content-id/",
-    "read": "2026-12-22",
-    "recheck": "2027-02-01",
-    "source": "secondary"
-  },
-  {
-    "claim": "3 October 2026: YouTube is reported to have removed the 24 September 2026 announcement on claimed Shorts; help pages still said blocked",
-    "file": "skills/youtube/references/monetization-guide.md",
-    "url": "https://www.markstudios.com/research/youtube-copyright-statistics",
-    "read": "2026-12-22",
-    "recheck": "2027-02-01",
-    "source": "secondary"
+    "source": "primary"
   },
   {
     "claim": "Premium pool is distributed by watch time and views, creators receive 55% for long-form and 45% for Shorts; thresholds of 2027 confirmed",
@@ -864,10 +912,10 @@
     "source": "primary"
   },
   {
-    "claim": "Gifts need the Virtual Items module (search index, not opened)",
+    "claim": "Gifts need the Virtual Items module, accepted in Studio, Earn, Supers & gifts; the page has its own list of countries",
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://support.google.com/youtube/answer/15534883",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
     "source": "primary"
   },
@@ -876,7 +924,71 @@
     "file": "skills/youtube/references/monetization-guide.md",
     "url": "https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/",
     "read": "2026-12-22",
-    "recheck": "2027-06-22",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "A copyright owner can block a claimed video of any length, \"worldwide or just in certain countries/regions\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/6013276",
+    "read": "2026-12-23",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Super Thanks is not available for made for kids videos, or \"Long-form videos or Shorts with copyright claims\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/10879035",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Memberships: not for channels made for kids or with a significant number of ineligible videos; \"videos with music claims are considered ineligible\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/7636690",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Virtual Items: \"at least 18 years old and have a verified AdSense account\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/15427201",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "AI labels cannot be adjusted for \"content made with YouTube's AI tools, content containing C2PA metadata, or content labeled after manual review\"",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/14328491",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Shorts: YouTube pays 45% of the net Premium revenue allocated to monetizing creators for Shorts; no start date given",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12504220",
+    "read": "2026-12-23",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "New Shorts incentive programs \"may offer bonuses for YouTube Shopping, production credits for brand deals, and earnings boosts for cultural trend activations\"; direct notice to eligible creators",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12843009",
+    "read": "2026-12-23",
+    "recheck": "2027-02-01",
+    "source": "primary"
+  },
+  {
+    "claim": "Shopping overview asks for no active Community Guidelines strikes",
+    "file": "skills/youtube/references/monetization-guide.md",
+    "url": "https://support.google.com/youtube/answer/12257682",
+    "read": "2026-12-23",
+    "recheck": "2027-03-22",
     "source": "primary"
   },
   {
@@ -936,18 +1048,18 @@
     "source": "primary"
   },
   {
-    "claim": "Analytics API dimension names",
+    "claim": "Analytics API dimension names; province only with country==US; month needs first days of months; SHORTS_CONTENT_LINKS: \"Views originated from a related video link in the Shorts player\"",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/analytics/dimensions",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
   {
-    "claim": "Monetary scope and YPP needed for money metrics; top videos need sort and maxResults of 200 or less",
+    "claim": "Monetary scope and YPP needed for money metrics; sort and maxResults: top videos 200 or less, city 250 or less, detail reports 25 or less",
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://developers.google.com/youtube/analytics/channel_reports",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -964,6 +1076,22 @@
     "file": "skills/youtube/references/analytics-guide.md",
     "url": "https://blog.youtube/inside-youtube/engaged-views-youtube-explained/",
     "read": "2026-12-22",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Data delay: the report \"only includes data up until the last day for which all requested metrics are fully processed\"",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/data_model",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "endDate: the response ends at the last day for which all metrics in the query are available, \"even if data for some of the requested metrics is available\" for a later day",
+    "file": "skills/youtube/references/analytics-guide.md",
+    "url": "https://developers.google.com/youtube/analytics/reference/reports/query",
+    "read": "2026-12-23",
     "recheck": "2027-06-22",
     "source": "primary"
   },
@@ -1064,11 +1192,91 @@
     "source": "primary"
   },
   {
-    "claim": "Studio takes an RSS feed in some countries and makes a video with the show art for each episode (search index, not opened)",
+    "claim": "Podcast RSS: episodes \"cannot contain advertisements\", branded content must be declared; new episodes upload by themselves; a new audio file makes a new video and the old one turns private",
     "file": "skills/youtube/references/repurposing-guide.md",
     "url": "https://support.google.com/youtube/answer/13525207",
-    "read": "2026-12-22",
+    "read": "2026-12-23",
     "recheck": "2027-03-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Podcast RSS: path Create, New podcast, Submit RSS feed; identity check without advanced features; after publishing, new episodes become public",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/13973017",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Countries in which an RSS feed can be delivered",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/14106258",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "End screens: external links only in the YouTube Partner Program",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/6388789",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "Cards: external links only in the YouTube Partner Program",
+    "file": "skills/youtube/references/repurposing-guide.md",
+    "url": "https://support.google.com/youtube/answer/6140493",
+    "read": "2026-12-23",
+    "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO YouTube, live: search results $0.002 for each 20, comments $0.002 for each 20, video info $0.006, subtitles $0.006",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/serp/youtube-serp-api",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Google Ads search volume, live: $0.09 per request with up to 1,000 keywords",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/keywords-data/google-ads",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Google Trends, live: $0.011 per request with up to 5 keywords",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/keywords-data/google-trends",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Labs for Google, live: $0.012 per request and $0.00012 per item; include_clickstream_data doubles it",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://dataforseo.com/pricing/dataforseo-labs/dataforseo-google-api",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO search volume comes from Google Ads and is for searches on Google",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://docs.dataforseo.com/v3/keywords_data/google_ads/search_volume/live/",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO Google Trends has the type youtube and gives relative figures from 0 to 100",
+    "file": "skills/youtube/references/dataforseo-integration.md",
+    "url": "https://docs.dataforseo.com/v3/keywords_data/google_trends/explore/live/",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
     "source": "primary"
   },
   {
@@ -1077,6 +1285,78 @@
     "url": "https://code.claude.com/docs/en/plugin-evals",
     "read": "2026-12-22",
     "recheck": "2027-06-22",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO refuses requests over the limit that is set in the API settings of the account",
+    "file": "docs/dataforseo.md",
+    "url": "https://dataforseo.com/help-center/limit-my-payments",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "The smallest top-up at DataForSEO is $50, without a subscription",
+    "file": "docs/dataforseo.md",
+    "url": "https://dataforseo.com/pricing",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "DataForSEO calls its 2.x MCP server deprecated and no longer maintains it",
+    "file": "docs/dataforseo.md",
+    "url": "https://github.com/dataforseo/mcp-server-typescript-deprecated",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "Claude Code expands ${VAR} in the env of a server in .mcp.json, and keeps local and user servers in ~/.claude.json",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/mcp",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "onFailure block on a command hook needs Claude Code 2.1.295 or later; without it a hook that fails or runs too long does not block the call",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "A command hook without args and shell runs in Git Bash on Windows, or in PowerShell when Git Bash is not installed; the page names Git for Windows as the fix for a hook written for Bash",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "A tool that an explicit ask rule matches is not approved automatically in any permission mode",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/permission-modes",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "In a claude -p run without a permission host, Claude Code denies a call that would prompt unless something approves it",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
+    "claim": "/plugin install with --marketplace in a session needs Claude Code 2.1.275 or later",
+    "file": "README.md",
+    "url": "https://code.claude.com/docs/en/discover-plugins",
+    "read": "2026-12-24",
+    "recheck": "2027-06-24",
     "source": "primary"
   }
 ]

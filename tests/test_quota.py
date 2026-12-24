@@ -79,6 +79,24 @@ class TrackerTest(ScriptCase, unittest.TestCase):
         self.assertEqual(self.assert_ok(self.tracker("--reset"))["status"], "reset")
         self.assertEqual(self.used()["units"], 0)
 
+    def test_a_larger_limit_from_the_environment(self):
+        self.assert_ok(self.tracker("--consume", "search.list", "--count", "100"))
+        call = ("--can-afford", "search.list", "--count", "150")
+        self.assert_failed(self.tracker(*call))
+        larger = {"YOUTUBE_QUOTA_SEARCH": "300"}
+        data = self.assert_ok(self.run_script(TRACKER, *call, env=larger))
+        self.assertEqual({name: c["limit"] for name, c in data["counters"].items()},
+                         {"search": 300, "insert": 100, "units": 10000})
+        self.assertEqual(data["counters"]["search"]["used"], 100)
+        self.assertNotIn("warning", data)
+
+    def test_an_unusable_limit_is_named_and_not_used(self):
+        for value in ("many", "0", "-5", "1e6", " "):
+            with self.subTest(value):
+                data = self.assert_ok(self.run_script(TRACKER, "--check", env={"YOUTUBE_QUOTA_UNITS": value}))
+                self.assertEqual(data["counters"]["units"]["limit"], 10000)
+                self.assertIn("YOUTUBE_QUOTA_UNITS", data["warning"])
+
 
 if __name__ == "__main__":
     unittest.main()

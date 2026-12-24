@@ -98,13 +98,16 @@ No winner is a normal outcome. Do not build a rule on one test. Outside tools th
 
 ## Dynamic thumbnails
 
-You supply up to three thumbnails, and YouTube shows each group of viewers the one that works best for that group ([YouTube blog](https://blog.youtube/creator-and-artist-stories/creator-insider-paddy-galloway-youtube-ab-testing-ask-studio/), 2026-11-16, read 2026-12-22). It is still rolling out, so not every channel may have it.
+You supply two or three thumbnails, each with a title of its own if you like, and YouTube shows each group of viewers the option that works best for that group ([YouTube blog](https://blog.youtube/creator-and-artist-stories/creator-insider-paddy-galloway-youtube-ab-testing-ask-studio/), 2026-11-16, read 2026-12-22). It is still rolling out, so not every channel may have it.
 
-Secondary source for the rollout in December 2026 and the details: [Net Influencer](https://www.netinfluencer.com/youtube-rolls-out-dynamic-thumbnails/), 2026-12-09, read 2026-12-22. It is set up on a computer, needs advanced features, optimises for watch time and runs until you stop it. YouTube advises at least one week. Only Home and Watch Next show the variants; search, channel pages and TV apps show the default. Shorts, running live streams, made for kids and age-restricted videos are excluded. A video can run a test or dynamic thumbnails, not both.
+Rules: [Use Dynamic Thumbnails](https://support.google.com/youtube/answer/18997321), read 2026-12-23. For the rollout in December 2026 there is only a secondary source: [Net Influencer](https://www.netinfluencer.com/youtube-rolls-out-dynamic-thumbnails/), 2026-12-09, read 2026-12-22. It is set up on a computer, needs advanced features, optimises for watch time and runs until you stop it. YouTube advises at least one week. Only Home and Watch Next show the variants; search, channel pages and TV apps show the default. Shorts, running live streams, made for kids and age-restricted videos are excluded. A video can run a test or dynamic thumbnails, not both.
+
+- Put your preferred option first: thumbnail 1 is the default. Viewers who get translated titles or a dubbed track see only this one.
+- Stopping does not bring thumbnail 1 back. The option shown most in the last day becomes the default, so check it after you stop.
 
 | Choose | When |
 |---|---|
-| A/B test | You want one answer you can learn from, or titles matter as well |
+| A/B test | You want one answer you can learn from, or you want to test titles alone |
 | Dynamic thumbnails | The video speaks to clearly different groups, for example regular viewers and newcomers, and most of its traffic comes from Home |
 
 ## Reading click rate

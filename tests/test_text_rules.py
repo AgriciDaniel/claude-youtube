@@ -1,4 +1,4 @@
-"""Rules for the text of this repository: no paid tools, no hidden or odd characters, nothing broken.
+"""Rules for the text of this repository: no paid tools but the guarded one, no hidden or odd characters, nothing broken.
 
 Each check takes the files as {path: text} and returns the lines that break the
 rule, so tests/test_ci_scripts.py can prove on planted files that it fails.
@@ -6,9 +6,11 @@ rule, so tests/test_ci_scripts.py can prove on planted files that it fails.
 
 import private_home  # noqa: F401  first: no test may reach a person's files
 
+import ast
 import json
 import posixpath
 import re
+import runpy
 import subprocess
 import unittest
 from pathlib import Path
@@ -18,13 +20,22 @@ BINARY = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf"}
 SKILL = "skills/youtube/"
 UPGRADING = "Upgrading from 0.1.0"
 
-# The tools that version 1.0.0 removed.
-REMOVED = re.compile(r"data[ -]?for[ -]?seo|nano[ -]?banana|generate_image\b|\bserp_\w+|\bkw_data_\w+", re.I)
-# The installers look for two of them in a person's settings, to say that they are still there.
-LOOKS_FOR = {"install.sh": 'OLD_SERVERS="dataforseo nanobanana"', "install.ps1": '$oldServers = @("dataforseo", "nanobanana")'}
+# The image server that version 1.0.0 removed.
+REMOVED = re.compile(r"nano[ -]?banana|generate_image\b", re.I)
+# The installers look for it in a person's settings, to say that it is still there.
+LOOKS_FOR = {"install.sh": 'OLD_SERVER="nanobanana"', "install.ps1": '$oldServer = "nanobanana"'}
+# DataForSEO is the one paid source. Each tool of it that the skill names must have a price in the hook that asks.
+DATAFORSEO = "skills/youtube/references/dataforseo-integration.md"
+GUIDE = "docs/dataforseo.md"
+GUARD = "hooks/dataforseo_guard.py"
+MCP_PREFIX = r"\bmcp__(?:[\w-]+_)?dataforseo__"
+DATAFORSEO_TOOL = re.compile(MCP_PREFIX + r"\w+|\b(?:serp|kw_data|dataforseo_labs|on_page|backlinks|content_analysis|business_data|"
+                             r"domain_analytics|ai_opt(?:imization)?|merchant|app_data)_\w+|\bapi_request\b", re.I)
+# The texts about it say what it does and what it costs, and praise nothing.
+PRAISE = re.compile(r"partner|sponsor|affiliate|discount|coupon|recommend|\bbest\b|leading|powerful|!\[|<img|badge", re.I)
 # Services that cost money or need an account. A study by one of them is a source, not a tool.
 SERVICES = re.compile(r"serpapi|serper\.dev|firecrawl|\bapify\b|bright ?data|scrapingbee|eleven ?labs|heygen|"
-                      r"midjourney|replicate\.com|\bfal\.ai|semrush|ahrefs|vidiq|tubebuddy|\bmcp__\w+", re.I)
+                      r"midjourney|replicate\.com|\bfal\.ai|semrush|ahrefs|vidiq|tubebuddy|\bmcp__(?!dataforseo__)\w+", re.I)
 LAUNCHERS = re.compile(r"\b(npx|uvx|bunx|pipx run|pnpm dlx|yarn dlx|npm exec|uv tool run)\b", re.I)
 PROMOTION = re.compile(r"https?://[^\s)\"'<>]*[?&](ref|aff|aff_id|affiliate|via|coupon|utm_\w+)=[^\s)]*", re.I)
 
@@ -41,18 +52,26 @@ RISKY = re.compile(r"\b(paid|pays?|costs?|costly|price|spend(s|ing)?|credits?|ex
                    r"publish(es|ing)?|upload(s|ing)?|post(s|ing)? (it|them|the)|delet(e|es|ing)|"
                    r"generat(e|es|ing) (the |an? |\d+ |four )?(image|thumbnail|picture)s?)\b", re.I)
 
-# The skill has no paid step, so these sentences are all that keeps a session away from a paid tool.
+# These sentences keep a session away from every other paid tool, and from DataForSEO calls without the hook.
 # If one is reworded on purpose, change it here in the same commit.
 GUARDS = {
     SKILL + "SKILL.md": (
-        "**Nothing here costs money or publishes.**",
-        "This skill has no paid step and no step that changes anything on YouTube.",
-        "Do not call a paid tool or service that happens to be installed in order to do its work, "
+        "**Nothing here publishes, and one optional source costs money.**",
+        "This skill has no step that changes anything on YouTube.",
+        "A yes in the chat approves none of them: the plugin's own prompt does, once for each call, with the price.",
+        "Do not call any other paid tool or service that happens to be installed in order to do its work, "
         "not even to test whether it is there.",
+        "the skill was installed without the plugin and has no such prompt: make none of these calls,",
+    ),
+    DATAFORSEO: (
+        "Never call a tool to find out: a call is billed.",
+        "**Only the prompt approves a call.**",
+        "Do not send it again in another form, and do not look for another way to the same data.",
+        "**Only the tools in the table.**",
     ),
     SKILL + "sub-skills/thumbnail.md": (
         "This skill makes no image.",
-        "It starts no paid call, and a yes in this chat approves none:",
+        "It starts no paid call for one, and a yes in this chat approves none:",
         "Do not call an image tool directly.",
         "- [ ] No image tool was called,",
     ),
@@ -65,14 +84,17 @@ CODE_PATH = re.compile(r"`((?:references|sub-skills|templates|execution)/[\w./-]
 
 
 def repo_files():
-    """Every text file of the working tree that git tracks or would add."""
+    """Every text file of the working tree that git tracks or would add, with LF line ends.
+
+    Git on Windows may check the files out with CRLF, and no rule here is about that.
+    """
     listed = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z", "--cached", "--others",
                              "--exclude-standard"], capture_output=True, check=True, timeout=60)
     files = {}
     for name in sorted(set(listed.stdout.decode("utf-8").split("\0")) - {""}):
         path = REPO / name
         if path.is_file() and path.suffix.lower() not in BINARY:
-            files[name] = path.read_bytes().decode("utf-8", "surrogateescape")
+            files[name] = path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8", "surrogateescape")
     return files
 
 
@@ -111,6 +133,30 @@ def paid_tools(files):
             sources = "\n".join("" if "secondary source" in line.lower() else line for line in text.split("\n"))
             found += hits(SERVICES, name, sources) + hits(PROMOTION, name, text)
     return found
+
+
+def section(text, title):
+    """Only the lines of one section, at their old line numbers and without its headings."""
+    rest = without_section(text, title).split("\n")
+    return "\n".join("" if line == left or line.startswith("#") else line for line, left in zip(text.split("\n"), rest))
+
+
+def priced_tools():
+    """The tools in the price table of the hook."""
+    return set(runpy.run_path(str(REPO / GUARD))["PRICES"])
+
+
+def tools_without_a_price(files, priced):
+    """Tools of DataForSEO that the skill, the README or the guide names, but the hook cannot price."""
+    tool = lambda hit: re.sub(MCP_PREFIX, "", ast.literal_eval(hit.split(" ", 1)[1]), flags=re.I)
+    return [hit for name, text in files.items() if is_instruction(name) or name == GUIDE
+            for hit in hits(DATAFORSEO_TOOL, name, text) if tool(hit) not in priced]
+
+
+def praise(files):
+    """Advertising in the texts about DataForSEO."""
+    return hits(PRAISE, "README.md", section(files.get("README.md", ""), "DataForSEO (optional)")) + [
+        hit for name in (GUIDE, DATAFORSEO) for hit in hits(PRAISE, name, files.get(name, ""))]
 
 
 def launchers(files):
@@ -212,13 +258,20 @@ class TextRules(unittest.TestCase):
     def test_no_paid_tools_or_promotion(self):
         self.assert_none(paid_tools(self.files))
 
+    def test_every_dataforseo_tool_has_a_price_in_the_hook(self):
+        self.assert_none(tools_without_a_price(self.files, priced_tools()))
+
+    def test_dataforseo_is_described_without_praise(self):
+        self.assert_none(praise(self.files))
+        self.assertIn(f"]({GUIDE})", section(self.files["README.md"], "DataForSEO (optional)"))
+
     def test_no_launchers_that_fetch_code(self):
         self.assert_none(launchers(self.files))
 
     def test_no_paid_or_public_step_after_a_yes_in_the_chat(self):
         self.assert_none(consent_in_chat(self.files))
 
-    def test_the_sentences_that_forbid_paid_tools_are_there(self):
+    def test_the_sentences_that_limit_paid_tools_are_there(self):
         self.assert_none(missing_guards(self.files))
 
     def test_no_em_or_en_dashes(self):
@@ -248,8 +301,25 @@ class TextRules(unittest.TestCase):
     def test_agents_can_only_read(self):
         self.assert_none(agent_tools(self.files))
 
+    def test_the_reading_agent_gets_no_files_of_the_user(self):
+        """It reads text by strangers, so the user's CLAUDE.md files stay out of it."""
+        head = self.files["agents/youtube-reader.md"].split("---")[1]
+        self.assertIn("\nomitClaudeMd: true\n", head)
+        self.assertIn("Wait for its report before you write.", self.files[SKILL + "SKILL.md"])
+
     def test_versions_agree(self):
         self.assert_none(versions(self.files))
+
+    def test_the_readme_names_the_tested_systems_and_the_hosts(self):
+        readme, workflow = self.files["README.md"], self.files[".github/workflows/ci.yml"]
+        systems = re.search(r"^ +os: \[(.*)\]", workflow, re.M)[1].split(", ")
+        names = {"ubuntu-latest": "Linux", "macos-latest": "macOS", "windows-latest": "Windows"}
+        tested = re.search(r"^\*\*Tested on\*\* .*", readme, re.M)
+        self.assertTrue(tested, "README.md has no line on the tested systems")
+        for name in [names[system] for system in systems] + re.findall(r'"(3\.\d+)"', re.search(r"python: \[.*\]", workflow)[0]):
+            self.assertIn(name, tested[0])
+        for host in json.loads(self.files[".claude-plugin/plugin.json"])["network"]["hosts"]:
+            self.assertIn(f"`{host}`", readme)
 
     def test_references_stay_short(self):
         self.assert_none(long_references(self.files))

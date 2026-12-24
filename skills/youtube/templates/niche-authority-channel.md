@@ -31,7 +31,7 @@ Starting point: alone, one researched video a week or every two weeks. In a smal
 7. How a [Profession] Would Handle [Situation]
 8. [Term] Explained With One Real Example
 
-Name the audience or the situation, so that the right person knows it is for them. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume is not included in this skill; bring a file if you have one.
+Name the audience or the situation, so that the right person knows it is for them. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume comes only from a keyword file or from DataForSEO, if it is connected. Without either, demand was not measured.
 
 ## Thumbnails
 * Calm and precise: one number, one line of a document, one simple chart, or two options side by side.

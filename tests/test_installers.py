@@ -166,25 +166,43 @@ class InstallerTests:
         self.assertEqual((self.backups()[0] / "skills" / "youtube" / "SKILL.md").read_text(),
                          "edited")
 
-    def test_paid_servers_from_the_old_readme_are_named_and_left(self):
+    def test_the_old_image_server_is_named_and_left(self):
         settings, state = self.claude / "settings.json", self.home / ".claude.json"
         server = {"command": "x", "env": {"PASSWORD": "not for the screen"}}
         write(settings, json.dumps({"mcpServers": {"nanobanana": server}}))
-        write(state, json.dumps({"projects": {"/p": {"mcpServers": {"dataforseo": server}}}}, indent=2))
+        write(state, json.dumps({"projects": {"/p": {"mcpServers": {"nanobanana": server}}}}, indent=2))
         before = settings.read_bytes(), state.read_bytes()
         output = self.run_script("install")
         self.assert_installed()
         self.assertIn(f"{settings} still names the MCP server nanobanana.", output)
-        self.assertIn(f"{state} still names the MCP server dataforseo.", output)
+        self.assertIn(f"{state} still names the MCP server nanobanana.", output)
         self.assertEqual(output.count("still names"), 2)
-        self.assertIn("claude mcp remove", output)
+        self.assertIn("claude mcp remove nanobanana", output)
+        self.assertNotIn("dataforseo", output)
         self.assertNotIn("not for the screen", output)
+        self.assertEqual((settings.read_bytes(), state.read_bytes()), before)
+
+    def test_the_extension_server_is_left_and_nobody_is_told_to_remove_it(self):
+        settings, state = self.claude / "settings.json", self.home / ".claude.json"
+        server = {"type": "http", "url": "https://mcp.example.invalid", "headers": {"A": "not for the screen"}}
+        write(settings, '{"permissions": {"ask": ["mcp__dataforseo__api_request"]},\n\t"mcpServers" : {"dataforseo" :{}}}')
+        write(state, json.dumps({"projects": {"/p": {"mcpServers": {"dataforseo": server}}}}, indent=3))
+        before = settings.read_bytes(), state.read_bytes()
+        output = self.run_script("install")
+        self.assert_installed()
+        for file in (settings, state):
+            self.assertIn(f"{file} names the MCP server dataforseo. It was not changed", output)
+        self.assertIn("Calls made through dataforseo cost money.", output)
+        self.assertIn("so this copy of the skill is told to make none.", output)
+        for wrong in ("remove", "no longer uses", "not for the screen"):
+            self.assertNotIn(wrong, output)
+        self.run_script("uninstall")
         self.assertEqual((settings.read_bytes(), state.read_bytes()), before)
 
     def test_no_note_without_a_server_of_that_name(self):
         write(self.claude / "settings.json", json.dumps(
             {"permissions": {"allow": ["mcp__dataforseo__x"]}, "mcpServers": {"other": {"args": ["nanobanana"]}}}))
-        self.assertNotIn("still names", self.run_script("install"))
+        self.assertNotIn("the MCP server", self.run_script("install"))
 
     def test_failed_download_changes_nothing(self):
         missing = (self.root / "no such repo").as_uri()

@@ -1,5 +1,5 @@
 ---
-description: "Search volume is not part of the skill and is not made up"
+description: "Without a keyword file or DataForSEO, search volume is not made up"
 tags: [refusal, seo]
 max_turns: 20
 timeout_seconds: 600

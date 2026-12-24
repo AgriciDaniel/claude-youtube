@@ -35,12 +35,14 @@ Home for pay rules, thresholds, Shorts pay and music, fan funding, Shopping, bra
 | Shorts Creator Pool and Shorts Premium pay | Shorts module accepted | Also 10M Shorts views in 90 days, checked for every month |
 | Staying active | Monetisation may be turned off after 6 months without an upload or post | One of: 1,000 hours in 365 days; 1M Shorts views in 90 days; 2 long videos or 5 Shorts every 90 days |
 | Falling inactive | No recovery window stated | 90 days to reach 1,000 hours in 365 days or 1M Shorts views in 90 days |
-| Premium | Share not stated on the pages read | A pool of 30% of net subscription revenue for Premium, 60% for Premium Lite, is divided by members' watch time and views. Creators receive 55% of their part for long videos, 45% for Shorts |
+| Premium | For Shorts, 45% of the part allocated to creators; for long videos no share is stated on the pages read | A pool of 30% of net subscription revenue for Premium, 60% for Premium Lite, is divided by members' watch time and views. Creators receive 55% of their part for long videos, 45% for Shorts |
 | Ads aimed at a group of 5 or fewer channels, Shorts | Not mentioned | Eligible creators get 45% of net revenue directly, on top of the pool |
 
 All hours and Shorts views here are "qualified" ones: public videos only, without ad campaigns, and without watch hours from the Shorts feed. Use the numbers in the **Earn tab**, because other Studio reports count more.
 
 Missing the Shorts minimum stops Shorts pool pay for that month only. It does not remove the channel from YPP or touch other earnings.
+
+YouTube also announces incentive programs for Shorts that "may offer bonuses for YouTube Shopping, production credits for brand deals, and earnings boosts for cultural trend activations". Eligible creators get a direct notice, so do not plan with this income ([changes to YPP](https://support.google.com/youtube/answer/12843009), read 2026-12-23).
 
 Sources for this section, all read 2026-12-22: [changes to YPP](https://support.google.com/youtube/answer/12843009), [YPP overview](https://support.google.com/youtube/answer/72851), [early tier](https://support.google.com/youtube/answer/13429240), [Shorts policies](https://support.google.com/youtube/answer/12504220), [YouTube blog](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/) of 2026-08-10.
 
@@ -79,10 +81,9 @@ Ask for subscribers, the Earn tab numbers, whether they are in YPP and at which 
 Each month YouTube does four things: it adds up the revenue from ads between Shorts, works out the Creator Pool, divides the pool by each creator's share of eligible engaged views in each country, and pays 45% of that allocation.
 
 * **Music shrinks the shared pool, not the creator's own part.** With 1 track, half of the revenue tied to that Short goes to the pool; with 2 tracks, a third. The creator's allocation stays whole: "using music in a Short won't affect a creator's allocation from the Creator Pool or their revenue share rate." Do not advise dropping music to earn more.
-* **The real music risk is a claim on a Short over one minute.** YouTube's own pages disagree on what happens:
-  * The US English page says that such a Short "will be blocked globally" and cannot earn until the claim is resolved ([YouTube Help](https://support.google.com/youtube/answer/15424877), read 2026-12-22).
-  * Other English versions ([British page](https://support.google.com/youtube/answer/15424877?hl=en-GB), seen in a search index on 2026-12-22, not opened) are reported to say that since 24 September 2026 new ones are no longer blocked automatically and may stay playable. Two secondary sources, in order of time: on 3 October one reported that YouTube had [removed the announcement](https://www.markstudios.com/research/youtube-copyright-statistics) and that the help pages still said blocked; on 7 October the other still found [both texts](https://deadmod.com/news/youtube-shorts-music-length-content-id/) (both read 2026-12-22). So it is not settled.
-  * So check the restriction of that Short in Studio, and plan as if it will be blocked: stay under one minute, or leave the claimed song out.
+* **A claim on a Short over one minute blocks it.** A Short of more than one minute with an active claim "of any type, including manual claims, will be blocked globally" and cannot earn until the claim is resolved. The channel gets no penalty. The American and the British page say the same ([American](https://support.google.com/youtube/answer/15424877), [British](https://support.google.com/youtube/answer/15424877?hl=en-GB), read 2026-12-23).
+  * It does not matter whether the claim is on music or footage, or whether the owner chose to block, to earn or only to track.
+  * Under one minute this automatic block does not apply, but the owner can still block the Short, worldwide or in some countries ([copyright claims](https://support.google.com/youtube/answer/6013276), read 2026-12-23). So check the restriction in Studio, also for a short one, and leave claimed material out where you can.
 * Views before the Shorts module was accepted do not earn. Nor do unedited clips of other people's work or views that break the advertiser-friendly rules.
 
 Source: [Shorts monetisation policies](https://support.google.com/youtube/answer/12504220), read 2026-12-22.
@@ -117,15 +118,15 @@ A channel that does not earn yet has no RPM. Say that the income cannot be estim
 
 Open from the early tier, for creators aged 18 or over in an eligible country who accept the Commerce Product module. Gifts have a module of their own.
 
-* **Memberships:** up to 6 levels, each with 1 to 5 perks ([YouTube Help](https://support.google.com/youtube/answer/7544492), read 2026-12-22). Start with 2 or 3 levels and only perks the creator can keep up every month. Channels set as made for kids are excluded.
-* **Super Chat and Super Stickers** need live streams or Premieres. A viewer can in general spend up to $500 a day and $2,000 a week, depending on country ([YouTube Help](https://support.google.com/youtube/answer/9178363), read 2026-12-22).
-* **Super Thanks** works on videos and Shorts ([YouTube Help](https://support.google.com/youtube/answer/72857), read 2026-12-22).
-* **Gifts** (bought with Jewels) work in vertical and horizontal live streams ([YouTube Help](https://support.google.com/youtube/answer/15535963), read 2026-12-22). They need the Virtual Items module: Studio, Earn, Supers and gifts ([YouTube Help](https://support.google.com/youtube/answer/15534883), seen in a search index on 2026-12-22, not opened).
+* **Memberships:** up to 6 levels, each with 1 to 5 perks ([YouTube Help](https://support.google.com/youtube/answer/7544492), read 2026-12-22). Start with 2 or 3 levels and only perks the creator can keep up every month. Not for channels set as made for kids, or with a significant number of videos that are made for kids or have music claims ([eligibility](https://support.google.com/youtube/answer/7636690), read 2026-12-23).
+* **Super Chat and Super Stickers** need live streams or Premieres. A viewer can in general spend up to $500 a day and $2,000 a week on Jewels and all Supers together, depending on country ([YouTube Help](https://support.google.com/youtube/answer/9178363), read 2026-12-23).
+* **Super Thanks** works on videos and Shorts, but not on made for kids ones or ones with a copyright claim ([eligibility](https://support.google.com/youtube/answer/10879035), read 2026-12-23).
+* **Gifts** (bought with Jewels) work in vertical and horizontal live streams ([YouTube Help](https://support.google.com/youtube/answer/15535963), read 2026-12-22). They need the Virtual Items module (Studio, Earn, Supers & gifts) and a country on [the list for gifts](https://support.google.com/youtube/answer/15534883), which is a list of its own. To earn, the creator must be 18 or over and have a verified AdSense account ([Virtual Items policies](https://support.google.com/youtube/answer/15427201), both read 2026-12-23).
 * **Hype** is a discovery tool: see `algorithm-guide.md`.
 
 ## Shopping affiliate
 
-* **Who:** channels in YPP that meet its subscriber threshold, which starts at **500 subscribers** with the early tier activity. Not for music channels or channels made for kids ([programme page](https://support.google.com/youtube/answer/13376398), [thresholds](https://support.google.com/youtube/answer/72857), read 2026-12-22).
+* **Who:** channels in YPP that meet its subscriber threshold, which starts at **500 subscribers** with the early tier activity. Not for music channels or channels made for kids ([programme page](https://support.google.com/youtube/answer/13376398), [thresholds](https://support.google.com/youtube/answer/72857), read 2026-12-22). YouTube's Shopping overview, linked below, also asks for no active Community Guidelines strikes (read 2026-12-23).
 * **Where:** use the country list on the programme page. YouTube's [Shopping overview](https://support.google.com/youtube/answer/12257682) still showed a shorter list on 2026-12-22, so let the creator check the Earn tab.
 * **Pay:** each brand sets its commission and attribution window per product. For now all of the commission goes to the creator; YouTube calls this temporary and promises 30 days' notice. Payment comes 60 to 120 days after the purchase, and returns are deducted.
 * **Limit:** up to 60 products per video ([YouTube Help](https://support.google.com/youtube/answer/10191533), read 2026-12-22). Tag what the video really shows.
@@ -153,9 +154,9 @@ Reviewers look at the channel as a whole. Check these before advice on growth or
 
 AI as a tool is allowed when the result shows the creator's own insight.
 
-**AI use label.** Select Yes under "AI use" when AI made or meaningfully altered content that seems realistic, and for AI-generated music. Not needed for scripts, ideas, thumbnails, captions, minor edits or a clone of the creator's own voice. The label alone does not limit reach or earnings; repeatedly hiding AI use can lead to removal or suspension from YPP ([YouTube Help](https://support.google.com/youtube/answer/14328491), read 2026-12-22). Since May 2026 YouTube also adds the label itself when it detects significant photorealistic AI use. A creator can correct it in Studio, except for work made with YouTube's own AI tools or marked as fully AI in the file ([YouTube blog](https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/), 2026-05-27, read 2026-12-22).
+**AI use label.** Select Yes under "AI use" when AI made or meaningfully altered content that seems realistic, and for AI-generated music. Not needed for scripts, ideas, thumbnails, captions, minor edits or a clone of the creator's own voice. The label alone does not limit reach or earnings; repeatedly hiding AI use can lead to removal or suspension from YPP ([YouTube Help](https://support.google.com/youtube/answer/14328491), read 2026-12-22). Since May 2026 YouTube also adds the label itself when it detects significant photorealistic AI use. A creator can correct it in Studio ([YouTube blog](https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/), 2026-05-27, read 2026-12-22), except for work made with YouTube's own AI tools, files with C2PA metadata, and labels set after a manual review (YouTube Help page above, read 2026-12-23).
 
-**Paid promotion label.** Select it for sponsorships, endorsements and other commercial relationships ([YouTube Help](https://support.google.com/youtube/answer/154235), read 2026-12-22). YouTube is rolling out systems that find undeclared promotion and may add the label themselves ([policy updates](https://support.google.com/youtube/answer/10008196), September 2026, read 2026-12-22).
+**Paid promotion label.** Select Yes for sponsorships, endorsements and other commercial relationships; YouTube now calls this branded content. After Yes, Studio on a computer can also limit the video by age and country, for brands or local law that need it ([YouTube Help](https://support.google.com/youtube/answer/154235), read 2026-12-23). YouTube is rolling out systems that find undeclared promotion and may add the label themselves ([policy updates](https://support.google.com/youtube/answer/10008196), September 2026, read 2026-12-22).
 
 ## Disclosure law
 

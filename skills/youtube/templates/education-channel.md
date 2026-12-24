@@ -29,7 +29,7 @@ Starting point: alone, one video a week, researched and scripted in batches by t
 7. [Idea A] or [Idea B]? How to Tell the Difference
 8. Learn [Skill] From Zero: Lesson [Number], [Outcome]
 
-Use the learner's words, not the textbook's, and put the topic early. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume is not included in this skill; bring a file if you have one.
+Use the learner's words, not the textbook's, and put the topic early. Rules: [Titles](../references/seo-playbook.md#titles). Topics: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume comes only from a keyword file or from DataForSEO, if it is connected. Without either, demand was not measured.
 
 ## Thumbnails
 * One object, one simple diagram or one before and after. Leave the full diagram for the video.

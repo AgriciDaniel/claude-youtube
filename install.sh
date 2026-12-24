@@ -16,7 +16,8 @@ set -euo pipefail
 
 HOME_REPO="https://github.com/AgriciDaniel/claude-youtube"
 LIST_NAME=".installed-files"
-OLD_SERVERS="dataforseo nanobanana"
+OLD_SERVER="nanobanana"
+EXTENSION_SERVER="dataforseo"
 DOWNLOAD=""
 STAGE=""
 BACKUP=""
@@ -123,20 +124,31 @@ warn_about_config_dir() {
     fi
 }
 
+names_server() {
+    grep -Eiq "\"$2\"[[:space:]]*:[[:space:]]*[{]" "$1" 2>/dev/null
+}
+
 # The README of 0.1.0 had people add two paid MCP servers. Only looks for their names and changes nothing.
-name_old_servers() {
-    local file server found=no
+name_paid_servers() {
+    local file old=no extension=no
     for file in "$CLAUDE_DIR/settings.json" "$HOME/.claude.json"; do
-        for server in $OLD_SERVERS; do
-            if grep -Eiq "\"$server\"[[:space:]]*:[[:space:]]*[{]" "$file" 2>/dev/null; then
-                printf 'Note: %s still names the MCP server %s.\n' "$file" "$server"
-                found=yes
-            fi
-        done
+        if names_server "$file" "$OLD_SERVER"; then
+            printf 'Note: %s still names the MCP server %s.\n' "$file" "$OLD_SERVER"
+            old=yes
+        fi
+        if names_server "$file" "$EXTENSION_SERVER"; then
+            printf 'Note: %s names the MCP server %s. It was not changed.\n' "$file" "$EXTENSION_SERVER"
+            extension=yes
+        fi
     done
-    if [ "$found" = yes ]; then
-        printf 'This skill no longer uses it, and its calls can cost money. If nothing else needs it, remove it:\n'
-        printf 'run "claude mcp remove <name>", or take its entry out of that file.\n'
+    if [ "$old" = yes ]; then
+        printf 'This skill no longer uses %s, and its calls can cost money. If nothing else needs it, remove it:\n' "$OLD_SERVER"
+        printf 'run "claude mcp remove %s", or take its entry out of that file.\n' "$OLD_SERVER"
+    fi
+    if [ "$extension" = yes ]; then
+        printf 'Calls made through %s cost money. Only the plugin has the prompt that shows the price before each one,\n' "$EXTENSION_SERVER"
+        printf 'so this copy of the skill is told to make none. If it is connected (/mcp shows that), other skills and your own requests still can.\n'
+        printf 'Setup and limits: %s/blob/HEAD/docs/%s.md\n' "$HOME_REPO" "$EXTENSION_SERVER"
     fi
 }
 
@@ -205,7 +217,7 @@ main() {
         printf '  ln -s <checkout>/skills/youtube ~/.claude/skills/youtube\n'
         printf '  ln -s <checkout>/agents/youtube-reader.md ~/.claude/agents/youtube-reader.md\n'
     fi
-    name_old_servers
+    name_paid_servers
     printf 'Start a new Claude Code session and type: /youtube audit\n'
     printf 'To uninstall: curl -fsSL %s/raw/HEAD/uninstall.sh | bash\n' "$HOME_REPO"
 }

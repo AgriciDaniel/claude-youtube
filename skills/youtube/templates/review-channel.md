@@ -31,7 +31,7 @@ Starting point: alone, one tested product a week or every two weeks. In a small 
 7. Who Should Not Buy [Product]
 8. [Cheap Product] Against [Expensive Product]: Where the Difference Shows
 
-Give the exact product name early. Use a year only if the video is current for it: a new year in the title of an old test misleads buyers. Rules: [Titles](../references/seo-playbook.md#titles). To see whether anyone looks for the product: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume is not included in this skill; bring a file if you have one.
+Give the exact product name early. Use a year only if the video is current for it: a new year in the title of an old test misleads buyers. Rules: [Titles](../references/seo-playbook.md#titles). To see whether anyone looks for the product: [Finding topics and search terms](../references/seo-playbook.md#finding-topics-and-search-terms). Keyword volume comes only from a keyword file or from DataForSEO, if it is connected. Without either, demand was not measured.
 
 ## Thumbnails
 * The product large and clean, or two products side by side with a visible difference.

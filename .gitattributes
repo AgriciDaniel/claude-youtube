@@ -1,0 +1,3 @@
+# Git writes text files with LF on every system. Without this, Git on Windows writes CRLF, and bash cannot read the scripts.
+# This holds for files that Git writes from now on. For an older clone, see "Upgrading" in README.md.
+* text=auto eol=lf

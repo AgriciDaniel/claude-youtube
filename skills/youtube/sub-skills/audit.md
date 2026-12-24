@@ -24,12 +24,13 @@ Ask once for the Studio and Earn tab numbers. If they do not come, go on: two pa
 - [monetization-guide](../references/monetization-guide.md): What changes on 1 February 2027, Work it out for this creator, What blocks monetisation.
 - [repurposing-guide](../references/repurposing-guide.md): Series, shows and playlists, and Content mix.
 - With a screenshot or a creator on camera: [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md), Design checklist and Faces.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `kw_data_google_ads_search_volume` (`keywords`: 50) for the words in the channel's titles; 3 `serp_youtube_organic_live_advanced` (`block_depth`: 20) for one core term each.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps
 
 1. **Fetch the channel** with `fetch_channel_data.py --videos 50`. If the oldest video returned is younger than 90 days and `more_available` is true, ask for more. Save it with `--output FILE`. Its limits: descriptions are cut at 200 characters, tags and playlists are missing, and thumbnails are only addresses. Hidden subscribers are "not available"; ask for the size.
-2. **Fetch private numbers** if the creator is signed in: `fetch_video_analytics.py` with those video IDs, `--days 90 --traffic-sources`, long videos and Shorts in separate runs. It covers only the videos you name, and has no impressions, click rate or revenue. Take those from the user.
+2. **Fetch private numbers** if the creator is signed in: `fetch_video_analytics.py` with those video IDs, `--days 90 --traffic-sources`, long videos and Shorts in separate runs. That covers only the videos you name; a run with `--channel` instead of the IDs gives the totals of the channel. Neither has impressions, click rate or revenue. Take those from the user.
 3. **Find the channel's own normal.** Run `channel_numbers.py` on the saved file. It gives the median for each format and how far each video lies from it. Compare videos of similar age. Views of videos from before and after the counting dates are not like for like; engaged views are.
 4. **Work through the four parts** below. Do this in one session. Only when more than about 30 titles and descriptions must be read closely, give that reading to one reading agent, with the brief in [competitor](competitor.md) and this goal: "Sort the titles by topic and promise. Count those that do not say what the viewer gets, and list their ids."
 5. **Grade** each part that has data, by the table under it.

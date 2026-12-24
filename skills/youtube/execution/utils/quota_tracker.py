@@ -6,8 +6,10 @@ Google gives a project three separate daily limits, reset at midnight Pacific Ti
 Source: https://developers.google.com/youtube/v3/determine_quota_cost (read 2026-12-22)
 
 This is a local count of what these scripts sent. Google Cloud console has the real one.
+A project with other limits sets YOUTUBE_QUOTA_SEARCH, YOUTUBE_QUOTA_INSERT or YOUTUBE_QUOTA_UNITS.
 """
 
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -19,7 +21,7 @@ from utils.common import (
     TMP_DIR, Parser, emit, fail, load_state, notice, positive_int, save_state, start,
 )
 
-LIMITS = {"search": 100, "insert": 100, "units": 10000}
+DEFAULT_LIMITS = {"search": 100, "insert": 100, "units": 10000}
 WARN_PERCENT = 80
 
 # Operation: (which limit it counts against, cost of one request)
@@ -33,6 +35,22 @@ OPERATIONS = {
     "commentThreads.list": ("units", 1),
     "captions.list": ("units", 50),
 }
+
+
+def read_limits():
+    """Return the limits, and the variables whose value cannot be used."""
+    limits, unusable = dict(DEFAULT_LIMITS), []
+    for name in limits:
+        variable = f"YOUTUBE_QUOTA_{name.upper()}"
+        if value := os.environ.get(variable):
+            if value.isascii() and value.isdigit() and int(value) > 0:
+                limits[name] = int(value)
+            else:
+                unusable.append(variable)
+    return limits, unusable
+
+
+LIMITS, UNUSABLE = read_limits()
 
 
 def pacific_now(utc_now=None):
@@ -77,6 +95,7 @@ def _save(path, date, operations):
 def _warnings(counters, extra=None):
     found = [f"{name}: {c['used']} of {c['limit']} used today" for name, c in counters.items()
              if c["used"] * 100 >= c["limit"] * WARN_PERCENT]
+    found += [f"{variable} is not a whole number above 0, so the default limit is used" for variable in UNUSABLE]
     if extra:
         found.append(extra)
     return {"warning": ". ".join(found)} if found else {}

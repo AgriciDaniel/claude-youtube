@@ -23,6 +23,7 @@ If neither rhythm nor hours are known, plan one long video a week, and say that 
 - [seo-playbook](../references/seo-playbook.md): Titles.
 - [analytics-guide](../references/analytics-guide.md): the season paragraph in "RPM and CPM", only if income matters this month.
 - [shorts-playbook](../references/shorts-playbook.md): From a Short to a long video, Cutting Shorts from long videos, if Shorts are planned.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md). At most these calls: 1 `kw_data_google_trends_explore` (`keywords`: 5) for the topics with a season.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps
@@ -67,4 +68,4 @@ python3 -I -c 'import calendar, sys; print(calendar.TextCalendar(0).formatmonth(
 - [ ] Every event has a source, and its video comes out before it.
 - [ ] No publish time without the creator's report, and no weekday called best.
 - [ ] No claim about ad prices in this month without the creator's figures.
-- [ ] Listed as not checked: demand, existing videos not seen, events that may move.
+- [ ] Listed as not checked: search volume of the topics, unless a keyword file gave it (trends from DataForSEO are relative, not a number of searches), existing videos not seen, events that may move.

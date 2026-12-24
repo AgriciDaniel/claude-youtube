@@ -72,21 +72,21 @@ Web addresses in Shorts comments and Shorts descriptions cannot be clicked. That
 2. Choose the long video that continues this exact idea, not the newest upload.
 3. Give a reason in the Short: "The full test, with the one that broke, is linked here."
 4. A pinned comment may name the video and point to that link. Do not paste an address and call it a link.
-5. Compare the long video's traffic before and after. If few people cross over, the topics may be too far apart.
+5. Count who crosses over. With a sign-in, `fetch_video_analytics.py` with the long video's ID and `--traffic-sources` can show it: the source `SHORTS_CONTENT_LINKS` is "a related video link in the Shorts player" ([dimensions](https://developers.google.com/youtube/analytics/dimensions), read 2026-12-23). It adds up all Shorts that link to this video. If the row is missing, say so and do not write zero. Without a sign-in, compare the long video's traffic in Studio before and after. If few people cross over, the topics may be too far apart.
 
 Other links that can be clicked in Shorts: mentions, hashtags and Shopping affiliate links (sharing links page above). The channel page can carry profile links.
 
 ## Music
 
 - Music does not lower the creator's own share of Shorts pay; `monetization-guide.md` explains how the pool works.
-- The real risk is length. A Short over one minute with an active copyright claim can be blocked worldwide until the claim is resolved. That is no penalty for the channel, but brings no views either. Since September 2026 YouTube's pages disagree on whether new ones are still blocked: [Shorts pay and music](monetization-guide.md#shorts-pay-and-music) has both versions. Staying under one minute, or without the claimed song, is safe either way.
+- The real risk is a claim. A Short over one minute with an active copyright claim, on music or footage, is blocked worldwide until the claim is resolved. That is no penalty for the channel, but brings no views either. Under one minute there is no automatic block, but the owner can still block the Short: [Shorts pay and music](monetization-guide.md#shorts-pay-and-music).
 - Most songs from the Shorts audio library can be used for up to 90 seconds, some only for 60 or 30. Tracks from the YouTube Audio Library in Studio do not get a Content ID claim.
 
-Source for the last two points: [three-minute Shorts](https://support.google.com/youtube/answer/15424877), read 2026-12-22.
+Source for the last two points: [three-minute Shorts](https://support.google.com/youtube/answer/15424877), read 2026-12-23.
 
 ## Original work and reposts
 
-YouTube announced on 1 October 2026 that recommendations will favour original Shorts more, and that channels which mainly repost other people's clips without significant changes will get less reach. A voice that only describes the picture, small technical edits or bulk templates do not count as added value. A channel that moves to original work will be evaluated again. The report found no start date (secondary source: [Search Engine Journal](https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/), 2026-10-01, read 2026-12-22).
+YouTube announced on 1 October 2026 that channels which mainly repost other creators' videos without significant changes "will likely see less distribution within the Shorts feed" ([YouTube's post](https://support.google.com/youtube/thread/470890423/prioritizing-original-content-on-shorts?hl=en), read 2026-12-23). It gives no start date. According to a report on YouTube's video of the same day, a voice that only describes the picture, small technical edits or bulk templates do not count as added value, and a channel that moves to original work will be evaluated again (secondary source: [Search Engine Journal](https://www.searchenginejournal.com/youtube-original-shorts-reposted-clips-reach/591774/), 2026-10-01, read 2026-12-22).
 
 Ask before you plan a Short from existing footage:
 
@@ -122,6 +122,6 @@ Compare with the channel's own Shorts of similar length. YouTube publishes no pa
 - [ ] One idea, with the strongest moment first
 - [ ] Captions checked, nothing important under the buttons
 - [ ] Related video set to the long video that continues the idea
-- [ ] Music: over one minute, no active claim
+- [ ] Over one minute: no active claim on music or footage
 - [ ] Source footage is the creator's own or clearly changed
 - [ ] AI use and paid promotion declared where needed (`monetization-guide.md`)

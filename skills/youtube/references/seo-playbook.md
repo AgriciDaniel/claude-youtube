@@ -4,7 +4,7 @@ Read this when you write or review a title, description, tags, hashtags, chapter
 
 What to do first: decide whether viewers will search for the video or meet it on Home. Then write the title, the first two lines of the description and the chapters, in that order. Tags come last.
 
-This skill does not include keyword volume. Work from Studio, from YouTube's search suggestions, and from a keyword file if the user supplies one.
+Work from Studio, from YouTube's search suggestions, and from a keyword file if the user supplies one. Keyword volume comes only from such a file or from [DataForSEO](dataforseo-integration.md), if it is connected.
 
 ## Contents
 
@@ -25,7 +25,7 @@ This skill does not include keyword volume. Work from Studio, from YouTube's sea
 - YouTube's advice: be accurate, keep it short, put the most important words near the beginning, leave episode numbers and branding for the end, and limit capitals and emoji ([thumbnail and title tips](https://support.google.com/youtube/answer/12340300), read 2026-12-22).
 - Our working rule: the promise must be clear from the first 50 characters, because viewers may see only part of the title.
 - Pick the type by where viewers will come from. A searchable title says exactly what to expect. An intriguing title raises a question for people who were not looking for the topic.
-- YouTube acts against titles and thumbnails that promise what the video does not deliver, above all on news and politics ([policy updates, January 2025](https://support.google.com/youtube/answer/10008196), read 2026-12-22).
+- YouTube acts against titles and thumbnails that promise what the video does not deliver, above all on news and politics. The stricter enforcement began in India; the page does not say where it applies now ([policy updates, January 2025](https://support.google.com/youtube/answer/10008196), read 2026-12-23).
 
 Title patterns that are worth trying (craft, no performance claim):
 
@@ -62,7 +62,7 @@ Do not repeat keywords or paste tag lists into the description. YouTube's spam r
 
 - Start the list at 00:00, give at least three timestamps in rising order, and make each chapter at least 10 seconds long.
 - Your own list replaces YouTube's automatic chapters. Automatic ones are on by default, so check them if you add none.
-- Chapters are not available if the channel has an active strike, or if the content may be inappropriate for some viewers.
+- Chapters are not available if the channel has an active strike, or if the content may be inappropriate for some viewers. A channel that has no access to chapters must apply for advanced features.
 
 Source: [video chapters](https://support.google.com/youtube/answer/9884579), read 2026-12-22.
 
@@ -82,7 +82,7 @@ Our style choice for long videos and Shorts: three to five that fit the video ex
 
 Tags play a minimal role. YouTube recommends them for words that are often misspelled ([tags](https://support.google.com/youtube/answer/146402), read 2026-12-22). Add a few: common misspellings, other names of the topic, the channel name. Do not spend research time on them.
 
-All tags of a video together may have 500 characters. Each gap between two tags counts one, and a tag with a space in it counts two more. A title or a description with `<` or `>` in it is refused ([videos resource](https://developers.google.com/youtube/v3/docs/videos), read 2026-12-22). `count_text.py` checks both.
+All tags of a video together may have 500 characters. Each gap between two tags counts one, and a tag with a space in it counts two more. Tags longer than 100 characters, tags of a single Latin character and duplicates are "silently dropped", without an error. A title or a description with `<` or `>` in it is refused ([videos resource](https://developers.google.com/youtube/v3/docs/videos), read 2026-12-23). `count_text.py` checks all of this.
 
 ## Captions
 
@@ -105,7 +105,7 @@ Sources: [automatic dubbing](https://support.google.com/youtube/answer/15569972)
 - End screen: the last 5 to 20 seconds of a video of at least 25 seconds, with up to four elements in 16:9 ([end screens](https://support.google.com/youtube/answer/6388789), read 2026-12-22). Plan the shot for it. Point to one specific next video and say why it follows.
 - Cards: up to 5 per video ([info cards](https://support.google.com/youtube/answer/6140493), read 2026-12-22). One or two at the moment they are useful are enough.
 - Neither is available on videos made for kids.
-- Collaborators: invite up to 10 creators on a long video or a Short. Each gets a subscribe button, and YouTube aims to recommend the video to their audiences too. Views and income stay with the channel that posted it ([collaborations](https://support.google.com/youtube/answer/16554898), read 2026-12-22).
+- Collaborators: invite up to 10 creators on a long video or a Short. Each gets a subscribe button, and YouTube aims to recommend the video to their audiences too. Views and income stay with the channel that posted it. From January 2027 such videos also show in the Videos, Shorts and Live tabs of each collaborator by default; the switch is in Studio, Customization, Profile ([collaborations](https://support.google.com/youtube/answer/16554898), read 2026-12-23).
 
 ## Finding topics and search terms
 
@@ -114,10 +114,11 @@ Sources: [automatic dubbing](https://support.google.com/youtube/answer/15569972)
 | Studio, Trends tab (some help pages call it Research) | What your audience and viewers across YouTube search for, and content gaps ([Insights](https://support.google.com/youtube/answer/9002587), read 2026-12-22) |
 | Studio, "How viewers find your videos" | The search terms that already bring viewers |
 | Studio, Audience tab | Other channels and videos the audience watches |
-| Ask Studio | Ideas, titles, and feedback on scripts and drafts from the channel's own data. Open to most creators, but not to channels made for kids or to creators under 18 ([Ask Studio](https://support.google.com/youtube/answer/16291691), read 2026-12-22) |
+| Ask Studio | Ideas, titles, and feedback on scripts and drafts from the channel's own data. Open to most creators, but not to Official Artist Channels, channels made for kids or creators under 18 ([Ask Studio](https://support.google.com/youtube/answer/16291691), read 2026-12-23) |
 | YouTube's search suggestions | The words people really type |
 | Google Trends | Relative interest over time; its data covers Google and YouTube searches ([Google Search Central](https://developers.google.com/search/docs/monitor-debug/trends-start), read 2026-12-22) |
 | A keyword file from the user | Volume, if they have it. Name the file and its date in the output |
+| [DataForSEO](dataforseo-integration.md), if it is connected | Volume on Google, and how interest on YouTube moves. Paid, with a prompt for each call |
 
 Ask the user to paste what Ask Studio or the Trends tab shows; this skill cannot open them. Do not send users to the Inspiration tab: YouTube has been removing it since August 2026 ([YouTube Help](https://support.google.com/youtube/answer/15575509), read 2026-12-22). Never invent a volume or a difficulty score.
 

@@ -133,6 +133,30 @@ class CountTextTests(Case):
                 _, result, _ = run("count_text.py", "--description", self.file("d.txt", text))
                 self.assertEqual(result["description"]["chapters"]["problems"], problems)
 
+    def test_times_that_may_be_no_chapters(self):
+        """What YouTube accepts besides a time at the start of the line is not documented."""
+        listed = "00:00 A\n01:00 B\n02:00 C"
+        cases = {listed: (3, []),
+                 "00:00 A\n- 1:10 Second\n(2:20) Third": (1, ["1:10", "2:20"]),
+                 "\u2022 0:00 A\n1. 1:10 B\n 2:20 C": (None, ["0:00", "1:10", "2:20"]),
+                 "10:30 every Friday I go live": (None, ["10:30"]),
+                 "10:30 every Friday I go live\n\n" + listed: (3, ["10:30"]),
+                 listed + "\n\n10:30 every Friday I go live": (4, ["10:30"]),
+                 "I go live at 10:30 every Friday": (None, [])}
+        for text, (number, times) in cases.items():
+            with self.subTest(text=text):
+                _, result, _ = run("count_text.py", "--description", self.file("d.txt", text))
+                found = result["description"]["chapters"]
+                self.assertEqual(found and found["count"], number)
+                self.assertEqual(result["description"]["times_to_check_by_hand"], times)
+
+    def test_tags_that_youtube_drops(self):
+        text = ",".join(["bread", "a" * 100, "a" * 101, "x", "\u00e9", "\u6f22", "bread", "rye  bread", "rye bread"])
+        _, result, _ = run("count_text.py", "--tags", self.file("tags.txt", text))
+        reasons = {3: "longer than 100 characters", 4: "a single character", 5: "a single character",
+                   7: "a duplicate", 9: "a duplicate"}
+        self.assertEqual(result["tags"]["dropped_by_youtube"], [{"tag": n, "reason": r} for n, r in reasons.items()])
+
     def test_x_counts_addresses_and_wide_signs(self):
         posts = self.file("x.txt", "See https://example.com/" + "a" * 300 + "\n---\n" + "\u6f22" * 141)
         _, result, _ = run("count_text.py", "--x", posts)
