@@ -125,6 +125,14 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(CALL.findall(line), CALL.findall(self.rows[name][0]))
                 self.assertTrue(CALL.search(line))
 
+    def test_every_field_with_a_price_is_documented(self):
+        table = self.text.split("\n## Fields\n")[1].split("\n## ")[0]
+        documented = {name for cell in re.findall(r"^\| (`[^|]+) \|", table, re.M) for name in re.findall(r"`(\w+)`", cell)}
+        for tool, (_, _, field, _, _, _) in GUARD["PRICES"].items():
+            with self.subTest(tool):
+                self.assertIn(field, documented | {None})
+        self.assertIn("`include_clickstream_data` doubles", self.text)
+
     def test_demand_is_not_called_unmeasured_when_a_source_gave_it(self):
         """Three cases: a keyword file, DataForSEO connected, neither."""
         for path in sorted(SKILLS.glob("**/*.md")):
@@ -241,6 +249,8 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(server["args"], ["-y", "dataforseo-mcp-server@2.8.10"])
         for name in ("DATAFORSEO_USERNAME", "DATAFORSEO_PASSWORD"):
             self.assertEqual(server["env"][name], f"${{{name}}}")
+        self.assertEqual(server["env"]["ENABLED_MODULES"], "SERP,KEYWORDS_DATA,DATAFORSEO_LABS")
+        self.assertIn(f"on {GUARD['PRICES_READ']}.", text)
         self.assertIn("server version 2.8.10", REFERENCE.read_text(encoding="utf-8"))
 
 

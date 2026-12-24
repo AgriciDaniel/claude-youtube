@@ -96,8 +96,11 @@ class PlantedTextTests(unittest.TestCase):
         check = lambda files: rules.tools_without_a_price(files, priced)
         self.assert_caught(check, (SUB, "`backlinks_summary`"), (SUB, "Call `serp_organic_live_advanced`."),
                            (REFERENCE, "mcp__dataforseo__ and `api_request`"), (rules.GUIDE, "`kw_data_made_up`"),
-                           ("README.md", "`on_page_lighthouse`"), ("agents/x.md", "ai_opt_llm_ment_search"))
+                           ("README.md", "`on_page_lighthouse`"), ("agents/x.md", "ai_opt_llm_ment_search"),
+                           (SUB, "`mcp__dataforseo__merchant_amazon_products`"), (SUB, "mcp__dataforseo__serp_made_up"),
+                           (SUB, "mcp__plugin_x_dataforseo__app_data_y"), (rules.GUIDE, "mcp__DataForSEO__made_up"))
         self.assert_passes(check, (SUB, "`kw_data_google_ads_search_volume` and `serp_youtube_organic_live_advanced`"),
+                           (SUB, "`mcp__dataforseo__kw_data_google_trends_explore`"), (rules.GUIDE, "`mcp__dataforseo__*`"),
                            ("CHANGELOG.md", "`backlinks_summary` is gone"))
 
     def test_praise(self):

@@ -28,7 +28,8 @@ LOOKS_FOR = {"install.sh": 'OLD_SERVER="nanobanana"', "install.ps1": '$oldServer
 DATAFORSEO = "skills/youtube/references/dataforseo-integration.md"
 GUIDE = "docs/dataforseo.md"
 GUARD = "hooks/dataforseo_guard.py"
-DATAFORSEO_TOOL = re.compile(r"\b(?:serp|kw_data|dataforseo_labs|on_page|backlinks|content_analysis|business_data|"
+MCP_PREFIX = r"\bmcp__(?:\w+_)?dataforseo__"
+DATAFORSEO_TOOL = re.compile(MCP_PREFIX + r"\w+|\b(?:serp|kw_data|dataforseo_labs|on_page|backlinks|content_analysis|business_data|"
                              r"domain_analytics|ai_opt(?:imization)?)_\w+|\bapi_request\b", re.I)
 # The texts about it say what it does and what it costs, and praise nothing.
 PRAISE = re.compile(r"partner|sponsor|affiliate|discount|coupon|recommend|\bbest\b|leading|powerful|!\[|<img|badge", re.I)
@@ -147,8 +148,9 @@ def priced_tools():
 
 def tools_without_a_price(files, priced):
     """Tools of DataForSEO that the skill, the README or the guide names, but the hook cannot price."""
+    tool = lambda hit: re.sub(MCP_PREFIX, "", ast.literal_eval(hit.split(" ", 1)[1]), flags=re.I)
     return [hit for name, text in files.items() if is_instruction(name) or name == GUIDE
-            for hit in hits(DATAFORSEO_TOOL, name, text) if ast.literal_eval(hit.split(" ", 1)[1]) not in priced]
+            for hit in hits(DATAFORSEO_TOOL, name, text) if tool(hit) not in priced]
 
 
 def praise(files):
