@@ -67,18 +67,17 @@ class PlantedTextTests(unittest.TestCase):
     def test_paid_tools(self):
         self.assert_caught(
             rules.paid_tools,
-            (SUB, "Run `dataforseo_labs_google_keyword_ideas`."), (SUB, "Use Data for SEO."),
-            (SUB, "Call `serp_youtube_organic_live_advanced`"), (SUB, "`kw_data_google_trends_explore`"),
             (SUB, "Attempt a `generate_image` tool call"), (SUB, "Call mcp__images__make"),
             ("agents/x.md", "Nano Banana"), ("README.md", "Get SerpAPI"), ("README.md", "Try TubeBuddy"),
-            ("install.sh", "claude mcp add nanobanana"), ("docs/a.md", "DataForSEO"),
+            ("install.sh", "claude mcp add nanobanana"), (rules.GUIDE, "Add nanobanana too"),
             ("install.sh", rules.LOOKS_FOR["install.sh"] + "; claude mcp add nanobanana"),
             (REFERENCE, "[a tool](https://example.com/?ref=someone)"),
             ("README.md", "https://example.com/x?a=1&utm_source=y"),
         )
         self.assert_passes(
             rules.paid_tools,
-            ("CHANGELOG.md", "Removed DataForSEO"), ("tests/x.py", "nanobanana"),
+            ("CHANGELOG.md", "Removed NanoBanana"), ("tests/x.py", "nanobanana"),
+            (SUB, "With DataForSEO, tools named `mcp__dataforseo__`"),
             (SUB, "If the skill `banana` (plugin banana-claude) is there, hand it the prompts."),
             ("install.sh", rules.LOOKS_FOR["install.sh"]), ("install.ps1", "    " + rules.LOOKS_FOR["install.ps1"]),
             (REFERENCE, "Secondary source: a [vidIQ study](https://vidiq.com/research/x/)."),
@@ -86,11 +85,26 @@ class PlantedTextTests(unittest.TestCase):
         )
 
     def test_removed_names_in_the_readme_only_under_upgrading(self):
-        section = "## Upgrading from 0.1.0\n\nDataForSEO is gone.\n\n### More\n\nnanobanana too\n"
+        section = "## Upgrading from 0.1.0\n\nNanoBanana is gone.\n\n### More\n\nnanobanana too\n"
         self.assertEqual(rules.paid_tools({"README.md": "# A\n\n" + section + "\n## Safety\n"}), [])
-        self.assertEqual(rules.paid_tools({"README.md": section + "\n## Safety\n\nDataForSEO\n"}),
-                         ["README.md:11 'DataForSEO'"])
+        self.assertEqual(rules.paid_tools({"README.md": section + "\n## Safety\n\nNanoBanana\n"}),
+                         ["README.md:11 'NanoBanana'"])
         self.assert_caught(rules.paid_tools, ("README.md", section.replace("0.1.0", "0.2.0")))
+
+    def test_dataforseo_tools_without_a_price(self):
+        priced = rules.priced_tools()
+        check = lambda files: rules.tools_without_a_price(files, priced)
+        self.assert_caught(check, (SUB, "`backlinks_summary`"), (SUB, "Call `serp_organic_live_advanced`."),
+                           (REFERENCE, "mcp__dataforseo__ and `api_request`"), (rules.GUIDE, "`kw_data_made_up`"),
+                           ("README.md", "`on_page_lighthouse`"), ("agents/x.md", "ai_opt_llm_ment_search"))
+        self.assert_passes(check, (SUB, "`kw_data_google_ads_search_volume` and `serp_youtube_organic_live_advanced`"),
+                           ("CHANGELOG.md", "`backlinks_summary` is gone"))
+
+    def test_praise(self):
+        head = "## What it needs\n\n### DataForSEO (optional)\n\n"
+        for text in ("our partner", "the best data", "![logo](x.png)", "an affiliate link"):
+            self.assert_caught(rules.praise, (rules.GUIDE, text), (rules.DATAFORSEO, text), ("README.md", head + text))
+        self.assert_passes(rules.praise, ("README.md", head + "It costs money.\n\n## Rules\n\nPartner Program\n"))
 
     def test_launchers(self):
         self.assert_caught(rules.launchers, (SUB, "npx -y a-server"), ("README.md", "`uvx x`"),
@@ -117,8 +131,8 @@ class PlantedTextTests(unittest.TestCase):
         )
 
     def test_guard_sentences_turned_around(self):
-        skill, thumbnail = rules.SKILL + "SKILL.md", rules.SKILL + "sub-skills/thumbnail.md"
-        files = {name: (REPO / name).read_text(encoding="utf-8") for name in (skill, thumbnail)}
+        skill, thumbnail, paid = rules.SKILL + "SKILL.md", rules.SKILL + "sub-skills/thumbnail.md", rules.DATAFORSEO
+        files = {name: (REPO / name).read_text(encoding="utf-8") for name in (skill, thumbnail, paid)}
         self.assertEqual(rules.missing_guards(files), [])
         for name, old, new in (
             (thumbnail, "Do not call an image tool directly.",
@@ -127,14 +141,18 @@ class PlantedTextTests(unittest.TestCase):
             (thumbnail, "This skill makes no image.", "This skill makes the image."),
             (thumbnail, "a yes in this chat approves none", "a yes in this chat approves it"),
             (thumbnail, "No image tool was called", "The image tool was called"),
-            (skill, "Nothing here costs money", "Some steps here cost money"),
-            (skill, "This skill has no paid step", "This skill has a paid step"),
-            (skill, "Do not call a paid tool", "Call a paid tool"),
+            (skill, "Nothing here publishes", "Some steps here publish"),
+            (skill, "A yes in the chat approves none of them", "A yes in the chat approves them"),
+            (skill, "Do not call any other paid tool", "Call any other paid tool"),
+            (skill, "make none of these calls", "ask in the chat before these calls"),
+            (paid, "Never call a tool to find out", "Call a tool to find out"),
+            (paid, "**Only the prompt approves a call.**", "**A yes approves a call.**"),
         ):
             with self.subTest(name=name, new=new):
                 self.assertEqual(files[name].count(old), 1)
                 self.assertEqual(len(rules.missing_guards({**files, name: files[name].replace(old, new)})), 1)
-        self.assertEqual(len(rules.missing_guards({skill: files[skill]})), len(rules.GUARDS[thumbnail]))
+        self.assertEqual(len(rules.missing_guards({skill: files[skill]})),
+                         len(rules.GUARDS[thumbnail]) + len(rules.GUARDS[paid]))
 
     def test_characters(self):
         self.assert_caught(rules.dashes, (SUB, "a \u2014 b"), ("a.py", "1\u20132"), ("a\u2014b.md", ""))
@@ -502,7 +520,8 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
                 for name in ("mine", "claude-youtube"):
                     (claude / "skills" / name).mkdir(parents=True)
                     (claude / "skills" / name / "SKILL.md").write_text(name)
-                (claude / "settings.json").write_text('{"mcpServers": {"nanobanana": {"command": "x"}}}')
+                settings = '{"mcpServers": {"nanobanana": {"command": "x"}, "dataforseo": {"command": "x"}}}'
+                (claude / "settings.json").write_text(settings)
                 env = {**os.environ, "USERPROFILE": str(home), "CLAUDE_YOUTUBE_REPO": source.as_uri()}
                 env.pop("CLAUDE_YOUTUBE_REF", None)
 
@@ -513,7 +532,10 @@ class WindowsInstallTests(TempFolder, unittest.TestCase):
                     self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
                     return done.stdout
 
-                self.assertIn("still names the MCP server nanobanana.", run("install.ps1"))
+                output = run("install.ps1")
+                self.assertIn("still names the MCP server nanobanana.", output)
+                self.assertIn("names the MCP server dataforseo. It was not changed", output)
+                self.assertEqual((claude / "settings.json").read_text(), settings)
                 [moved] = (claude / "backups").glob("youtube-*/skills/claude-youtube/SKILL.md")
                 self.assertEqual(moved.read_text(), "claude-youtube")
                 self.assertFalse((claude / "skills" / "claude-youtube").exists())
