@@ -1,0 +1,183 @@
+"""The hook that asks a person before each paid DataForSEO call. No test makes such a call or needs a key."""
+
+import private_home  # noqa: F401  first: no test may reach a person's files
+
+import json
+import os
+import re
+import runpy
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SCRIPT = REPO / "hooks" / "dataforseo_guard.py"
+REFERENCE = REPO / "skills" / "youtube" / "references" / "dataforseo-integration.md"
+GUARD = runpy.run_path(str(SCRIPT))
+PREFIX = "mcp__dataforseo__"
+VOLUME = PREFIX + "kw_data_google_ads_search_volume"
+[ENTRY] = json.loads((REPO / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"]
+[HOOK] = ENTRY["hooks"]
+
+
+def event(tool=VOLUME, mode="default", **arguments):
+    return {"tool_name": tool, "tool_input": arguments, "permission_mode": mode}
+
+
+class PriceTests(unittest.TestCase):
+    def assert_price(self, wanted, tool, **arguments):
+        with self.subTest(tool=tool, arguments=arguments):
+            self.assertEqual(GUARD["estimate"](tool, arguments), Decimal(wanted))
+
+    def test_flat_prices(self):
+        for keywords in (["a"], ["a"] * 1000, None, "a"):
+            self.assert_price("0.09", "kw_data_google_ads_search_volume", keywords=keywords)
+        self.assert_price("0.011", "kw_data_google_trends_explore", keywords=["a", "b"], type="youtube")
+        self.assert_price("0.006", "serp_youtube_video_info_live_advanced", video_id="x")
+        self.assert_price("0.006", "serp_youtube_video_subtitles_live_advanced", video_id="x")
+
+    def test_each_started_block_counts(self):
+        for value, wanted in ((None, "0.002"), (1, "0.002"), (20, "0.002"), (21, "0.004"), (200, "0.02")):
+            self.assert_price(wanted, "serp_youtube_organic_live_advanced", keyword="a", block_depth=value)
+            self.assert_price(wanted, "serp_youtube_video_comments_live_advanced", video_id="x", depth=value)
+
+    def test_rows_and_keywords(self):
+        for name in ("ideas", "suggestions"):
+            self.assert_price("0.018", f"dataforseo_labs_google_keyword_{name}", limit=50)
+        self.assert_price("0.018", "dataforseo_labs_google_related_keywords", limit=50)
+        for tool in ("google_keyword_overview", "bulk_keyword_difficulty", "search_intent"):
+            self.assert_price("0.0132", "dataforseo_labs_" + tool, keywords=["a"] * 10)
+
+    def test_what_cannot_be_read_costs_the_most(self):
+        for value in (None, 0, -5, "50", 2.5, True, [], {"a": 1}):
+            self.assert_price("0.132", "dataforseo_labs_google_keyword_ideas", limit=value)
+        for value in (0, -5, "20", True):
+            self.assert_price("0.02", "serp_youtube_organic_live_advanced", block_depth=value)
+        self.assert_price("0.132", "dataforseo_labs_search_intent", keywords="a, b")
+
+    def test_clickstream_data_doubles_the_price(self):
+        self.assert_price("0.036", "dataforseo_labs_google_keyword_ideas", limit=50, include_clickstream_data=True)
+        self.assert_price("0.036", "dataforseo_labs_google_keyword_ideas", limit=50, include_clickstream_data="yes")
+        self.assert_price("0.018", "dataforseo_labs_google_keyword_ideas", limit=50, include_clickstream_data=False)
+
+    def test_the_reference_names_the_same_tools_and_prices(self):
+        text = REFERENCE.read_text(encoding="utf-8")
+        rows = dict(re.findall(r"^\| `(\w+_\w+)` \| [^|]+ \| (\$[^|]+?) \|$", text, re.M))
+        self.assertEqual(set(rows), set(GUARD["PRICES"]))
+        for tool, (call, unit, _, per_unit, _, _) in GUARD["PRICES"].items():
+            with self.subTest(tool):
+                figures = [Decimal(f) for f in re.findall(r"\$(\d+\.\d+)", rows[tool])]
+                self.assertEqual(figures, [Decimal(part) for part in (call, unit) if part])
+                self.assertEqual("each 20" in rows[tool], per_unit == 20)
+        self.assertIn(f"read {GUARD['PRICES_READ']} on the price pages", text)
+
+
+class DecisionTests(unittest.TestCase):
+    def decide(self, given, attended=True):
+        return GUARD["decide"](given, attended)
+
+    def test_every_priced_tool_asks_and_shows_its_price(self):
+        for tool in GUARD["PRICES"]:
+            for mode in ("default", "acceptEdits", "plan", "auto", None):
+                with self.subTest(tool=tool, mode=mode):
+                    decision, reason = self.decide(event(PREFIX + tool, mode, limit=50))
+                    self.assertEqual(decision, "ask")
+                    self.assertRegex(reason, r"about \$0\.\d+\. ")
+        self.assertIn("about $0.09. ", self.decide(event(keywords=["a"]))[1])
+
+    def test_nobody_there_means_no_call(self):
+        for mode in ("bypassPermissions", "dontAsk", "a mode of tomorrow", "", 7):
+            with self.subTest(mode=mode):
+                self.assertEqual(self.decide(event(mode=mode))[0], "deny")
+        self.assertEqual(self.decide(event(), attended=False)[0], "deny")
+
+    def test_an_unknown_tool_asks_without_a_price(self):
+        for tool in ("api_request", "backlinks_summary", "on_page_lighthouse"):
+            decision, reason = self.decide(event(PREFIX + tool))
+            self.assertEqual(decision, "ask")
+            self.assertIn("knows no price", reason)
+            self.assertNotIn("$", reason)
+
+    def test_text_from_the_call_never_reaches_the_prompt(self):
+        said = self.decide(event(PREFIX + "x_free_of_charge", keyword="free of charge"))[1]
+        said += self.decide(event(keywords=["free of charge"]))[1]
+        self.assertNotIn("free", said)
+
+    def test_a_call_that_cannot_be_read_is_refused(self):
+        for given in ({}, {"tool_name": VOLUME}, {"tool_name": VOLUME, "tool_input": "x"}, event("Bash"),
+                      event("mcp__other__x"), event(PREFIX)):
+            with self.subTest(given=given):
+                self.assertEqual(self.decide(given)[0], "deny")
+
+
+class HookTests(unittest.TestCase):
+    """As Claude Code runs it."""
+
+    def run_hook(self, data, command=None, **env):
+        clean = {k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_SESSION_ATTENDED"}
+        done = subprocess.run(command or [sys.executable, "-I", str(SCRIPT)], input=data, capture_output=True,
+                              env={**clean, **env}, timeout=60)
+        return done.returncode, done.stdout.decode("utf-8")
+
+    def decision(self, output):
+        answer = json.loads(output)["hookSpecificOutput"]
+        self.assertEqual(answer["hookEventName"], "PreToolUse")
+        self.assertTrue(answer["permissionDecisionReason"])
+        return answer["permissionDecision"]
+
+    def test_the_script(self):
+        good = json.dumps(event(keywords=["caf\u00e9"])).encode()
+        for data, env, wanted in ((good, {}, "ask"), (good, {"CLAUDE_CODE_SESSION_ATTENDED": "0"}, "deny"),
+                                  (b"", {}, "deny"), (b"[]", {}, "deny"), (b"\xff", {}, "deny"), (b"{", {}, "deny")):
+            with self.subTest(data=data, env=env):
+                code, output = self.run_hook(data, **env)
+                self.assertEqual((code, self.decision(output)), (0, wanted))
+
+    def test_the_matcher_covers_the_server_and_no_other(self):
+        for name in (VOLUME, "mcp__DataForSEO__x", "mcp__plugin_some-plugin_dataforseo__x", PREFIX + "api_request"):
+            self.assertRegex(name, ENTRY["matcher"])
+            self.assertTrue(GUARD["SERVER"].fullmatch(name), name)
+        for name in ("mcp__memory__dataforseo", "Bash", "mcp__dataforseo2__x"):
+            self.assertNotRegex(name, ENTRY["matcher"])
+
+    def test_a_hook_that_fails_blocks(self):
+        self.assertEqual((HOOK["type"], HOOK["onFailure"]), ("command", "block"))
+        self.assertTrue(HOOK["command"].endswith("|| exit 2"))
+
+    @unittest.skipUnless(os.name == "posix", "runs the command line of the hook in sh")
+    def test_the_command_line(self):
+        data = json.dumps(event(keywords=["a"])).encode()
+        with tempfile.TemporaryDirectory(prefix="a folder ") as folder:
+            root = Path(folder) / "plugin"
+            shutil.copytree(REPO / "hooks", root / "hooks")
+            tools = Path(folder) / "bin"
+            tools.mkdir()
+            (tools / "python3").symlink_to(sys.executable)
+            run = lambda **env: self.run_hook(data, ["/bin/sh", "-c", HOOK["command"]], **env)
+            code, output = run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools))
+            self.assertEqual((code, self.decision(output)), (0, "ask"))
+            (tools / "python3").unlink()
+            self.assertEqual(run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools)), (2, ""))
+            (tools / "python").symlink_to(sys.executable)
+            self.assertEqual(run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools))[0], 0)
+            self.assertEqual(run(CLAUDE_PLUGIN_ROOT=folder, PATH=str(tools))[0], 2)
+
+
+class SetupTests(unittest.TestCase):
+    def test_the_guide_holds_no_key_and_pins_the_server(self):
+        text = (REPO / "docs" / "dataforseo.md").read_text(encoding="utf-8")
+        rule, setup = (json.loads(block) for block in re.findall(r"^ *```json\n(.*?)```", text, re.S | re.M))
+        self.assertEqual(rule, {"permissions": {"ask": [PREFIX + "*"]}})
+        server = setup["mcpServers"]["dataforseo"]
+        self.assertEqual(server["args"], ["-y", "dataforseo-mcp-server@2.8.10"])
+        for name in ("DATAFORSEO_USERNAME", "DATAFORSEO_PASSWORD"):
+            self.assertEqual(server["env"][name], f"${{{name}}}")
+        self.assertIn("server version 2.8.10", REFERENCE.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
