@@ -2,7 +2,7 @@
 
 A brief a designer can work from, with up to three different ideas, one ready image prompt for each, and a plan for the test in Studio.
 
-This skill makes no image. It writes the brief and the prompts. It starts no paid call, and a yes in this chat approves none: only the image plugin asks for that, with its own price.
+This skill makes no image. It writes the brief and the prompts. It starts no paid call for one, and a yes in this chat approves none: only the image plugin asks for that, with its own price.
 
 ## Inputs
 
@@ -21,6 +21,7 @@ With a topic only, build the ideas on objects, results or scenes the video must 
 
 - [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md): What a good thumbnail does, Design checklist, Faces, File rules, A/B tests, and Dynamic thumbnails. "Reading click rate" only if the user brought numbers.
 - [shorts-playbook](../references/shorts-playbook.md): "Title, hashtags and thumbnail" for a Short. Shorts cannot be tested, so give one idea.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `thumbnail`.
 
 ## Steps
 

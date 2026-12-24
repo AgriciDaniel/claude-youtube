@@ -24,6 +24,7 @@ With a subject only, go on, but say in the first line that the ideas rest on pub
 - [algorithm-guide](../references/algorithm-guide.md): What counts on each surface, Judge a video fairly.
 - [analytics-guide](../references/analytics-guide.md): Compare periods across the changes, when videos from before and after August or November 2026 are compared.
 - [monetization-guide](../references/monetization-guide.md): "What blocks monetisation", for a series, AI-made videos or a sensitive topic.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `ideate`.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps
@@ -54,7 +55,7 @@ With a subject only, go on, but say in the first line that the ideas rest on pub
    - first thing to do.
 4. **Make first:** up to three, with the reason for the order. `script`, `hook` or `thumbnail` take over from there; `calendar` sets the days.
 5. **Left out:** two or three obvious ideas that were dropped, and why.
-6. **Demand:** what was measured and with which source. Search volume only from the user's file, otherwise "not measured".
+6. **Demand:** what was measured and with which source. Search volume only from the user's file or DataForSEO, otherwise "not measured".
 
 If the user asks about money, say which ideas suit a product, a sponsor or a membership and why, without figures, and point to `monetize`.
 

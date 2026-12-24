@@ -4,7 +4,7 @@ Read this when you write or review a title, description, tags, hashtags, chapter
 
 What to do first: decide whether viewers will search for the video or meet it on Home. Then write the title, the first two lines of the description and the chapters, in that order. Tags come last.
 
-This skill does not include keyword volume. Work from Studio, from YouTube's search suggestions, and from a keyword file if the user supplies one.
+Work from Studio, from YouTube's search suggestions, and from a keyword file if the user supplies one. Keyword volume comes only from such a file or from [DataForSEO](dataforseo-integration.md), if it is connected.
 
 ## Contents
 
@@ -118,6 +118,7 @@ Sources: [automatic dubbing](https://support.google.com/youtube/answer/15569972)
 | YouTube's search suggestions | The words people really type |
 | Google Trends | Relative interest over time; its data covers Google and YouTube searches ([Google Search Central](https://developers.google.com/search/docs/monitor-debug/trends-start), read 2026-12-22) |
 | A keyword file from the user | Volume, if they have it. Name the file and its date in the output |
+| [DataForSEO](dataforseo-integration.md), if it is connected | Volume on Google, and how interest on YouTube moves. Paid, with a prompt for each call |
 
 Ask the user to paste what Ask Studio or the Trends tab shows; this skill cannot open them. Do not send users to the Inspiration tab: YouTube has been removing it since August 2026 ([YouTube Help](https://support.google.com/youtube/answer/15575509), read 2026-12-22). Never invent a volume or a difficulty score.
 

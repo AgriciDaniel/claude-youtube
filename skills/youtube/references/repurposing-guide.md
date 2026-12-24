@@ -125,4 +125,4 @@ A planning idea, not a YouTube rule:
 5. Check the own channel's Audience tab for "What your audience watches", and the Trends tab for gaps.
 6. Rank the ideas by fit with the channel, not by the competitor's view count.
 
-Keyword volume is not included in this skill. If the user has a keyword file, use it, and name its source and date.
+Keyword volume comes only from a keyword file of the user or from [DataForSEO](dataforseo-integration.md), if it is connected. Name the source and date.

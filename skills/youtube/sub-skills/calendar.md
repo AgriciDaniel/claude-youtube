@@ -23,6 +23,7 @@ If neither rhythm nor hours are known, plan one long video a week, and say that 
 - [seo-playbook](../references/seo-playbook.md): Titles.
 - [analytics-guide](../references/analytics-guide.md): the season paragraph in "RPM and CPM", only if income matters this month.
 - [shorts-playbook](../references/shorts-playbook.md): From a Short to a long video, Cutting Shorts from long videos, if Shorts are planned.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `calendar`.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps

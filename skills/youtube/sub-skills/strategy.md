@@ -23,6 +23,7 @@ If hours are unknown, assume one person with six to eight hours a week, say so i
 - [seo-playbook](../references/seo-playbook.md): Finding topics and search terms.
 - [monetization-guide](../references/monetization-guide.md): What changes on 1 February 2027, Work it out for this creator, What blocks monetisation, Income outside YouTube.
 - For a channel that exists: [analytics-guide](../references/analytics-guide.md), Channel health.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `strategy`.
 - The one template for this type of channel, as SKILL.md lists them.
 
 ## Steps
@@ -43,7 +44,7 @@ If hours are unknown, assume one person with six to eight hours a week, say so i
 
 | Question | Finding | Evidence |
 |---|---|---|
-| Do people look for it? | | reports, keyword file, or "not measured" |
+| Do people look for it? | | reports, keyword file, DataForSEO, or "not measured" |
 | Who is there already, and do small channels get views? | | searches with their date |
 | How long do videos stay useful? | | judgement, say so |
 | What can it earn, and when? | | which streams open at which step; no figures without the creator's own |

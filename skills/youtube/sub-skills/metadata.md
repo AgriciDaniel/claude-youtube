@@ -24,6 +24,7 @@ If the user gave only a topic, ask in one message for the content, the AI and pa
 - [seo-playbook](../references/seo-playbook.md): Titles, Descriptions, Chapters, Hashtags, Tags, Captions, Languages and dubbing, Cards, end screens and collaborators.
 - [monetization-guide](../references/monetization-guide.md): the AI use and paid promotion labels in "What blocks monetisation", and "Disclosure law" if anything is paid.
 - For a Short, also [shorts-playbook](../references/shorts-playbook.md): From a Short to a long video, Music.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `metadata`.
 
 ## Steps
 

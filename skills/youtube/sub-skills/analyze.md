@@ -21,6 +21,7 @@ If the user is signed in, use the script and ask only for what it lacks. If ther
 - With a retention graph: [retention-scripting-guide](../references/retention-scripting-guide.md), Retention graph patterns.
 - With click rates: [thumbnail-ctr-guide](../references/thumbnail-ctr-guide.md), Reading click rate.
 - With income: [monetization-guide](../references/monetization-guide.md), Estimate ad income, and What changes on 1 February 2027 for a partner.
+- With DataForSEO connected: [dataforseo-integration](../references/dataforseo-integration.md), and its row for `analyze`.
 
 ## Steps
 
