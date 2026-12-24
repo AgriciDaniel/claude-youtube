@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/dataforseo_guard.py\" || python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/dataforseo_guard.py\" || exit 2",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/dataforseo_guard.py\" || python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/dataforseo_guard.py\" || py -I \"${CLAUDE_PLUGIN_ROOT}/hooks/dataforseo_guard.py\" || exit 2",
             "timeout": 15,
             "onFailure": "block"
           }

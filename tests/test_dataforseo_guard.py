@@ -223,7 +223,12 @@ class HookTests(unittest.TestCase):
             (tools / "python3").unlink()
             self.assertEqual(run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools)), (2, ""))
             (tools / "python").symlink_to(sys.executable)
-            self.assertEqual(run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools))[0], 0)
+            code, output = run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools))
+            self.assertEqual((code, self.decision(output)), (0, "ask"))
+            self.assertEqual(run(CLAUDE_PLUGIN_ROOT=folder, PATH=str(tools))[0], 2)
+            (tools / "python").rename(tools / "py")  # the only name that some Windows installs have
+            code, output = run(CLAUDE_PLUGIN_ROOT=str(root), PATH=str(tools))
+            self.assertEqual((code, self.decision(output)), (0, "ask"))
             self.assertEqual(run(CLAUDE_PLUGIN_ROOT=folder, PATH=str(tools))[0], 2)
 
 

@@ -20,6 +20,8 @@ The README of 0.1.0 named $0.002 to $0.04 per command. That was too low: one sea
 
 Claude Code [2.1.295 or later](https://code.claude.com/docs/en/hooks) also refuses the call if the hook is stopped or runs too long. Older versions let it through in that case.
 
+**On Windows,** Claude Code runs the hook in Git Bash, or [in PowerShell if Git Bash is not installed](https://code.claude.com/docs/en/hooks). Its command is written for Git Bash, and our tests do not run that command on Windows. If every call is refused there, install [Git for Windows](https://git-scm.com/downloads/win) and start a new session.
+
 **A second lock.** Do not choose "don't ask again" for these tools. Claude Code's documentation does not say whether the hook's question still appears after that. An ask rule does hold: Claude Code [approves such a call by itself in no mode](https://code.claude.com/docs/en/permission-modes). Add it to `~/.claude/settings.json`, next to what is there, or under Ask in `/permissions`:
 
 ```json
@@ -32,7 +34,7 @@ Claude Code [2.1.295 or later](https://code.claude.com/docs/en/hooks) also refus
 
 ## Set it up
 
-1. **Install the skill as a plugin**, as the [README](../README.md#install) says. You also need Node.js for the server.
+1. **Install the skill as a plugin**, as the [README](../README.md#install) says. You also need Node.js for the server and Python for the price prompt. The plugin starts Python as `python3`, `python` or `py`; if none of them works in your terminal, it refuses every call.
 2. **Make an account** at DataForSEO and set a daily limit in its API settings. The API password is not your account password; [the dashboard shows it](https://app.dataforseo.com/api-access).
 3. **Put the two values into your environment**, in the terminal from which you start Claude Code, never into the chat:
 

@@ -1328,6 +1328,14 @@
     "source": "primary"
   },
   {
+    "claim": "A command hook without args and shell runs in Git Bash on Windows, or in PowerShell when Git Bash is not installed; the page names Git for Windows as the fix for a hook written for Bash",
+    "file": "docs/dataforseo.md",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "read": "2026-12-24",
+    "recheck": "2027-03-24",
+    "source": "primary"
+  },
+  {
     "claim": "A tool that an explicit ask rule matches is not approved automatically in any permission mode",
     "file": "docs/dataforseo.md",
     "url": "https://code.claude.com/docs/en/permission-modes",
