@@ -121,6 +121,13 @@ On Windows use the `python.exe` from above. While the consent screen is in Testi
 3. **The key file is no longer read.** Set `YOUTUBE_API_KEY` instead of using `~/.claude/youtube-credentials.json`. The scripts print the command when they find the old file.
 4. **Replace your API key if you ran the scripts in 0.1.0.** An error message could print it. Make a new key in the Google Cloud Console and delete the old one. Your Google sign-in keeps working.
 5. **Old advice changed.** Fixed limits for click rate and retention, income tables and "drop the music to earn more" are gone, because YouTube's own pages say otherwise or no source could be found. See the [changelog](CHANGELOG.md).
+6. **A clone made on Windows before this version can keep CRLF line ends.** A new clone gets LF. In an older one, Git rewrites only the files that an update changes, and bash stops at a script that still has CRLF, with `\r` in the error. **Commit or stash your changes first.** Then update the clone and run this line in its main folder, in Git Bash or WSL:
+
+   ```bash
+   git rm -r -q . && git reset -q --hard
+   ```
+
+   It writes all tracked files again. If a tracked file has changes that are not committed, `git rm` stops with an error and nothing is changed. It does not stop during a merge with open conflicts, so finish the merge first. Never run the second half alone: it throws such changes away. A tracked file that you deleted comes back, and files that Git does not track stay. Cloning again into a new folder works too.
 
 ## Safety
 

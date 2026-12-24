@@ -257,19 +257,67 @@ class LineEndTests(TempFolder, unittest.TestCase):
         with mock.patch.object(rules, "REPO", self.root):
             self.assertEqual(rules.repo_files(), {"windows.md": text, "other.md": text})
 
-    def test_a_windows_checkout_has_the_same_bytes(self):
-        """With CRLF, bash cannot read the shell scripts, and an installed file is not the released one."""
-        files = {name: text.encode("utf-8", "surrogateescape") for name, text in rules.repo_files().items()}
+    def commit_repo_files(self):
+        """Two commits with the files of this repository: without .gitattributes, then with it. No file is left."""
+        self.files = {name: text.encode("utf-8", "surrogateescape") for name, text in rules.repo_files().items()}
         self.git("init", "--quiet")
-        for name, data in files.items():
-            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
-            (self.root / name).write_bytes(data)
-        self.git("add", "--all", "--force")
-        self.git("commit", "--quiet", "-m", "x")
-        for name in files:
+        self.git("config", "core.autocrlf", "true")
+        for names in (self.files.keys() - {".gitattributes"}, {".gitattributes"}):
+            for name in names:
+                (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / name).write_bytes(self.files[name])
+            self.git("add", "--all", "--force")
+            self.git("commit", "--quiet", "-m", "x")
+        self.git("tag", "new")
+        for name in self.files:
             (self.root / name).unlink()
-        self.git("-c", "core.autocrlf=true", "checkout", "--quiet", "--", ".")
-        self.assertEqual([name for name, data in files.items() if (self.root / name).read_bytes() != data], [])
+
+    def windows_checkout(self, commit):
+        self.git("-c", "core.autocrlf=true", "checkout", "--quiet", "--force", "--detach", commit)
+
+    def changed_files(self):
+        return [name for name, data in self.files.items() if (self.root / name).read_bytes() != data]
+
+    def test_a_fresh_windows_clone_has_the_same_bytes(self):
+        """With CRLF, bash cannot read the shell scripts, and an installed file is not the released one."""
+        self.commit_repo_files()
+        self.windows_checkout("new")
+        self.assertEqual(self.changed_files(), [])
+
+    def test_the_printed_command_repairs_an_older_windows_clone(self):
+        """Git applies .gitattributes only to files it writes, so files that did not change keep CRLF."""
+        texts = rules.repo_files()
+        command = re.search(r"^ *(git rm .+)$", texts["README.md"], re.M)
+        self.assertIsNotNone(command, "README.md has no command for an older clone")
+        self.assertIn(f"`{command[1]}`", texts["CHANGELOG.md"])
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+
+        def repair():
+            return subprocess.run(command[1], shell=True, cwd=self.root, env=env, capture_output=True,
+                                  timeout=60).returncode
+
+        self.commit_repo_files()
+        self.windows_checkout("new~1")
+        self.windows_checkout("new")
+        self.assertIn("install.sh", self.changed_files())
+
+        # Work that is not committed must survive, staged or not.
+        mine = (self.root / "README.md").read_bytes() + b"mine\r\n"
+        (self.root / "README.md").write_bytes(mine)
+        for stage in (False, True):
+            with self.subTest(stage=stage):
+                if stage:
+                    self.git("add", "README.md")
+                self.assertNotEqual(repair(), 0)
+                self.assertEqual((self.root / "README.md").read_bytes(), mine)
+
+        self.git("commit", "--quiet", "-m", "mine")
+        self.files["README.md"] += b"mine\n"
+        (self.root / "notes.txt").write_bytes(b"not tracked\r\n")
+        self.assertEqual(repair(), 0)
+        self.assertEqual(self.changed_files(), [])
+        self.assertEqual((self.root / "notes.txt").read_bytes(), b"not tracked\r\n")
 
 
 class NewSurfaceTests(TempFolder, unittest.TestCase):
