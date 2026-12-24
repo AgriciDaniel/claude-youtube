@@ -17,7 +17,8 @@ function Install-ClaudeYouTube {
     $ErrorActionPreference = "Stop"
     $homeRepo = "https://github.com/AgriciDaniel/claude-youtube"
     $listName = ".installed-files"
-    $oldServers = @("dataforseo", "nanobanana")
+    $oldServer = "nanobanana"
+    $extensionServer = "dataforseo"
     $state = @{ Backup = ""; NewBackups = $false; HalfMoved = $false; RemovedLink = $false }
     $undo = New-Object System.Collections.ArrayList  # what was done, the path, the other place
 
@@ -224,21 +225,30 @@ function Install-ClaudeYouTube {
         Write-Host "  <checkout>\skills\youtube  and  <checkout>\agents\youtube-reader.md"
     }
     # The README of 0.1.0 had people add two paid MCP servers. Only looks for their names and changes nothing.
-    $found = $false
+    $found = @()
     foreach ($file in @((Join-Path $claudeDir "settings.json"), (Join-Path $env:USERPROFILE ".claude.json"))) {
-        foreach ($server in $oldServers) {
+        foreach ($server in @($oldServer, $extensionServer)) {
             try {
                 $named = Select-String -LiteralPath $file -Pattern "`"$server`"\s*:\s*\{" -Quiet -ErrorAction Stop
             } catch { $named = $false }  # no such file, or it cannot be read
             if ($named) {
-                Write-Host "Note: $file still names the MCP server $server."
-                $found = $true
+                $found += $server
+                if ($server -eq $oldServer) {
+                    Write-Host "Note: $file still names the MCP server $server."
+                } else {
+                    Write-Host "Note: $file names the MCP server $server. It was not changed."
+                }
             }
         }
     }
-    if ($found) {
-        Write-Host "This skill no longer uses it, and its calls can cost money. If nothing else needs it, remove it:"
-        Write-Host "run `"claude mcp remove <name>`", or take its entry out of that file."
+    if ($found -contains $oldServer) {
+        Write-Host "This skill no longer uses $oldServer, and its calls can cost money. If nothing else needs it, remove it:"
+        Write-Host "run `"claude mcp remove $oldServer`", or take its entry out of that file."
+    }
+    if ($found -contains $extensionServer) {
+        Write-Host "Calls made through $extensionServer cost money. Only the plugin has the prompt that shows the price before each one,"
+        Write-Host "so this copy of the skill is told to make none. Other skills and your own requests still can."
+        Write-Host "Setup and limits: $homeRepo/blob/HEAD/docs/$extensionServer.md"
     }
     Write-Host "Start a new Claude Code session and type: /youtube audit"
     Write-Host "To uninstall: irm $homeRepo/raw/HEAD/uninstall.ps1 | iex"
