@@ -152,14 +152,16 @@ class CommandTests(unittest.TestCase):
         self.assertIn("`include_clickstream_data` doubles", self.text)
 
     def test_demand_is_not_called_unmeasured_when_a_source_gave_it(self):
-        """Three cases: a keyword file, DataForSEO connected, neither."""
-        for path in sorted(SKILLS.glob("**/*.md")):
+        """Three cases: a keyword file, DataForSEO connected, neither. Only the last one is "not measured"."""
+        for path in [*sorted(SKILLS.glob("**/*.md")), REPO / "docs" / "dataforseo.md", REPO / "README.md"]:
             for line in path.read_text(encoding="utf-8").split("\n"):
                 with self.subTest(file=path.name, line=line[:80]):
                     self.assertNotIn("volume is not included", line)
-                    if re.search(r"Listed as not checked:.*(demand|search volume)|say that demand was not measured", line):
+                    if re.search(r"Listed as not checked:.*(demand|search volume)|demand was not measured", line):
                         self.assertRegex(line, "keyword file")
                         self.assertIn("DataForSEO", line)
+                        self.assertRegex(line, r"(?i)without either|without a keyword file or DataForSEO|"
+                                               r"without a figure from a keyword file or DataForSEO|unless a keyword file gave it")
 
 
 class DecisionTests(unittest.TestCase):

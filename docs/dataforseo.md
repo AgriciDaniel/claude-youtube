@@ -1,6 +1,6 @@
 # DataForSEO, optional
 
-DataForSEO sells search data through an API. With an account there, the skill can look up search volume, related terms and trends for titles and topics, and read YouTube results and comments. **The skill works without it.** Then it uses your Studio reports, the free scripts and a keyword file, and says that demand was not measured.
+DataForSEO sells search data through an API. With an account there, the skill can look up search volume on Google, related terms and trends for titles and topics, and read YouTube results and comments. **The skill works without it,** from your Studio reports and the free scripts. Search volume comes from a keyword file, if you give it one, or from DataForSEO, if you connect it. Without either, the skill says that demand was not measured.
 
 We read the linked pages on 2026-12-24. We did not make an account or a paid call for this version, so the setup below and the prices are not tested with a real bill.
 
