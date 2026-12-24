@@ -9,7 +9,7 @@ The first release with a version you can install as a plugin. Every reference fi
 * **Replace your YouTube API key if you ran the scripts in 0.1.0.** An error message could print it. Your Google sign-in keeps working.
 * **The folder is now `skills/youtube`**, not `skills/claude-youtube`. The installer moves an old copy to `~/.claude/backups`. The plugin does not, so run the new `uninstall.sh` before you install it. Development links must be made again.
 * **The key file `~/.claude/youtube-credentials.json` is no longer read.** Set `YOUTUBE_API_KEY`. The scripts print the one command that takes the key from the old file.
-* **Python 3.11 or later** is needed for the scripts.
+* **Python 3.11 or later** is needed for the scripts and for the price prompt of DataForSEO.
 * **DataForSEO stays optional, and now asks before each call.** The plugin shows the estimated price in Claude Code's permission prompt, and refuses where nobody can answer. A copy made by `install.sh` or `install.ps1` has no such prompt, so it is told to make no DataForSEO call. Set the server up again as the [guide](docs/dataforseo.md) says: it names version 2.8.10, whose tools the skill uses, and keeps your password out of the file.
 * **NanoBanana is gone.** The skill writes the image prompt, and the banana-claude plugin can take it over if you have it. Remove the server `nanobanana` from your Claude settings if nothing else uses it; the installer names it if it finds it.
 * **A clone made on Windows before this version can keep CRLF line ends**, and bash cannot read such a script. New clones get LF. In an older one, commit or stash your changes, update, and run `git rm -r -q . && git reset -q --hard` in Git Bash or WSL. The [README](README.md#upgrading-from-010) says what this does.
