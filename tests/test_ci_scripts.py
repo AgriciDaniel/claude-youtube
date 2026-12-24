@@ -98,9 +98,12 @@ class PlantedTextTests(unittest.TestCase):
                            (REFERENCE, "mcp__dataforseo__ and `api_request`"), (rules.GUIDE, "`kw_data_made_up`"),
                            ("README.md", "`on_page_lighthouse`"), ("agents/x.md", "ai_opt_llm_ment_search"),
                            (SUB, "`mcp__dataforseo__merchant_amazon_products`"), (SUB, "mcp__dataforseo__serp_made_up"),
-                           (SUB, "mcp__plugin_x_dataforseo__app_data_y"), (rules.GUIDE, "mcp__DataForSEO__made_up"))
+                           (SUB, "mcp__plugin_x_dataforseo__app_data_y"), (rules.GUIDE, "mcp__DataForSEO__made_up"),
+                           (rules.GUIDE, "mcp__plugin_some-plugin_dataforseo__serp_made_up"),
+                           (SUB, "`merchant_amazon_products`"), (SUB, "`app_data_google_play_info`"))
         self.assert_passes(check, (SUB, "`kw_data_google_ads_search_volume` and `serp_youtube_organic_live_advanced`"),
-                           (SUB, "`mcp__dataforseo__kw_data_google_trends_explore`"), (rules.GUIDE, "`mcp__dataforseo__*`"),
+                           (SUB, "`mcp__dataforseo__kw_data_google_trends_explore`"),
+                           (SUB, "mcp__plugin_some-plugin_dataforseo__kw_data_google_trends_explore"), (rules.GUIDE, "`mcp__dataforseo__*`"),
                            ("CHANGELOG.md", "`backlinks_summary` is gone"))
 
     def test_praise(self):

@@ -89,10 +89,11 @@ class CommandTests(unittest.TestCase):
         cls.rows = {name: (calls, price) for name, calls, price in
                     re.findall(r"^\| `(\w+)` \| (.+) \| \$([\d.]+) \|$", table, re.M)}
         cls.lines = {}
-        for path in sorted((SKILLS / "sub-skills").glob("*.md")):
-            found = [line for line in path.read_text(encoding="utf-8").split("\n") if "(../references/dataforseo-" in line]
+        cls.commands = {path.stem: path.read_text(encoding="utf-8") for path in sorted((SKILLS / "sub-skills").glob("*.md"))}
+        for name, text in cls.commands.items():
+            found = [line for line in text.split("\n") if "(../references/dataforseo-" in line]
             if found:
-                [cls.lines[path.stem]] = found
+                [cls.lines[name]] = found
 
     def test_the_command_lists_agree(self):
         readme = (REPO / "README.md").read_text(encoding="utf-8")
@@ -124,6 +125,23 @@ class CommandTests(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual(CALL.findall(line), CALL.findall(self.rows[name][0]))
                 self.assertTrue(CALL.search(line))
+
+    def test_no_command_file_names_another_paid_tool(self):
+        """In all 14 files and on every line: the tools of the row, each once, and none where there is no row."""
+        self.assertEqual(len(self.commands), 14)
+        for name, text in self.commands.items():
+            with self.subTest(name):
+                planned = [tool for _, tool, _, _ in CALL.findall(self.rows[name][0])] if name in self.rows else []
+                named = [word for word in re.findall(r"\w+", text) if word.split("__")[-1].lower() in GUARD["PRICES"]]
+                self.assertEqual(named, planned)
+
+    def test_tools_that_no_command_calls_are_named_as_such(self):
+        used = {tool for calls, _ in self.rows.values() for _, tool, _, _ in CALL.findall(calls)}
+        said = re.search(r"^\*\*No command of this skill calls (.+?)\.\*\*", self.text, re.M)
+        self.assertTrue(said, "the reference does not say which priced tools no command calls")
+        self.assertEqual(sorted(re.findall(r"`(\w+)`", said[1])), sorted(set(GUARD["PRICES"]) - used))
+        for gone in ("data when there is no YouTube key", "comments and subtitles arrive"):
+            self.assertNotIn(gone, self.text)
 
     def test_every_field_with_a_price_is_documented(self):
         table = self.text.split("\n## Fields\n")[1].split("\n## ")[0]

@@ -28,9 +28,9 @@ LOOKS_FOR = {"install.sh": 'OLD_SERVER="nanobanana"', "install.ps1": '$oldServer
 DATAFORSEO = "skills/youtube/references/dataforseo-integration.md"
 GUIDE = "docs/dataforseo.md"
 GUARD = "hooks/dataforseo_guard.py"
-MCP_PREFIX = r"\bmcp__(?:\w+_)?dataforseo__"
+MCP_PREFIX = r"\bmcp__(?:[\w-]+_)?dataforseo__"
 DATAFORSEO_TOOL = re.compile(MCP_PREFIX + r"\w+|\b(?:serp|kw_data|dataforseo_labs|on_page|backlinks|content_analysis|business_data|"
-                             r"domain_analytics|ai_opt(?:imization)?)_\w+|\bapi_request\b", re.I)
+                             r"domain_analytics|ai_opt(?:imization)?|merchant|app_data)_\w+|\bapi_request\b", re.I)
 # The texts about it say what it does and what it costs, and praise nothing.
 PRAISE = re.compile(r"partner|sponsor|affiliate|discount|coupon|recommend|\bbest\b|leading|powerful|!\[|<img|badge", re.I)
 # Services that cost money or need an account. A study by one of them is a source, not a tool.
