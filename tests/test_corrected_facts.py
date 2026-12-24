@@ -110,12 +110,13 @@ class CorrectedFacts(unittest.TestCase):
         """The skill opens a link again after some months. The weekly check must ask for it by then."""
         skill = (SKILL / "SKILL.md").read_text("utf-8")
         rule = re.search(r"read more than (\d+) months ago, or more than (\d+) months ago for anything in "
-                         r"`(monetization-guide\.md)`", skill)
+                         r"`(monetization-guide\.md)` or `(dataforseo-integration\.md)`", skill)
         self.assertTrue(rule, "SKILL.md does not say when to open a link again")
+        sooner = {"skills/youtube/references/" + rule[3], "skills/youtube/references/" + rule[4], "docs/dataforseo.md"}
+        self.assertLessEqual(sooner, {entry["file"] for entry in facts()})
         for entry in facts():
-            pay = entry["file"].endswith("/" + rule[3])
             year, month, day = map(int, entry["read"].split("-"))
-            years, month = divmod(month - 1 + int(rule[2] if pay else rule[1]), 12)
+            years, month = divmod(month - 1 + int(rule[2] if entry["file"] in sooner else rule[1]), 12)
             with self.subTest(entry["claim"]):
                 self.assertLessEqual(entry["recheck"], f"{year + years}-{month + 1:02}-{day:02}")
 
