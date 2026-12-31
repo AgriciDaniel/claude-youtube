@@ -1,5 +1,15 @@
 # claude-youtube
 
+<!-- partner:dataforseo start -->
+<p align="center">
+  <a href="https://l.dataforseo.com/4wk8EMo"><picture>
+    <source media="(max-width: 540px)" srcset=".github/partner/dataforseo-card-phone.svg" />
+    <img src=".github/partner/dataforseo-card.svg" width="1200" alt="DataForSEO, official SEO data partner, paid partnership. Live SERP and keyword data for Claude YouTube. Pay as you go. Get API key." />
+  </picture></a><br />
+  <sub>Paid partnership with DataForSEO</sub>
+</p>
+<!-- partner:dataforseo end -->
+
 > **Status: Beta** -- Actively developed. Core functionality is complete and tested. Breaking changes may occur before v1.0.
 
 A comprehensive [Claude Code](https://claude.com/claude-code) skill for YouTube creators. Covers channel audits, video SEO, retention-engineered scripts, hook writing, thumbnail briefs, content strategy, content calendars, Shorts optimization, analytics interpretation, monetization planning, competitor research, cross-platform repurposing, upload metadata packages, and data-driven video idea generation.
@@ -99,20 +109,9 @@ git clone https://github.com/AgriciDaniel/claude-youtube.git ~/claude-youtube
 ln -s ~/claude-youtube/skills/claude-youtube ~/.claude/skills/claude-youtube
 ```
 
-### Optional: YouTube API (for live channel data)
-
-The skill works without API credentials by accepting manual data input. For automated data fetching:
-
-1. Get a YouTube Data API v3 key from [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com)
-2. Set the environment variable:
-   ```bash
-   export YOUTUBE_API_KEY="your-api-key-here"
-   ```
-3. For private analytics (own channel), set up OAuth 2.0 credentials
-
 ### Optional: DataForSEO MCP (for live keyword/trend data)
 
-When configured, the skill uses live data for keyword research, YouTube SERP analysis, trend intelligence, and competitive research. Without it, the skill falls back to WebSearch.
+When configured, the skill uses live data for keyword research, YouTube SERP analysis, trend intelligence, and competitive research. Without it, the skill falls back to WebSearch. You need a [DataForSEO account](https://l.dataforseo.com/4wk8EMo) (paid partnership).
 
 Add to `~/.claude/settings.json` under `mcpServers`:
 
@@ -131,6 +130,17 @@ Add to `~/.claude/settings.json` under `mcpServers`:
 ```
 
 Typical workflow costs $0.002-$0.04 per command. See [DataForSEO pricing](https://dataforseo.com/pricing).
+
+### Optional: YouTube API (for live channel data)
+
+The skill works without API credentials by accepting manual data input. For automated data fetching:
+
+1. Get a YouTube Data API v3 key from [Google Cloud Console](https://console.cloud.google.com/apis/library/youtube.googleapis.com)
+2. Set the environment variable:
+   ```bash
+   export YOUTUBE_API_KEY="your-api-key-here"
+   ```
+3. For private analytics (own channel), set up OAuth 2.0 credentials
 
 ### Optional: NanoBanana MCP (for AI thumbnail generation)
 
