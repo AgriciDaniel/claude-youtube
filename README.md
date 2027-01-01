@@ -89,6 +89,10 @@ skills/claude-youtube/
 
 ## Installation
 
+### Try Online (No Local Setup)
+
+To test `/youtube hook`, `/youtube script`, or `/youtube analyze` with manual inputs before installing locally, [generate YouTube hooks, retention scripts, and channel audits online](https://socialistic.ai/en/skill/claude-youtube-3aa066?utm_source=github&utm_medium=readme&utm_campaign=20261220-trendy-video-script-tools&utm_content=hyperlink) in your browser (no Claude Code CLI, Python setup, or API keys required).
+
 ### Prerequisites
 
 - [Claude Code](https://claude.com/claude-code) CLI installed and configured
